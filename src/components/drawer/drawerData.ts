@@ -8,9 +8,9 @@ export type DrawerSection =
 export const DRAWER_ROUTES = {
   face: {
     items: [
+      { title: "작은 얼굴 관리", href: "/face?p=face-slimming" },
       { title: "얼굴 리프팅 관리", href: "/face?p=facial-lifting" },
       { title: "얼굴 V라인 관리", href: "/face?p=face-vline" },
-      { title: "작은 얼굴 관리", href: "/face?p=face-slimming" },
       { title: "얼굴 균형 관리", href: "/face?p=face-balance" },
       { title: "웨딩 관리", href: "/face?p=wedding" },
     ],

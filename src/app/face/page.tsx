@@ -23,7 +23,7 @@ export function generateMetadata({
   return {
     title: "얼굴 관리 | 위엠디 에스테틱",
     description:
-      "위엠디 에스테틱 얼굴 관리 프로그램. 얼굴 리프팅, V라인, 작은 얼굴, 얼굴 균형, 웨딩 관리를 안내합니다.",
+      "위엠디 에스테틱 얼굴 관리 프로그램. 작은 얼굴, 얼굴 리프팅, V라인, 얼굴 균형, 웨딩 관리를 안내합니다.",
     alternates: { canonical: "/face" },
   };
 }

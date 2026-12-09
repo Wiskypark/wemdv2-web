@@ -43,16 +43,16 @@ export const NAV_ITEMS: NavItem[] = [
         title: "FACE CARE",
         links: [
           {
+            label: "작은 얼굴 관리",
+            href: "/face?p=face-slimming",
+          },
+          {
             label: "얼굴 리프팅 관리",
             href: "/face?p=facial-lifting",
           },
           {
             label: "얼굴 V라인 관리",
             href: "/face?p=face-vline",
-          },
-          {
-            label: "작은 얼굴 관리",
-            href: "/face?p=face-slimming",
           },
           {
             label: "얼굴 균형 관리",

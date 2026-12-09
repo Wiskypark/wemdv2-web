@@ -15,8 +15,12 @@ import MembershipModal from "@/components/membership/MembershipModal";
 
 const ROUTES = {
   face: {
-    default: "/face?p=facial-lifting",
+    default: "/face?p=face-slimming",
     items: [
+      {
+        label: "작은 얼굴 관리",
+        href: "/face?p=face-slimming",
+      },
       {
         label: "얼굴 리프팅 관리",
         href: "/face?p=facial-lifting",
@@ -24,10 +28,6 @@ const ROUTES = {
       {
         label: "얼굴 V라인 관리",
         href: "/face?p=face-vline",
-      },
-      {
-        label: "작은 얼굴 관리",
-        href: "/face?p=face-slimming",
       },
       {
         label: "얼굴 균형 관리",

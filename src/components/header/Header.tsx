@@ -2,7 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type MutableRefObject,
+} from "react";
 import { useRouter } from "next/navigation";
 import {
   BOOKING_URL,
@@ -128,6 +134,7 @@ export default function Header() {
   const [membershipOpen, setMembershipOpen] = useState(false);
 
   const headerRef = useRef<HTMLElement | null>(null);
+  const megaPanelRef = useRef<HTMLDivElement | null>(null);
 
   const face = getItem("얼굴 관리");
   const body = getItem("바디 관리");
@@ -175,6 +182,34 @@ export default function Header() {
       window.removeEventListener("keydown", onKeyDown);
     };
   }, []);
+
+  // 메가메뉴가 열려 있는 높이만큼 본문을 아래로 밀어낸다(0-3-6).
+  // 헤더는 fixed라 자기 높이가 늘어나도 아래 콘텐츠를 자동으로 밀어내지 않으므로,
+  // 실제 패널 높이를 측정해 CSS 변수(--mega-extra)로 전달하고
+  // ProgramHero/ProgramTabs 쪽에서 그 변수만큼 상단 여백을 더 준다.
+  useEffect(() => {
+    if (!activeMega) {
+      document.documentElement.style.setProperty("--mega-extra", "0px");
+      return;
+    }
+
+    const el = megaPanelRef.current;
+    if (!el) return;
+
+    const apply = () => {
+      document.documentElement.style.setProperty(
+        "--mega-extra",
+        `${el.offsetHeight}px`
+      );
+    };
+
+    apply();
+
+    const ro = new ResizeObserver(apply);
+    ro.observe(el);
+
+    return () => ro.disconnect();
+  }, [activeMega]);
 
   const headerIsWhite = true;
 
@@ -287,11 +322,7 @@ export default function Header() {
                 href={BOOKING_URL}
                 target="_blank"
                 rel="noreferrer"
-                className={cn(
-                  "ml-5 hidden shrink-0 whitespace-nowrap text-[15px] font-medium transition-colors md:inline-block lg:ml-6 lg:text-[16px]",
-                  topText,
-                  topTextHover
-                )}
+                className="ml-5 hidden h-10 shrink-0 items-center whitespace-nowrap rounded-full bg-[#B71919] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#9c1515] md:inline-flex lg:ml-6 lg:text-[15px]"
               >
                 예약하기
               </a>
@@ -335,7 +366,7 @@ export default function Header() {
           </div>
         </div>
 
-        <MegaMenuTossLike item={activeItem} />
+        <MegaMenuTossLike item={activeItem} panelRef={megaPanelRef} />
       </header>
 
       <MembershipModal
@@ -407,8 +438,10 @@ function MegaTopButton({
 
 function MegaMenuTossLike({
   item,
+  panelRef,
 }: {
   item: NavMega | null;
+  panelRef: MutableRefObject<HTMLDivElement | null>;
 }) {
   if (!item) return null;
 
@@ -416,7 +449,10 @@ function MegaMenuTossLike({
   const normalized = normalizeMegaItem(item);
 
   return (
-    <div className="relative z-50 border-t border-zinc-200 bg-white shadow-[0_18px_40px_-28px_rgba(0,0,0,0.35)]">
+    <div
+      ref={panelRef}
+      className="relative z-50 border-t border-zinc-200 bg-white shadow-[0_18px_40px_-28px_rgba(0,0,0,0.35)]"
+    >
       <div className="mx-auto max-w-6xl px-4 py-10">
         <div className="grid grid-cols-12 gap-10">
           <div className="col-span-12 md:col-span-3">

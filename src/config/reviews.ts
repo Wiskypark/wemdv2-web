@@ -1,12 +1,14 @@
-// 고객 리뷰 데이터 — 유일한 원본(0-8-2). 직접 수정 방법은 docs/리뷰_추가방법.md 참고.
+// 고객 리뷰 데이터 — 유일한 원본(0-9-1). 직접 수정 방법은 docs/리뷰_추가방법.md 참고.
 //
 // source: "site"는 홈페이지에 직접 작성된 후기(기존 3개, 문구 수정 금지).
-// source: "blog"는 네이버 블로그 후기에서 짧게 발췌한 것(0-8-2a, 2026-12-09 Wisky 승인).
+// source: "blog"는 네이버 블로그 후기에서 짧게 발췌한 것(0-8-2a → 0-9-1 갱신, 2026-12-09 Wisky 승인).
 // 블로그 발췌문·이름(마스킹)·날짜는 기획이 준 표의 글자 그대로이며 새로 지어내지 않음.
 //
-// 블로그 13건 중 1건(jknk4747/224414524248, "오늘*** 님", 2026.09.17)은
-// 확인 결과 "비공개 게시물입니다"로 떠서(존재하지 않거나 비공개 전환됨) 제외함.
-// 나머지 12건은 전부 200 응답 + og:title에 "위엠디" 관련 제목이 확인됨(2026-12-09 확인).
+// 협찬 표시된 글(mrsong325, "ITS*** 님")은 0-9-1 지시에 따라 완전히 삭제함(배지/고지 기능 자체도 제거).
+//
+// 블로그 19건(기존 12건 - mrsong325 + 신규 7건 - 비공개 1건) 중 1건(jknk4747/224414524248,
+// "오늘*** 님", 2026.09.17)은 재확인 결과도 "비공개 게시물입니다"로 떠서 제외함(2026-12-09 재확인).
+// 나머지 18건은 전부 200 응답 + og:title에 "위엠디" 관련 제목이 확인됨(2026-12-09 확인).
 
 export type Review = {
   id: string;
@@ -18,12 +20,21 @@ export type Review = {
   source: "site" | "blog";
   meta?: string; // site 후기의 지점 표시
   url?: string; // blog 원문 링크
-  sponsored?: boolean; // 협찬 표시된 글
   title?: string; // blog 글 제목(관리 종류, 표 "관리(제목 기준)" 칼럼)
 };
 
 // 최신 날짜가 먼저 오도록 정렬(site+blog 통합)
 export const REVIEWS: Review[] = [
+  {
+    id: "blog-nayouz",
+    source: "blog",
+    date: "2026.11.21",
+    author: "오늘하** 님",
+    title: "브이라인 윤곽관리",
+    program: "브이라인 윤곽관리",
+    text: "얼굴 윤곽부터 목, 어깨까지 관리받고 왔는데 생각보다 개운해서 만족스러웠네요.",
+    url: "https://blog.naver.com/nayouz_/224486181116",
+  },
   {
     id: "blog-cheerdajung",
     source: "blog",
@@ -45,6 +56,16 @@ export const REVIEWS: Review[] = [
     url: "https://blog.naver.com/standoutandshine/224476151413",
   },
   {
+    id: "blog-all-yess",
+    source: "blog",
+    date: "2026.09.19",
+    author: "혼자*** 님",
+    title: "얼굴축소 경락",
+    program: "얼굴축소 경락",
+    text: "턱 근육이 자주 뻐근하고 아프기도 하고, 어느 순간부터 사진을 찍으면 예전보다 사각턱이 더",
+    url: "https://blog.naver.com/all_yess/224417027671",
+  },
+  {
     id: "blog-soomang",
     source: "blog",
     date: "2026.09.19",
@@ -64,7 +85,17 @@ export const REVIEWS: Review[] = [
     text: "후기좋고, 관리 효과도 좋아보이는곳 예약해서 다녀왔어요 :)",
     url: "https://blog.naver.com/ria-kongju/224416103320",
   },
-  // 2026.09.17 오늘*** 님 (피부 압출·데콜테 관리) — 원문이 "비공개 게시물"이라 제외함
+  // 2026.09.17 오늘*** 님 (피부 압출·데콜테 관리) — 원문이 "비공개 게시물"이라 제외함(2026-12-09 재확인)
+  {
+    id: "blog-t-toonii",
+    source: "blog",
+    date: "2026.08.26",
+    author: "Too*** 님",
+    title: "예신관리",
+    program: "예신관리",
+    text: "결혼 전 피부관리를 해보고싶어서 동네에서 찾아보고 위엠디에스테틱에 방문했습니다!",
+    url: "https://blog.naver.com/t___toonii/224391392041",
+  },
   {
     id: "blog-rajisuni",
     source: "blog",
@@ -96,17 +127,6 @@ export const REVIEWS: Review[] = [
     url: "https://blog.naver.com/tkfkdgodongil/224384724894",
   },
   {
-    id: "blog-mrsong325",
-    source: "blog",
-    date: "2026.08.20",
-    author: "ITS*** 님",
-    title: "피부관리",
-    program: "피부관리",
-    text: "가격 착한 피부관리, 협찬으로 가서 결제하고 온 후기",
-    url: "https://blog.naver.com/mrsong325/224384598989",
-    sponsored: true,
-  },
-  {
     id: "blog-hwiburi",
     source: "blog",
     date: "2026.08.10",
@@ -115,6 +135,46 @@ export const REVIEWS: Review[] = [
     program: "V라인 피부관리",
     text: "매장은 전체적으로 조용하고 프라이빗",
     url: "https://blog.naver.com/hwiburi/224374230081",
+  },
+  {
+    id: "blog-cyr376",
+    source: "blog",
+    date: "2026.08.13",
+    author: "Ror*** 님",
+    title: "웰니스 상체관리",
+    program: "웰니스 상체관리",
+    text: "둔촌동역에서 100m도 채 되지않아 역세권에 위치한 이곳은, 방문하자마자 저를 감동시킨 요소가 있었는데요.",
+    url: "https://blog.naver.com/cyr376/224377921649",
+  },
+  {
+    id: "blog-zndn18",
+    source: "blog",
+    date: "2026.06.20",
+    author: "영푸*** 님",
+    title: "신부관리",
+    program: "신부관리",
+    text: "12월 결혼 예정으로 5월에 웨딩촬영을 하고 왔는데요.",
+    url: "https://blog.naver.com/zndn18/224321811873",
+  },
+  {
+    id: "blog-somi-330",
+    source: "blog",
+    date: "2026.06.11",
+    author: "따스*** 님",
+    title: "윤곽관리",
+    program: "윤곽관리",
+    text: "그래서 오늘은 둔총동역 근처 위치한 위엠디 에스테틱에서 윤곽 관리 다녀온 후기 자세히 남겨볼게요!",
+    url: "https://blog.naver.com/somi_330/224312247281",
+  },
+  {
+    id: "blog-goodbyealice",
+    source: "blog",
+    date: "2026.06.08",
+    author: "세계*** 님",
+    title: "작은얼굴관리",
+    program: "작은얼굴관리",
+    text: "요즘 거울 볼 때마다 예전과는 조금 달라진 듯한 얼굴 컨디션 탓에 계속 신경이 쓰이더라고요.",
+    url: "https://blog.naver.com/goodbyealice/224309092376",
   },
   {
     id: "blog-yiary",
@@ -184,7 +244,3 @@ export const REVIEWS: Review[] = [
 // 네이버 플레이스 리뷰 탭 — 리뷰 전용 탭 URL은 확인이 안 돼서(네이버 접근 제한)
 // 지시대로 플레이스 메인 URL로 둠(BOOKING_URL과 같은 플레이스 ID 1063607602)
 export const NAVER_REVIEWS_URL = "https://map.naver.com/p/entry/place/1063607602";
-
-// 섹션 하단 협찬 고지(표시광고법)
-export const SPONSORED_DISCLOSURE =
-  "블로그 후기는 작성자 블로그의 일부를 발췌했으며, 일부 후기는 서비스를 제공받아 작성되었을 수 있습니다.";

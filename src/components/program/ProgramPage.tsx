@@ -66,21 +66,24 @@ export default function ProgramPage({ config }: { config: ProgramPageConfig }) {
   const sp = useSearchParams();
   const { basePath, programs, bookingUrl, heroImageSrc, infoImageSrc } = config;
 
-  const tabs: ProgramTab[] = useMemo(
-    () => [
-      { id: "프로그램 안내", label: "프로그램 안내" },
-      { id: "프로그램 구성", label: "프로그램 구성" },
-      { id: "가격", label: "가격" },
-      { id: "예약", label: "예약" },
-    ],
-    []
-  );
-
   // 주소의 ?p= 값으로 처음부터 맞는 프로그램을 그린다 (검색 로봇 · AI 가 받는 첫 HTML 에도 그 프로그램 내용이 담기게)
   const [active, setActive] = useState(() => {
     const idx = programs.findIndex((x) => x.slug === sp.get("p"));
     return idx >= 0 ? idx : 0;
   });
+
+  const hasFaqs = !!programs[active]?.faqs?.length;
+
+  const tabs: ProgramTab[] = useMemo(
+    () => [
+      { id: "프로그램 안내", label: "프로그램 안내" },
+      { id: "프로그램 구성", label: "프로그램 구성" },
+      ...(hasFaqs ? [{ id: "자주 묻는 질문" as const, label: "자주 묻는 질문" }] : []),
+      { id: "가격", label: "가격" },
+      { id: "예약", label: "예약" },
+    ],
+    [hasFaqs]
+  );
 
   useEffect(() => {
   const p = sp.get("p");
@@ -135,6 +138,7 @@ export default function ProgramPage({ config }: { config: ProgramPageConfig }) {
   // ✅ 섹션 refs (any 제거: HTMLDivElement로 통일)
   const infoRef = useRef<HTMLDivElement | null>(null);
   const processRef = useRef<HTMLDivElement | null>(null);
+  const faqRef = useRef<HTMLDivElement | null>(null);
   const priceRef = useRef<HTMLDivElement | null>(null);
   const reservationRef = useRef<HTMLDivElement | null>(null);
 
@@ -142,6 +146,7 @@ export default function ProgramPage({ config }: { config: ProgramPageConfig }) {
     () => ({
       "프로그램 안내": infoRef,
       "프로그램 구성": processRef,
+      "자주 묻는 질문": faqRef,
       가격: priceRef,
       예약: reservationRef,
     }),
@@ -265,16 +270,19 @@ export default function ProgramPage({ config }: { config: ProgramPageConfig }) {
 
         {current.faqs?.length ? (
           <section id="자주 묻는 질문" className="bg-white">
-            <div className="mx-auto max-w-6xl px-5 py-12 md:px-8 md:py-16">
+            <div ref={faqRef} className="mx-auto max-w-6xl px-5 py-12 md:px-8 md:py-16">
               <div className="text-[12px] font-semibold tracking-[0.30em]" style={{ color: ACCENT }}>
                 Q&amp;A
               </div>
-              <div className="mt-6 divide-y divide-zinc-200 border-y border-zinc-200">
+              <h2 className="mt-3 text-[28px] font-semibold tracking-tight text-zinc-900 md:text-[44px]">
+                자주 묻는 질문
+              </h2>
+              <div className="mt-8 md:mt-10 divide-y divide-zinc-200 border-y border-zinc-200">
                 {current.faqs.map((f) => (
                   <div key={f.q} className="py-7 md:py-9">
-                    <h2 className="text-[20px] font-semibold tracking-tight text-zinc-900 md:text-[26px]">
+                    <h3 className="text-[20px] font-semibold tracking-tight text-zinc-900 md:text-[26px]">
                       {f.q}
-                    </h2>
+                    </h3>
                     <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-zinc-700 md:text-[17px]">
                       {f.a}
                     </p>
@@ -307,7 +315,7 @@ export default function ProgramPage({ config }: { config: ProgramPageConfig }) {
                   {
                     type: "ten",
                     price: current.priceTen,
-                    originalPrice: current.priceOnce * 10,
+                    originalPrice: current.priceOnce,
                     durationMin: current.durationMin,
                   },
                 ]}

@@ -45,8 +45,9 @@ recommendedTargets: [
         titleKo: "트러블 케어",
         titleEn: "Trouble Care",
 
-        heroImgSrc: "/programs/skin/trouble-hero.png",
-        infoImgSrc: "/programs/skin/trouble-info.png",
+        // TODO(소통보드 C): 전용 이미지 생기면 교체. 지금은 수분 채움 이미지 임시 사용
+        heroImgSrc: "/programs/skin/moisture-hero.png",
+        infoImgSrc: "/programs/skin/moisture-info.png",
 
         durationMin: 70,
 priceOnce: 130000,
@@ -78,8 +79,9 @@ recommendedTargets: [
         titleKo: "광채 채움",
         titleEn: "Glow Care",
 
-        heroImgSrc: "/programs/skin/glow-hero.png",
-        infoImgSrc: "/programs/skin/glow-info.png",
+        // TODO(소통보드 C): 전용 이미지 생기면 교체. 지금은 수분 채움 이미지 임시 사용
+        heroImgSrc: "/programs/skin/moisture-hero.png",
+        infoImgSrc: "/programs/skin/moisture-info.png",
 
         durationMin: 70,
 priceOnce: 150000,
@@ -112,8 +114,9 @@ recommendedTargets: [
         titleKo: "앰플 부스팅",
         titleEn: "Ampoule Boosting",
 
-        heroImgSrc: "/programs/skin/ampoule-hero.png",
-        infoImgSrc: "/programs/skin/ampoule-info.png",
+        // TODO(소통보드 C): 전용 이미지 생기면 교체. 지금은 수분 채움 이미지 임시 사용
+        heroImgSrc: "/programs/skin/moisture-hero.png",
+        infoImgSrc: "/programs/skin/moisture-info.png",
 
         durationMin: 80,
 priceOnce: 200000,

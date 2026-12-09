@@ -105,6 +105,21 @@ export default function ProgramPage({ config }: { config: ProgramPageConfig }) {
 
   const current = programs[active];
 
+  const faqJsonLd = current.faqs?.length
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: current.faqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: f.a,
+          },
+        })),
+      }
+    : null;
+
   const goProgram = (slug: string) => {
     const idx = programs.findIndex((x) => x.slug === slug);
     if (idx >= 0) {
@@ -164,6 +179,13 @@ export default function ProgramPage({ config }: { config: ProgramPageConfig }) {
 
   return (
     <>
+      {faqJsonLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      ) : null}
+
       {showMobileTopButtons ? <MobileShell variant="manage" bookingUrl={bookingUrl} /> : null}
 
       {showTop ? (

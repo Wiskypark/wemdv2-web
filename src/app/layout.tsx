@@ -46,10 +46,45 @@ export const viewport = {
   userScalable: false,
 };
 
+const localBusinessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BeautySalon",
+  name: "위엠디에스테틱 본점",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "양재대로 1371, 둔촌빌딩 307호",
+    addressLocality: "강동구",
+    addressRegion: "서울특별시",
+    addressCountry: "KR",
+  },
+  telephone: "02-6959-8989",
+  url: "https://www.wemdibs.com",
+  image: "https://www.wemdibs.com/branches/dunchon/01.jpg",
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+      ],
+      opens: "10:00",
+      closes: "22:00",
+    },
+  ],
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ko" className={pretendard.variable}>
       <body className="font-sans antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+        />
         {children}
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}

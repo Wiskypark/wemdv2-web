@@ -4,6 +4,7 @@ import React from "react";
 
 import Header from "@/components/header/Header";
 import ReviewsSection from "@/components/sections/ReviewsSection";
+import StoreAmbienceSection from "@/components/sections/StoreAmbienceSection";
 import BrandStorySection from "@/components/brand/BrandStorySection";
 import BranchesSection from "@/components/sections/BranchesSection";
 import FranchiseSection from "@/components/sections/FranchiseSection";
@@ -78,6 +79,16 @@ export default function HomePage() {
             className="bg-white"
           >
             <ReviewsSection />
+          </section>
+
+          <div className="h-px w-full bg-zinc-100/80" />
+
+          <section
+            id="space"
+            style={{ scrollMarginTop: HEADER_H }}
+            className="bg-white"
+          >
+            <StoreAmbienceSection />
           </section>
 
           <div className="h-px w-full bg-zinc-100/80" />

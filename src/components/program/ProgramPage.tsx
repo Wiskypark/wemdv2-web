@@ -8,6 +8,7 @@ import Header from "@/components/header/Header";
 import Footer from "@/components/footer/Footer";
 import MobileShell from "@/components/_legacy/MobileShell";
 import { CONSULT_CHAT_URL } from "@/config/nav";
+import { getFaqsBySlug } from "@/config/faqData";
 
 import ProgramHero from "./ProgramHero";
 import ProgramTabs, { type ProgramTab } from "./ProgramTabs";
@@ -35,9 +36,6 @@ export type ProgramBase = {
 
   // 추천대상
   recommendedTargets?: string[];
-
-  // 자주 묻는 질문 (질문형 소제목 + 첫 문장에 답)
-  faqs?: { q: string; a: string }[];
 };
 
 export type ProgramPageConfig = {
@@ -74,15 +72,20 @@ export default function ProgramPage({ config }: { config: ProgramPageConfig }) {
     return idx >= 0 ? idx : 0;
   });
 
-  const hasFaqs = !!programs[active]?.faqs?.length;
+  const currentFaqs = useMemo(
+    () => getFaqsBySlug(programs[active]?.slug) ?? [],
+    [programs, active]
+  );
+  const hasFaqs = currentFaqs.length > 0;
 
+  // 0-6-2: 안내 → 구성 → 가격 → 예약 → 자주 묻는 질문 순서
   const tabs: ProgramTab[] = useMemo(
     () => [
       { id: "프로그램 안내", label: "프로그램 안내" },
       { id: "프로그램 구성", label: "프로그램 구성" },
-      ...(hasFaqs ? [{ id: "자주 묻는 질문" as const, label: "자주 묻는 질문" }] : []),
       { id: "가격", label: "가격" },
       { id: "예약", label: "예약" },
+      ...(hasFaqs ? [{ id: "자주 묻는 질문" as const, label: "자주 묻는 질문" }] : []),
     ],
     [hasFaqs]
   );
@@ -110,11 +113,11 @@ export default function ProgramPage({ config }: { config: ProgramPageConfig }) {
 
   const current = programs[active];
 
-  const faqJsonLd = current.faqs?.length
+  const faqJsonLd = currentFaqs.length
     ? {
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        mainEntity: current.faqs.map((f) => ({
+        mainEntity: currentFaqs.map((f) => ({
           "@type": "Question",
           name: f.q,
           acceptedAnswer: {
@@ -270,31 +273,6 @@ export default function ProgramPage({ config }: { config: ProgramPageConfig }) {
           </div>
         </section>
 
-        {current.faqs?.length ? (
-          <section id="자주 묻는 질문" className="bg-white">
-            <div ref={faqRef} className="mx-auto max-w-6xl px-5 py-12 md:px-8 md:py-16">
-              <div className="text-[12px] font-semibold tracking-[0.30em]" style={{ color: ACCENT }}>
-                Q&amp;A
-              </div>
-              <h2 className="mt-3 text-[28px] font-semibold tracking-tight text-zinc-900 md:text-[44px]">
-                자주 묻는 질문
-              </h2>
-              <div className="mt-8 md:mt-10 divide-y divide-zinc-200 border-y border-zinc-200">
-                {current.faqs.map((f) => (
-                  <div key={f.q} className="py-7 md:py-9">
-                    <h3 className="text-[20px] font-semibold tracking-tight text-zinc-900 md:text-[26px]">
-                      {f.q}
-                    </h3>
-                    <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-zinc-700 md:text-[17px]">
-                      {f.a}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
-        ) : null}
-
         <section id="가격" className="bg-white">
           <div ref={priceRef} className="mx-auto max-w-6xl px-5 py-12 md:px-8 md:py-16">
             <div className="text-[12px] font-semibold tracking-[0.30em]" style={{ color: ACCENT }}>
@@ -369,11 +347,36 @@ export default function ProgramPage({ config }: { config: ProgramPageConfig }) {
               </div>
             </div>
           </div>
-
-          <div className="bg-[#1A1A1A]">
-            <Footer />
-          </div>
         </section>
+
+        {hasFaqs ? (
+          <section id="자주 묻는 질문" className="bg-white">
+            <div ref={faqRef} className="mx-auto max-w-6xl px-5 py-12 md:px-8 md:py-16">
+              <div className="text-[12px] font-semibold tracking-[0.30em]" style={{ color: ACCENT }}>
+                Q&amp;A
+              </div>
+              <h2 className="mt-3 text-[28px] font-semibold tracking-tight text-zinc-900 md:text-[44px]">
+                자주 묻는 질문
+              </h2>
+              <div className="mt-8 md:mt-10 divide-y divide-zinc-200 border-y border-zinc-200">
+                {currentFaqs.map((f) => (
+                  <div key={f.q} className="py-7 md:py-9">
+                    <h3 className="text-[20px] font-semibold tracking-tight text-zinc-900 md:text-[26px]">
+                      {f.q}
+                    </h3>
+                    <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-zinc-700 md:text-[17px]">
+                      {f.a}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        ) : null}
+
+        <div className="bg-[#1A1A1A]">
+          <Footer />
+        </div>
       </main>
     </>
   );

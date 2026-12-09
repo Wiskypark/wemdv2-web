@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useEffect } from "react";
+import { MessageCircle } from "lucide-react";
+import { CONSULT_CHAT_URL } from "@/config/nav";
 
 const ACCENT = "#B71919";
 
@@ -180,7 +182,7 @@ export default function MembershipModal({ open, onClose, bookingUrl }: Props) {
               회원권은 결제일 기준 사용 기한이 적용됩니다. 자세한 사용 조건은 방문 상담 시 안내드립니다.
             </div>
 
-            <div className="mt-8">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a
                 href={bookingUrl}
                 target="_blank"
@@ -194,6 +196,20 @@ export default function MembershipModal({ open, onClose, bookingUrl }: Props) {
                 style={{ backgroundColor: ACCENT }}
               >
                 회원권 상담 예약하기
+              </a>
+              <a
+                href={CONSULT_CHAT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="
+                  inline-flex h-14 w-full items-center justify-center gap-2 rounded-2xl
+                  border border-zinc-300 text-[16px] font-semibold text-zinc-800
+                  transition active:scale-[0.99]
+                  md:h-15
+                "
+              >
+                <MessageCircle size={18} />
+                카카오톡 상담
               </a>
             </div>
           </div>

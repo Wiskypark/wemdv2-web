@@ -1,6 +1,9 @@
 export const BOOKING_URL =
   "https://map.naver.com/p/entry/place/1063607602?placePath=/ticket?entry=plt&fromPanelNum=1&additionalHeight=76&timestamp=202601231203&locale=ko&svcName=map_pcv5&from=map&fromPanelNum=1&additionalHeight=76&timestamp=202601231203&locale=ko&svcName=map_pcv5&searchType=place&lng=127.1360654&lat=37.5287128&c=15.00,0,0,0,dh";
 
+// 카카오톡 채널 채팅 상담 (0-5, Wisky 동의 2026-12-09)
+export const CONSULT_CHAT_URL = "https://pf.kakao.com/_aLvhX/chat";
+
 export type NavLink = {
   label: string;
   href: string;

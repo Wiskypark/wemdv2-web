@@ -10,8 +10,10 @@ import {
   type MutableRefObject,
 } from "react";
 import { useRouter } from "next/navigation";
+import { MessageCircle } from "lucide-react";
 import {
   BOOKING_URL,
+  CONSULT_CHAT_URL,
   NAV_ITEMS,
   type NavItem,
   type NavMega,
@@ -538,14 +540,26 @@ function MegaMenuTossLike({
                 프로그램 상세는 각 페이지에서 확인할 수 있어요.
               </div>
 
-              <a
-                href={BOOKING_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex h-[44px] items-center justify-center rounded-full bg-[#B90E0A] px-6 text-[14px] font-semibold text-white hover:bg-[#a40c09]"
-              >
-                예약하기
-              </a>
+              <div className="flex items-center gap-3">
+                <a
+                  href={CONSULT_CHAT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-[44px] items-center justify-center gap-1.5 rounded-full border border-zinc-300 px-5 text-[14px] font-semibold text-zinc-800 hover:border-zinc-400"
+                >
+                  <MessageCircle size={16} />
+                  카카오톡 상담
+                </a>
+
+                <a
+                  href={BOOKING_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex h-[44px] items-center justify-center rounded-full bg-[#B90E0A] px-6 text-[14px] font-semibold text-white hover:bg-[#a40c09]"
+                >
+                  예약하기
+                </a>
+              </div>
             </div>
           </div>
         </div>

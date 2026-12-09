@@ -121,9 +121,12 @@ export default function ReviewsSection() {
   const cardW = isDesktop ? 360 : Math.min(Math.round(vw * 0.8), 340);
   const cardH = isDesktop ? 430 : 360;
 
-  // 중앙정렬 기준(데스크탑 정중앙)
-  const centerX = Math.round((vw - cardW) / 2);
-  const baseTranslateX = -(index * (cardW + gap)) + centerX;
+  // 첫 카드를 콘텐츠 왼쪽 여백에 맞춰 시작(데스크탑은 섹션 좌측선과 동일, 모바일은 좌측 거터만큼만 inset)
+  const leftInset = isDesktop ? 0 : 16;
+  const trackWidth = count * cardW + (count - 1) * gap;
+  // 마지막 카드에서 오른쪽에 빈 공간이 남지 않도록, 트랙이 뷰포트보다 넓을 때만 우측 끝으로 고정
+  const minTranslateX = Math.min(leftInset, vw - trackWidth);
+  const baseTranslateX = Math.max(-(index * (cardW + gap)) + leftInset, minTranslateX);
 
   // 스와이프
   const dragging = useRef(false);
@@ -219,12 +222,13 @@ export default function ReviewsSection() {
           ref={wrapRef}
           className="relative mt-10 -mx-4 md:mx-0 overflow-hidden"
           style={{
+            // 왼쪽은 선명하게 시작하고, 오른쪽 끝에서만 다음 카드가 흐려지도록 오른쪽만 페이드
             WebkitMaskImage: isDesktop
-              ? "linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)"
-              : "none",
+              ? "linear-gradient(to right, black 0%, black 72%, transparent 100%)"
+              : "linear-gradient(to right, black 0%, black 80%, transparent 100%)",
             maskImage: isDesktop
-              ? "linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)"
-              : "none",
+              ? "linear-gradient(to right, black 0%, black 72%, transparent 100%)"
+              : "linear-gradient(to right, black 0%, black 80%, transparent 100%)",
           }}
         >
           {/* 데스크탑 화살표: 카드 영역 좌/우 끝으로 이동 */}
@@ -382,20 +386,12 @@ export default function ReviewsSection() {
             </div>
 
             {isDesktop ? (
-              <>
-                <div
-                  className="pointer-events-none absolute inset-y-0 left-0 w-16"
-                  style={{
-                    background: `linear-gradient(to right, ${FADE_BG} 0%, rgba(255,255,255,0) 100%)`,
-                  }}
-                />
-                <div
-                  className="pointer-events-none absolute inset-y-0 right-0 w-16"
-                  style={{
-                    background: `linear-gradient(to left, ${FADE_BG} 0%, rgba(255,255,255,0) 100%)`,
-                  }}
-                />
-              </>
+              <div
+                className="pointer-events-none absolute inset-y-0 right-0 w-16"
+                style={{
+                  background: `linear-gradient(to left, ${FADE_BG} 0%, rgba(255,255,255,0) 100%)`,
+                }}
+              />
             ) : null}
           </div>
         </div>

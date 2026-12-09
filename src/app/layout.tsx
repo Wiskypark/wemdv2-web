@@ -29,15 +29,18 @@ export const metadata: Metadata = {
     siteName: "위엠디 에스테틱",
     locale: "ko_KR",
     type: "website",
-    // TODO(2026-12-09, 소통보드 2단계): 전용 1200x630 썸네일 받으면 교체. 지금은 임시로 본점 사진 사용.
     images: [
       {
-        url: "/branches/dunchon/01.jpg",
-        width: 3024,
-        height: 3024,
-        alt: "위엠디 에스테틱 본점",
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "위엠디 에스테틱",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/og-image.png"],
   },
   icons: {
     icon: [

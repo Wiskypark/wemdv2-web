@@ -116,8 +116,8 @@ export default function BodyCareClient() {
         titleKo: "라운드 숄더 관리",
         titleEn: "Round Shoulder Treatment",
 
-        heroImgSrc: "/programs/body/round-shoulder-hero.png",
-        infoImgSrc: "/programs/body/round-shoulder-info.png",
+        heroImgSrc: "/programs/custom/round-shoulder-hero.png",
+        infoImgSrc: "/programs/custom/round-shoulder-info.png",
 
         durationMin: 70,
         priceOnce: 150000,

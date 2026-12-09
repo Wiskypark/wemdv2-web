@@ -48,7 +48,7 @@ export const NAV_ITEMS: NavItem[] = [
           },
           {
             label: "얼굴 V라인 관리",
-            href: "/face?p=ellazo-face",
+            href: "/face?p=face-vline",
           },
           {
             label: "작은 얼굴 관리",
@@ -137,19 +137,19 @@ export const NAV_ITEMS: NavItem[] = [
         links: [
           {
             label: "수분 채움",
-            href: "/skin?p=hydration-fill",
+            href: "/skin?p=moisture",
           },
           {
             label: "트러블 케어",
-            href: "/skin?p=trouble-care",
+            href: "/skin?p=trouble",
           },
           {
             label: "광채 채움",
-            href: "/skin?p=glow-fill",
+            href: "/skin?p=glow",
           },
           {
             label: "앰플 부스팅",
-            href: "/skin?p=ampoule-boosting",
+            href: "/skin?p=ampoule",
           },
         ],
       },

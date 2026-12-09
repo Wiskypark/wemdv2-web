@@ -176,8 +176,8 @@ export default function FaceCareClient() {
         titleKo: "웨딩 관리",
         titleEn: "Wedding Care",
 
-        heroImgSrc: "/programs/face/wedding-hero.png",
-        infoImgSrc: "/programs/face/wedding-info.png",
+        heroImgSrc: "/programs/custom/wedding-hero.png",
+        infoImgSrc: "/programs/custom/wedding-info.png",
 
         durationMin: 110,
         priceOnce: 200000,

@@ -9,7 +9,7 @@ export const DRAWER_ROUTES = {
   face: {
     items: [
       { title: "얼굴 리프팅 관리", href: "/face?p=facial-lifting" },
-      { title: "얼굴 V라인 관리", href: "/face?p=ellazo-face" },
+      { title: "얼굴 V라인 관리", href: "/face?p=face-vline" },
       { title: "작은 얼굴 관리", href: "/face?p=face-slimming" },
       { title: "얼굴 균형 관리", href: "/face?p=face-balance" },
       { title: "웨딩 관리", href: "/face?p=wedding" },
@@ -35,10 +35,10 @@ export const DRAWER_ROUTES = {
 
   skin: {
     items: [
-      { title: "수분 채움", href: "/skin?p=hydration-fill" },
-      { title: "트러블 케어", href: "/skin?p=trouble-care" },
-      { title: "광채 채움", href: "/skin?p=glow-fill" },
-      { title: "앰플 부스팅", href: "/skin?p=ampoule-boosting" },
+      { title: "수분 채움", href: "/skin?p=moisture" },
+      { title: "트러블 케어", href: "/skin?p=trouble" },
+      { title: "광채 채움", href: "/skin?p=glow" },
+      { title: "앰플 부스팅", href: "/skin?p=ampoule" },
     ],
   },
 } as const;

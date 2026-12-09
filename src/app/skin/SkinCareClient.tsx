@@ -5,6 +5,7 @@ import ProgramPage, {
   ProgramBase,
   ProgramPageConfig,
 } from "@/components/program/ProgramPage";
+import { BOOKING_URL } from "@/config/nav";
 
 export default function SkinCareClient() {
   const programs: ProgramBase[] = useMemo(
@@ -148,7 +149,7 @@ recommendedTargets: [
     heroImageSrc: "/programs/skin/moisture-hero.png",
     infoImageSrc: "/programs/skin/moisture-info.png",
 
-    bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL!,
+    bookingUrl: BOOKING_URL,
 
     programs,
   };

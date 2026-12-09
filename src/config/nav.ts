@@ -162,12 +162,12 @@ export const NAV_ITEMS: NavItem[] = [
   {
     type: "link",
     label: "지점 안내",
-    href: "#branches",
+    href: "/#branches",
   },
 
   {
     type: "link",
     label: "가맹 문의",
-    href: "#contact",
+    href: "/#franchise",
   },
 ];

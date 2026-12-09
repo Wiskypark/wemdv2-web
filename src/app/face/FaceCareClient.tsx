@@ -5,6 +5,7 @@ import ProgramPage, {
   ProgramBase,
   ProgramPageConfig,
 } from "@/components/program/ProgramPage";
+import { BOOKING_URL } from "@/config/nav";
 
 export default function FaceCareClient() {
   const programs: ProgramBase[] = useMemo(
@@ -217,7 +218,7 @@ export default function FaceCareClient() {
     heroImageSrc: "/programs/face/facial-lifting-hero.png",
     infoImageSrc: "/programs/face/facial-lifting-info.png",
 
-    bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL!,
+    bookingUrl: BOOKING_URL,
 
     programs,
   };

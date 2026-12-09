@@ -5,6 +5,7 @@ import ProgramPage, {
   type ProgramBase,
   type ProgramPageConfig,
 } from "@/components/program/ProgramPage";
+import { BOOKING_URL } from "@/config/nav";
 
 export default function BodyCareClient() {
   const programs: ProgramBase[] = useMemo(
@@ -149,16 +150,13 @@ export default function BodyCareClient() {
     []
   );
 
-  const BOOKING =
-    "https://map.naver.com/p/entry/place/1063607602?placePath=/ticket?entry=plt";
-
   const config: ProgramPageConfig = {
     basePath: "/body",
 
     heroImageSrc: "/programs/body/body-upper-hero.png",
     infoImageSrc: "/programs/body/body-upper-info.png",
 
-    bookingUrl: BOOKING,
+    bookingUrl: BOOKING_URL,
     programs,
   };
 

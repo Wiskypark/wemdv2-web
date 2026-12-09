@@ -313,18 +313,6 @@ export default function Header() {
                     router.push(ROUTES.skin.default)
                   }
                 />
-
-                <Link
-                  href="/faq"
-                  className={cn(
-                    "whitespace-nowrap text-[15px] font-semibold transition-colors lg:text-[17px]",
-                    headerIsWhite
-                      ? "text-zinc-900 hover:text-[#B90E0A]"
-                      : "text-white/90 hover:text-white"
-                  )}
-                >
-                  FAQ
-                </Link>
               </nav>
 
               <Divider

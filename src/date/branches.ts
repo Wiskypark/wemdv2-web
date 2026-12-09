@@ -17,7 +17,7 @@ export const BRANCHES: Branch[] = [
     short: "본사 직영점, 둔촌동역 1분",
     address: "서울특별시 강동구 양재대로 1371, 둔촌빌딩 307호",
     phone: "02-6959-8989",
-    hours: "매일 10:00 - 22:00 (휴무: 일요일 정기휴무)",
+    hours: "월~토 10:00 - 22:00 (일요일 휴무 · 공휴일은 별도 공지)",
     mapUrl: "https://naver.me/Gal4wfkv",
   },
   {

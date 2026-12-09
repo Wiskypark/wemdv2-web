@@ -49,7 +49,7 @@ export default function ProgramTabs({ accent, tabs, sectionRefs }: Props) {
   return (
     <div
       className="
-        sticky top-0 md:top-[78px]
+        sticky top-0 transition-[top] duration-300 md:top-[calc(78px+var(--mega-extra,0px))]
         z-[1200]
         bg-white/60 backdrop-blur
         ring-1 ring-black/5

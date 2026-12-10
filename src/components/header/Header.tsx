@@ -352,7 +352,7 @@ export default function Header() {
               </a>
 
               <a
-                href="/#franchise"
+                href="/franchise"
                 className={cn(
                   "whitespace-nowrap text-[14px] font-semibold transition-colors",
                   topText,

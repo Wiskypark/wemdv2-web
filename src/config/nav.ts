@@ -171,6 +171,6 @@ export const NAV_ITEMS: NavItem[] = [
   {
     type: "link",
     label: "가맹 문의",
-    href: "/#franchise",
+    href: "/franchise",
   },
 ];

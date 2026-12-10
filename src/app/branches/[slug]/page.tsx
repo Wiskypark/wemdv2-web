@@ -10,7 +10,7 @@ import StoreAmbienceSection from "@/components/sections/StoreAmbienceSection";
 import CtaButton from "@/components/booking/CtaButton";
 import ProgramDetailModal from "@/components/branch/ProgramDetailModal";
 import HandStory from "@/components/brand/HandStory";
-import Image from "next/image";
+import InstagramGlyph from "@/components/common/InstagramGlyph";
 
 const ACCENT = "#B71919";
 
@@ -122,9 +122,9 @@ export default function BranchDetailPage({ params }: Props) {
                     href={`https://www.instagram.com/${directorInstagram.handle}/`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`${director?.name ?? "대표원장"} 인스타그램`}
+                    aria-label={`${director?.name ?? "대표원장"} Instagram`}
                   >
-                    <Image src="/icons/instagram.svg" alt="" width={16} height={16} />
+                    <InstagramGlyph size={29} />
                   </a>
                 ) : null}
               </div>
@@ -151,9 +151,9 @@ export default function BranchDetailPage({ params }: Props) {
                   href={`https://www.instagram.com/${directorInstagram.handle}/`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`${director?.name ?? "대표원장"} 인스타그램`}
+                  aria-label={`${director?.name ?? "대표원장"} Instagram`}
                 >
-                  <Image src="/icons/instagram.svg" alt="" width={18} height={18} />
+                  <InstagramGlyph size={29} />
                 </a>
               ) : null}
             </div>

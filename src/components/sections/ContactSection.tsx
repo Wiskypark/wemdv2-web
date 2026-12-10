@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import CtaButton from "@/components/booking/CtaButton";
+import InstagramGlyph from "@/components/common/InstagramGlyph";
 import { HQ_INSTAGRAM } from "@/config/site";
 
 const ACCENT = "#B71919";
@@ -41,10 +41,10 @@ export default function ContactSection() {
             href={`https://www.instagram.com/${HQ_INSTAGRAM}/`}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="인스타그램"
-            className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-zinc-100 hover:bg-zinc-200"
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-zinc-200 bg-white px-5 text-[14px] font-semibold text-zinc-800 hover:border-zinc-300"
           >
-            <Image src="/icons/instagram.svg" alt="" width={20} height={20} />
+            <InstagramGlyph size={30} decorative />
+            인스타그램
           </a>
           <Link
             href="/franchise"

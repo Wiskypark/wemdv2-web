@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import InstagramGlyph from "@/components/common/InstagramGlyph";
 import type { BranchInstagram } from "@/config/branches";
 
 type Props = {
@@ -33,9 +33,7 @@ export default function InstagramButton({ accounts, className, listSide }: Props
 
   if (accounts.length === 0) return null;
 
-  const icon = (
-    <Image src="/icons/instagram.svg" alt="" aria-hidden width={18} height={18} className="shrink-0" />
-  );
+  const icon = <InstagramGlyph size={30} className="shrink-0" decorative />;
 
   if (accounts.length === 1) {
     return (
@@ -95,9 +93,7 @@ function InstaRow({ account, onClick }: { account: BranchInstagram; onClick: () 
       onClick={onClick}
       className="flex items-center gap-3 rounded-xl px-3 py-3 text-left hover:bg-zinc-50"
     >
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-zinc-100 text-[12px] font-semibold text-zinc-600">
-        {account.label.slice(0, 1)}
-      </span>
+      <InstagramGlyph size={30} className="shrink-0" decorative />
       <span className="min-w-0">
         <span className="block text-[13px] font-semibold text-zinc-900">{account.label}</span>
         <span className="block truncate text-[12px] text-zinc-500">@{account.handle}</span>

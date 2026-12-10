@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import InstagramGlyph from "@/components/common/InstagramGlyph";
 import { HQ_INSTAGRAM } from "@/config/site";
 
 export default function Footer() {
@@ -36,20 +37,15 @@ export default function Footer() {
 
           {/* RIGHT: SNS */}
           <div className="flex items-center gap-2 md:gap-3">
-            {/* Instagram */}
+            {/* Instagram — 0-16-3-4: 어두운 배경이라 컬러 glyph를 흰 원 위에 */}
             <Link
               href={`https://www.instagram.com/${HQ_INSTAGRAM}/`}
               target="_blank"
               rel="noreferrer"
-              className="grid h-12 w-12 place-items-center rounded-full transition hover:bg-white/10 active:scale-[0.98]"
+              className="grid h-12 w-12 place-items-center rounded-full bg-white transition active:scale-[0.98]"
               aria-label="Instagram"
             >
-              <Image
-                src="/icons/instagram.svg"
-                alt="Instagram"
-                width={44}
-                height={44}
-              />
+              <InstagramGlyph size={32} />
             </Link>
 
             {/* YouTube (비활성) */}

@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import InstagramGlyph from "@/components/common/InstagramGlyph";
 import type { Branch } from "@/config/branches";
 
 type Props = { branch: Branch };
@@ -40,9 +40,11 @@ export default function BranchFooter({ branch }: Props) {
                 href={`https://www.instagram.com/${a.handle}/`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-9 items-center gap-1.5 rounded-full bg-white/10 px-3 text-[12px] text-zinc-200 hover:bg-white/20"
+                className="flex h-10 items-center gap-2 rounded-full bg-white/10 py-0.5 pl-0.5 pr-3 text-[12px] text-zinc-200 hover:bg-white/20"
               >
-                <Image src="/icons/instagram.svg" alt="" width={16} height={16} />
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white">
+                  <InstagramGlyph size={29} decorative />
+                </span>
                 {a.label}
               </a>
             ))}

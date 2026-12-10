@@ -2,8 +2,8 @@
 
 import { HelpCircle, MessageCircle, CalendarCheck } from "lucide-react";
 import { usePathname } from "next/navigation";
-import Image from "next/image";
 import CtaButton from "@/components/booking/CtaButton";
+import InstagramGlyph from "@/components/common/InstagramGlyph";
 import { cn } from "@/lib/cn";
 import { HQ_INSTAGRAM } from "@/config/site";
 
@@ -46,15 +46,16 @@ export default function FloatingActionButtons() {
         <ButtonLabel>예약하기</ButtonLabel>
       </CtaButton>
 
-      {/* 0-14-3a: 본사는 계정 1개라 목록 없이 바로 이동, 예약하기 아래 아이콘만 */}
+      {/* 0-14-3a, 0-16-3-1: 본사는 계정 1개라 목록 없이 바로 이동, 예약하기 아래 아이콘만(Meta 공식 컬러 glyph) */}
       <a
         href={`https://www.instagram.com/${HQ_INSTAGRAM}/`}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="인스타그램"
-        className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-zinc-800 shadow-[0_10px_30px_rgba(0,0,0,0.18)] ring-1 ring-black/10 md:h-12 md:w-12"
+        title="Instagram"
+        aria-label="Instagram"
+        className="flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-[0_10px_30px_rgba(0,0,0,0.18)] outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 md:h-12 md:w-12"
       >
-        <Image src="/icons/instagram.svg" alt="" width={20} height={20} />
+        <InstagramGlyph size={30} />
       </a>
     </div>
   );

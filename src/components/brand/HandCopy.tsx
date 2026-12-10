@@ -1,16 +1,37 @@
 import FadeBlock from "./FadeBlock";
-import { HAND_STORY_PARAGRAPHS } from "@/config/brandCopy";
+import { HAND_STORY_PARAGRAPHS, HAND_STORY_EMPHASIS } from "@/config/brandCopy";
 
 type Props = {
   leadLarge?: boolean; // 0-15: 첫 줄은 제목급으로 크게
 };
 
+function renderLine(line: string, emphasisClass: string) {
+  const phrase = HAND_STORY_EMPHASIS.find((p) => line.includes(p));
+  if (!phrase) return line;
+
+  const idx = line.indexOf(phrase);
+  return (
+    <>
+      {line.slice(0, idx)}
+      <strong className={emphasisClass}>{phrase}</strong>
+      {line.slice(idx + phrase.length)}
+    </>
+  );
+}
+
 // 0-13-2, 0-15-2: 손 문안 A안. 문구는 src/config/brandCopy.ts 한 곳에서만 관리.
+// 0-15-2 보강: 지정된 두 구절만 굵게+한 단계 크게, 전체를 둥근 아이보리 박스에.
 export default function HandCopy({ leadLarge = false }: Props) {
   return (
-    <div className="mx-auto max-w-xl text-center">
+    <div
+      className="mx-auto max-w-[760px] rounded-[30px] px-7 py-10 text-center md:px-16 md:py-16"
+      style={{ backgroundColor: "#FAF6EE" }}
+    >
       {HAND_STORY_PARAGRAPHS.map((block, i) => {
         const isLead = leadLarge && i === 0;
+        const emphasisClass = isLead
+          ? "font-bold text-[30px] md:text-[38px]"
+          : "font-bold text-[19px] md:text-[22px]";
         return (
           <FadeBlock key={i} delay={i * 80}>
             <p
@@ -22,7 +43,7 @@ export default function HandCopy({ leadLarge = false }: Props) {
             >
               {block.map((line, j) => (
                 <span key={j}>
-                  {line}
+                  {renderLine(line, emphasisClass)}
                   {j < block.length - 1 ? <br /> : null}
                 </span>
               ))}

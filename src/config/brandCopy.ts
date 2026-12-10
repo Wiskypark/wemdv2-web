@@ -11,6 +11,9 @@ export const HAND_STORY_PARAGRAPHS: string[][] = [
   ["우리는 이 손을 감추지 않습니다.", "고객을 위해 쌓아 온 집중과 시간의 증거이기 때문입니다."],
 ];
 
+// 0-15-2 강조(Wisky 추가, 22:40): 이 두 구절만 굵게 + 한 단계 크게. 다른 단어는 강조하지 않음.
+export const HAND_STORY_EMPHASIS: string[] = ["아름답지 않은 손", "고객을 위해 쌓아 온 집중과 시간의 증거"];
+
 export const HAND_WAYS: { title: string; body: string }[] = [
   {
     title: "손으로 먼저 읽습니다",

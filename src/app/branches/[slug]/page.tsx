@@ -1,124 +1,79 @@
 // FILE: src/app/branches/[slug]/page.tsx
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { BRANCHES } from "@/config/branches";
-import { BOOKING_URL } from "@/config/nav";
+import { PROGRAM_CATALOG } from "@/config/programCatalog";
 import { yeonwoo } from "@/app/fonts";
+import Header from "@/components/header/Header";
+import MobileShell from "@/components/_legacy/MobileShell";
 import Footer from "@/components/footer/Footer";
+import ReviewsSection from "@/components/sections/ReviewsSection";
+import StoreAmbienceSection from "@/components/sections/StoreAmbienceSection";
+import CtaButton from "@/components/booking/CtaButton";
+
+const ACCENT = "#B71919";
 
 type Props = { params: { slug: string } };
+
+function formatKRW(n: number) {
+  return n.toLocaleString("ko-KR") + "원";
+}
 
 export default function BranchDetailPage({ params }: Props) {
   const router = useRouter();
 
-  // ✅ branch는 memo로 고정(훅은 항상 호출되도록 위에서 처리)
-  const branch = useMemo(() => {
-    return BRANCHES.find((b) => b.slug === params.slug) ?? null;
-  }, [params.slug]);
-
+  const branch = useMemo(() => BRANCHES.find((b) => b.slug === params.slug) ?? null, [params.slug]);
   const isFlagship = branch?.slug === "dunchon";
+  const isOpen = branch?.status === "open";
 
-  // ✅ photos
-  const photos: string[] = useMemo(() => {
-    const raw = branch?.photos;
-    return Array.isArray(raw) ? raw : [];
-  }, [branch?.photos]);
+  const director = branch?.director ?? null;
+  const directorPhotos = useMemo(() => {
+    if (!director) return [];
+    if (director.photos && director.photos.length > 0) return director.photos;
+    return director.photo ? [director.photo] : [];
+  }, [director]);
 
-  // ✅ director
-  const director = useMemo(() => {
-    return branch?.director ?? null;
-  }, [branch?.director]);
+  const storePhotos = useMemo(
+    () => (branch?.photos ?? []).map((src, i) => ({ src, alt: `${branch?.name ?? ""} 사진 ${i + 1}` })),
+    [branch]
+  );
 
-  // ✅ 지도 embed URL
-  const mapEmbedUrl: string | null = useMemo(() => {
-    if (!branch) return null;
-
-    // 1) config에 mapEmbedUrl이 있으면 우선 사용 (no-any)
-    const mapEmbedCandidate = (branch as unknown as { mapEmbedUrl?: string }).mapEmbedUrl;
-    if (typeof mapEmbedCandidate === "string" && mapEmbedCandidate.length > 0) {
-      return mapEmbedCandidate;
-    }
-
-    // 2) 없으면 주소로 구글맵 embed 자동 생성
-    const addr = branch.address;
-    if (!addr || addr === "준비중") return null;
-
-    const q = encodeURIComponent(addr);
-    return `https://www.google.com/maps?q=${q}&output=embed`;
+  const featured = useMemo(() => {
+    const slugs = branch?.featuredPrograms ?? [];
+    return slugs
+      .map((slug) => PROGRAM_CATALOG[slug])
+      .filter((p): p is NonNullable<typeof p> => !!p)
+      .map((p) => ({
+        ...p,
+        priceOnce: branch?.priceOverrides?.[p.slug] ?? p.priceOnce,
+      }));
   }, [branch]);
-
-  // ✅ 상단 갤러리
-  const scrollerRef = useRef<HTMLDivElement | null>(null);
-  const [activeIdx, setActiveIdx] = useState(0);
-
-  useEffect(() => {
-    const el = scrollerRef.current;
-    if (!el || photos.length <= 1) return;
-
-    const onScroll = () => {
-      const children = Array.from(el.children) as HTMLElement[];
-      if (!children.length) return;
-
-      const center = el.scrollLeft + el.clientWidth / 2;
-      let best = 0;
-      let bestDist = Infinity;
-
-      for (let i = 0; i < children.length; i++) {
-        const c = children[i];
-        const cCenter = c.offsetLeft + c.offsetWidth / 2;
-        const d = Math.abs(center - cCenter);
-        if (d < bestDist) {
-          bestDist = d;
-          best = i;
-        }
-      }
-      setActiveIdx(best);
-    };
-
-    onScroll();
-    el.addEventListener("scroll", onScroll, { passive: true });
-    return () => el.removeEventListener("scroll", onScroll);
-  }, [photos.length]);
-
-  const scrollToIndex = (next: number) => {
-    const el = scrollerRef.current;
-    if (!el) return;
-
-    const children = Array.from(el.children) as HTMLElement[];
-    if (!children.length) return;
-
-    const safe = (next + children.length) % children.length;
-    children[safe]?.scrollIntoView({
-      behavior: "smooth",
-      inline: "center",
-      block: "nearest",
-    });
-  };
 
   const telHref = useMemo(() => {
     if (!branch?.phone || branch.phone === "준비중") return null;
     return `tel:${branch.phone.replaceAll("-", "").replaceAll(" ", "")}`;
   }, [branch?.phone]);
 
-  // ✅ 여기서 렌더만 분기 (훅은 이미 다 호출됨)
+  const mapEmbedUrl = useMemo(() => {
+    if (!branch) return null;
+    if (branch.mapEmbedUrl) return branch.mapEmbedUrl;
+    const addr = branch.address;
+    if (!addr || addr === "준비중") return null;
+    return `https://www.google.com/maps?q=${encodeURIComponent(addr)}&output=embed`;
+  }, [branch]);
+
   if (!branch) {
     return (
       <main className="bg-white">
+        <div className="hidden md:block">
+          <Header />
+        </div>
         <div className="h-[78px]" aria-hidden />
         <section className="mx-auto max-w-6xl px-4 py-10">
-          <button
-            type="button"
-            onClick={() => router.back()}
-            className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-4 py-2 text-[13px] font-semibold text-zinc-800 shadow-[0_10px_30px_rgba(15,23,42,0.06)] transition hover:bg-zinc-50"
-          >
-            <span aria-hidden className="text-[16px] leading-none">
-              ←
-            </span>
-            뒤로
-          </button>
-
+          <BackButton onBack={() => router.back()} />
           <div className="mt-8 text-[16px] text-zinc-700">존재하지 않는 지점입니다.</div>
         </section>
       </main>
@@ -126,333 +81,312 @@ export default function BranchDetailPage({ params }: Props) {
   }
 
   return (
-    <main className="bg-white">
-      {/* fixed header space */}
+    <main className="bg-white pb-[88px] md:pb-0">
+      <div className="hidden md:block">
+        <Header />
+      </div>
+      <MobileShell variant="manage" />
       <div className="h-[78px]" aria-hidden />
 
-      <section className="mx-auto max-w-6xl px-4 py-6 md:py-8">
-        {/* 뒤로가기 */}
-        <div className="flex items-center">
-          <button
-            type="button"
-            onClick={() => router.back()}
-            className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-4 py-2 text-[13px] font-semibold text-zinc-800 shadow-[0_10px_30px_rgba(15,23,42,0.06)] transition hover:bg-zinc-50"
-            aria-label="뒤로가기"
-          >
-            <span aria-hidden className="text-[16px] leading-none">
-              ←
-            </span>
-            뒤로
-          </button>
-        </div>
+      <div className="mx-auto max-w-6xl px-4 pt-2">
+        <BackButton onBack={() => router.back()} />
+      </div>
 
-        {/* TITLE */}
-        <div className="mt-5 flex flex-col gap-2">
-          <div className="flex items-center gap-2">
-            <div
-              className={
-                isFlagship
-                  ? "text-[12px] font-semibold tracking-[0.22em] text-[#B90E0A]"
-                  : "text-[12px] font-semibold tracking-[0.22em] text-zinc-400"
-              }
-            >
-              {isFlagship ? "FLAGSHIP" : "BRANCH"}
-            </div>
-
-            {isFlagship ? (
-              <span className="rounded-full border border-[#B90E0A]/20 bg-[#B90E0A]/5 px-3 py-1 text-[12px] font-semibold text-[#B90E0A]">
-                본점
-              </span>
-            ) : null}
-          </div>
-
-          <h1 className="text-[30px] font-semibold tracking-tight text-zinc-900 md:text-[44px]">{branch.name}</h1>
-
-          {branch.short ? (
-            <p className="max-w-2xl text-[15px] leading-relaxed text-zinc-600 md:text-[16px]">{branch.short}</p>
-          ) : null}
-        </div>
-
-        {/* ===================== PHOTO SLOT (Swipe) ===================== */}
-        <div className="mt-6">
-          <div className="relative overflow-hidden rounded-3xl bg-zinc-100 shadow-[0_18px_70px_rgba(15,23,42,0.06)]">
-            {/* counter */}
-            <div className="pointer-events-none absolute right-4 top-4 z-10 rounded-full bg-black/30 px-3 py-1 text-[12px] font-semibold text-white backdrop-blur">
-              {photos.length > 0 ? `${activeIdx + 1} / ${photos.length}` : "0 / 0"}
-            </div>
-
-            {/* PC 전용 화살표 */}
-            {photos.length > 1 ? (
-              <>
-                <button
-                  type="button"
-                  onClick={() => scrollToIndex(activeIdx - 1)}
-                  className="
-                    hidden md:flex
-                    absolute left-4 top-1/2 z-10 -translate-y-1/2
-                    h-10 w-10 items-center justify-center rounded-full
-                    bg-black/20 text-white backdrop-blur
-                    transition hover:bg-black/30
-                  "
-                  aria-label="이전 사진"
-                >
-                  <span className="text-[18px]" aria-hidden>
-                    ‹
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => scrollToIndex(activeIdx + 1)}
-                  className="
-                    hidden md:flex
-                    absolute right-4 top-1/2 z-10 -translate-y-1/2
-                    h-10 w-10 items-center justify-center rounded-full
-                    bg-black/20 text-white backdrop-blur
-                    transition hover:bg-black/30
-                  "
-                  aria-label="다음 사진"
-                >
-                  <span className="text-[18px]" aria-hidden>
-                    ›
-                  </span>
-                </button>
-              </>
-            ) : null}
-
-            {photos.length === 0 ? (
-              <div className="flex h-[240px] w-full items-center justify-center text-[14px] text-zinc-500 md:h-[380px]">
-                지점 사진 준비중
-              </div>
-            ) : (
-              <div
-                ref={scrollerRef}
-                className="
-                  branchGallery
-                  flex w-full overflow-x-auto scroll-smooth
-                  snap-x snap-mandatory
-                  [scrollbar-width:none] [-ms-overflow-style:none]
-                "
-                style={{
-                  WebkitOverflowScrolling: "touch",
-                  overscrollBehaviorX: "contain",
-                }}
-                aria-label="지점 사진 갤러리"
-              >
-                {photos.map((src, i) => (
-                  <div key={`${src}-${i}`} className="relative w-full shrink-0 snap-center" aria-label={`${i + 1}번째 사진`}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={src}
-                      alt={`${branch.name} 사진 ${i + 1}`}
-                      className="h-[240px] w-full object-cover md:h-[380px]"
-                      draggable={false}
-                    />
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {photos.length > 1 ? (
-            <div className="mt-2 text-center text-[12px] text-zinc-400">좌우로 스와이프해서 사진을 확인하세요</div>
-          ) : null}
-        </div>
-
-        {/* ===================== PROFILE + INFO + CTA ===================== */}
-        <div className="mt-8 grid items-stretch gap-6 md:grid-cols-12">
-          {/* DIRECTOR */}
-          <div className="md:col-span-5">
-            <div className="h-full rounded-3xl bg-white p-8 shadow-[0_18px_70px_rgba(15,23,42,0.06)]">
-              <div className="text-[12px] font-semibold tracking-[0.22em] text-zinc-400">DIRECTOR</div>
-
-              <div className="mt-6 flex h-[calc(100%-24px)] flex-col">
-                <div className="flex items-stretch gap-6">
-                  <div className="w-[170px] shrink-0">
-                    {director?.photo ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={director.photo}
-                        alt={`${director.name} 프로필`}
-                        className="h-[220px] w-full rounded-3xl object-cover"
-                        draggable={false}
-                      />
-                    ) : (
-                      <div className="flex h-[220px] w-full items-center justify-center rounded-3xl bg-zinc-100 text-[13px] font-semibold text-zinc-500">
-                        PROFILE
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="flex min-w-0 flex-1 flex-col justify-between">
-                    <div className="pt-2">
-                      <div className="text-[32px] leading-none text-zinc-900/90">
-                        <span className="opacity-90">“</span>
-                      </div>
-
-                      <div className="mt-6">
-                        <div className={`${yeonwoo.className} text-[18px] leading-relaxed text-zinc-800`}>
-                          15년 경력으로 고객님만의 황금비율을 찾아드립니다.
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="flex items-end justify-between">
-                      <div />
-                      <div className="text-[32px] leading-none text-zinc-900/90">
-                        <span className="opacity-90">”</span>
-                      </div>
-                    </div>
-
-                    <div className="pt-2 text-right">
-                      <div className="text-[13px] text-zinc-500">{director?.title ?? "대표원장"}</div>
-                      <div
-                        className={`mt-1 text-[18px] font-normal tracking-[0.1em] text-zinc-800 ${yeonwoo.className}`}
-                      >
-                        {director?.name ?? "신 예 나"}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* INFORMATION */}
-          <div className="md:col-span-7">
-            <div className="relative h-full overflow-hidden rounded-3xl bg-white p-8 shadow-[0_18px_70px_rgba(15,23,42,0.06)]">
-              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_0%,rgba(185,14,10,0.06),transparent_44%)]" />
-
-              <div className="relative z-10 flex h-full flex-col">
-                <div className="text-[12px] font-semibold tracking-[0.22em] text-zinc-400">INFORMATION</div>
-
-                <div className="mt-6 space-y-4 text-[15px] leading-relaxed">
-                  <InfoItem icon="pin" value={branch.address || "준비중"} />
-                  <InfoItem icon="clock" value={branch.hours || "준비중"} />
-                  <InfoItem icon="phone" value={branch.phone || "준비중"} />
-                </div>
-
-                <div className="mt-auto pt-8">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <a
-                      href={BOOKING_URL}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="
-                        inline-flex h-[46px] items-center justify-center rounded-full
-                        bg-[#B90E0A] px-6 text-[14px] font-semibold text-white
-                        transition hover:bg-[#a40c09] active:scale-[0.99]
-                      "
-                    >
-                      간편 예약
-                    </a>
-
-                    {telHref ? (
-                      <a
-                        href={telHref}
-                        className="
-                          inline-flex h-[46px] items-center justify-center rounded-full
-                          bg-zinc-100 px-6 text-[14px] font-semibold text-zinc-900
-                          transition hover:bg-zinc-200/70 active:scale-[0.99]
-                        "
-                      >
-                        전화 예약
-                      </a>
-                    ) : (
-                      <button
-                        type="button"
-                        disabled
-                        className="inline-flex h-[46px] cursor-not-allowed items-center justify-center rounded-full bg-zinc-100 px-6 text-[14px] font-semibold text-zinc-400"
-                      >
-                        전화 준비중
-                      </button>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* ===================== MAP ===================== */}
-        <div className="mt-10">
-          <div className="mb-3 text-[14px] font-semibold text-zinc-900">오시는 길</div>
-
-          <div className="overflow-hidden rounded-3xl bg-white shadow-[0_18px_70px_rgba(15,23,42,0.08)]">
-            {mapEmbedUrl ? (
-              <iframe
-                title={`${branch.name} 지도`}
-                src={mapEmbedUrl}
-                className="h-[260px] w-full md:h-[420px]"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
+      {/* ===== 1) 대표원장 히어로 ===== */}
+      <section className="relative mt-4 overflow-hidden bg-zinc-900 md:mt-6">
+        <div className="mx-auto grid max-w-6xl gap-0 md:grid-cols-2 md:gap-8 md:px-4">
+          <div className="relative aspect-[4/5] w-full md:aspect-auto md:h-[520px] md:rounded-[28px]">
+            {directorPhotos.length > 0 ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={directorPhotos[0]}
+                alt={`${director?.name ?? branch.name} 대표원장`}
+                className="h-full w-full object-cover md:rounded-[28px]"
+                draggable={false}
               />
             ) : (
-              <div className="flex h-[260px] w-full items-center justify-center bg-zinc-50 text-[14px] text-zinc-500 md:h-[420px]">
-                지도 준비중
+              <div className="flex h-full w-full items-center justify-center bg-zinc-800 text-[13px] text-zinc-400 md:rounded-[28px]">
+                대표원장 사진 준비중
               </div>
             )}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent md:hidden" />
+
+            {/* 모바일: 사진 위 글 겹침 */}
+            <div className="absolute inset-x-0 bottom-0 p-6 text-white md:hidden">
+              <div className="text-[12px] font-semibold tracking-[0.22em] text-white/70">
+                {isFlagship ? "FLAGSHIP" : "BRANCH"}
+              </div>
+              <h1 className="mt-2 text-[26px] font-semibold tracking-tight">{branch.name}</h1>
+              {director?.quote ? (
+                <p className={`mt-3 text-[16px] leading-relaxed ${yeonwoo.className}`}>“{director.quote}”</p>
+              ) : null}
+              <div className="mt-3 text-[13px] text-white/80">
+                {director?.title ?? "대표원장"} {director?.name ?? ""}
+              </div>
+            </div>
+          </div>
+
+          {/* PC: 우측 글 */}
+          <div className="hidden flex-col justify-center py-10 text-white md:flex">
+            <div className="text-[12px] font-semibold tracking-[0.22em] text-white/60">
+              {isFlagship ? "FLAGSHIP" : "BRANCH"}
+            </div>
+            <h1 className="mt-3 text-[40px] font-semibold tracking-tight">{branch.name}</h1>
+            {branch.short ? <p className="mt-2 text-[15px] text-white/70">{branch.short}</p> : null}
+
+            {director?.quote ? (
+              <p className={`mt-8 max-w-md text-[26px] leading-relaxed ${yeonwoo.className}`}>“{director.quote}”</p>
+            ) : null}
+
+            <div className="mt-8 text-[14px] text-white/80">
+              <span className="font-semibold text-white">{director?.name ?? "대표원장"}</span>{" "}
+              {director?.title ?? "대표원장"}
+            </div>
           </div>
         </div>
       </section>
 
-      <div className="mt-6 bg-[#1A1A1A]">
+      {/* ===== 2) 손 구간 ===== */}
+      <section className="bg-white">
+        <div className="mx-auto max-w-6xl px-4 py-10 md:py-16">
+          <SectionLabel text="HANDS" />
+          {branch.hands && branch.hands.media.length > 0 ? (
+            <div className="mt-5 grid gap-3 md:grid-cols-3">
+              {branch.hands.media.map((src, i) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  key={src}
+                  src={src}
+                  alt={`${director?.name ?? branch.name} 손 ${i + 1}`}
+                  className="aspect-[4/3] w-full rounded-[20px] object-cover"
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="mt-5 flex h-[180px] w-full items-center justify-center rounded-[20px] bg-zinc-100 text-[14px] text-zinc-500 md:h-[240px]">
+              자료 대기: 대표원장 손 사진/영상
+            </div>
+          )}
+          {branch.hands?.caption ? (
+            <p className="mt-4 text-center text-[14px] text-zinc-600">{branch.hands.caption}</p>
+          ) : null}
+        </div>
+      </section>
+
+      {/* ===== 3) 원장 소개 ===== */}
+      {director?.bio && director.bio.length > 0 ? (
+        <section className="bg-zinc-50">
+          <div className="mx-auto max-w-6xl px-4 py-10 md:py-16">
+            <SectionLabel text="DIRECTOR" />
+            {director.bioIsSample ? (
+              <div className="mt-4 inline-flex items-center rounded-full bg-red-600 px-3 py-1 text-[12px] font-semibold text-white">
+                샘플 — 실제 이력으로 교체 예정
+              </div>
+            ) : null}
+            <ul className="mt-5 space-y-2">
+              {director.bio.map((line) => (
+                <li key={line} className="text-[15px] leading-relaxed text-zinc-800">
+                  · {line}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
+
+      {/* ===== 4) 대표 관리 & 가격 ===== */}
+      {featured.length > 0 ? (
+        <section className="bg-white">
+          <div className="mx-auto max-w-6xl px-4 py-10 md:py-16">
+            <SectionLabel text="SIGNATURE CARE" />
+            {isFlagship ? (
+              <p className="mt-2 text-[13px] text-zinc-500">표시 가격은 둔촌본점 기준입니다.</p>
+            ) : null}
+            <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {featured.map((p) => (
+                <Link
+                  key={p.slug}
+                  href={p.href}
+                  className="group rounded-3xl bg-white p-6 ring-1 ring-black/10 shadow-[0_18px_70px_rgba(15,23,42,0.08)] transition-transform hover:-translate-y-[2px]"
+                >
+                  <div className="text-[16px] font-semibold text-zinc-900">{p.titleKo}</div>
+                  <div className="mt-2 text-[13px] text-zinc-500">{p.durationMin}분</div>
+                  <div className="mt-4 text-[18px] font-semibold" style={{ color: ACCENT }}>
+                    {formatKRW(p.priceOnce)}
+                  </div>
+                </Link>
+              ))}
+            </div>
+            <div className="mt-6">
+              <Link
+                href="/face"
+                className="inline-flex items-center gap-2 text-[13px] font-semibold text-zinc-700 hover:text-[#B71919]"
+              >
+                전체 프로그램 보기 →
+              </Link>
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      {/* ===== 5) 영업시간 ===== */}
+      <section className="bg-zinc-50">
+        <div className="mx-auto max-w-6xl px-4 py-10 md:py-16">
+          <SectionLabel text="HOURS" />
+          <div className="mt-5 max-w-md overflow-hidden rounded-2xl bg-white ring-1 ring-black/10">
+            {(branch.businessHours ?? []).map((h, i) => (
+              <div
+                key={h.day}
+                className={`flex items-center justify-between px-5 py-3 text-[14px] ${
+                  i > 0 ? "border-t border-zinc-100" : ""
+                }`}
+              >
+                <span className="font-semibold text-zinc-700">{h.day}</span>
+                <span className="text-zinc-600">{h.open === "-" ? "휴무" : `${h.open} - ${h.close}`}</span>
+              </div>
+            ))}
+          </div>
+          {branch.holidayNote ? <p className="mt-3 text-[13px] text-zinc-500">{branch.holidayNote}</p> : null}
+
+          <div className="mt-6">
+            <CtaButton
+              action="book"
+              className="inline-flex h-12 items-center justify-center rounded-full bg-[#B71919] px-6 text-[14px] font-semibold text-white transition hover:bg-[#9c1515]"
+            >
+              실시간 예약 가능 시간 보기
+            </CtaButton>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== 6) 고객 후기 ===== */}
+      <section id="reviews" className="scroll-mt-[78px] bg-white">
+        <ReviewsSection branch={branch.slug} />
+      </section>
+
+      {/* ===== 7) 매장 사진 ===== */}
+      <section className="bg-white">
+        <StoreAmbienceSection photos={storePhotos} title={`${branch.name}, 이런 공간입니다`} />
+      </section>
+
+      {/* ===== 8) 오시는 길 ===== */}
+      <section className="bg-zinc-50">
+        <div className="mx-auto max-w-6xl px-4 py-10 md:py-16">
+          <SectionLabel text="LOCATION" />
+
+          <div className="mt-5 overflow-hidden rounded-3xl bg-white shadow-[0_18px_70px_rgba(15,23,42,0.08)]">
+            {mapEmbedUrl ? (
+              <iframe
+                title={`${branch.name} 지도`}
+                src={mapEmbedUrl}
+                className="h-[260px] w-full md:h-[380px]"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            ) : (
+              <div className="flex h-[260px] w-full items-center justify-center text-[14px] text-zinc-500 md:h-[380px]">
+                지도 준비중
+              </div>
+            )}
+          </div>
+
+          <div className="mt-5 space-y-2 text-[15px] text-zinc-800">
+            <div>{branch.address || "준비중"}</div>
+            <div>{branch.phone || "준비중"}</div>
+            {branch.parking ? <div className="text-zinc-600">{branch.parking}</div> : null}
+          </div>
+
+          <div className="mt-5 flex flex-wrap gap-3">
+            {branch.naverMapUrl ? (
+              <a
+                href={branch.naverMapUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex h-11 items-center justify-center rounded-full bg-zinc-100 px-5 text-[13px] font-semibold text-zinc-800 hover:bg-zinc-200"
+              >
+                네이버 지도
+              </a>
+            ) : null}
+            {branch.kakaoMapUrl ? (
+              <a
+                href={branch.kakaoMapUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex h-11 items-center justify-center rounded-full bg-zinc-100 px-5 text-[13px] font-semibold text-zinc-800 hover:bg-zinc-200"
+              >
+                카카오맵
+              </a>
+            ) : null}
+            {telHref ? (
+              <a
+                href={telHref}
+                className="inline-flex h-11 items-center justify-center rounded-full bg-zinc-100 px-5 text-[13px] font-semibold text-zinc-800 hover:bg-zinc-200"
+              >
+                전화하기
+              </a>
+            ) : null}
+          </div>
+        </div>
+      </section>
+
+      <div className="bg-[#1A1A1A]">
         <Footer />
       </div>
 
-      {/* webkit scrollbar hide */}
-      <style jsx global>{`
-        .branchGallery::-webkit-scrollbar {
-          display: none;
-        }
-      `}</style>
+      {/* ===== 9) 하단 고정 바(모바일) / 오른쪽 플로팅(PC) — 이 지점 예약/상담만 ===== */}
+      {isOpen ? (
+        <>
+          <div className="fixed inset-x-0 bottom-0 z-[4000] flex gap-2 bg-white p-3 shadow-[0_-10px_30px_rgba(0,0,0,0.12)] md:hidden">
+            <CtaButton
+              action="consult"
+              className="inline-flex h-12 flex-1 items-center justify-center rounded-full bg-zinc-100 text-[14px] font-semibold text-zinc-900"
+            >
+              상담하기
+            </CtaButton>
+            <CtaButton
+              action="book"
+              className="inline-flex h-12 flex-1 items-center justify-center rounded-full bg-[#B71919] text-[14px] font-semibold text-white"
+            >
+              예약하기
+            </CtaButton>
+          </div>
+
+          <div className="fixed right-6 top-1/2 z-[4000] hidden -translate-y-1/2 flex-col gap-3 md:flex">
+            <CtaButton
+              action="consult"
+              className="inline-flex h-12 items-center justify-center rounded-full bg-white px-5 text-[14px] font-semibold text-zinc-900 shadow-[0_10px_30px_rgba(0,0,0,0.18)] ring-1 ring-black/10"
+            >
+              상담하기
+            </CtaButton>
+            <CtaButton
+              action="book"
+              className="inline-flex h-12 items-center justify-center rounded-full bg-[#B71919] px-5 text-[14px] font-semibold text-white shadow-[0_10px_30px_rgba(0,0,0,0.18)]"
+            >
+              예약하기
+            </CtaButton>
+          </div>
+        </>
+      ) : null}
     </main>
   );
 }
 
-function InfoItem({ icon, value }: { icon: "pin" | "clock" | "phone"; value: string }) {
-  const Icon = () => {
-    if (icon === "pin") {
-      return (
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
-          <path d="M12 22s7-4.5 7-12a7 7 0 10-14 0c0 7.5 7 12 7 12z" stroke="currentColor" strokeWidth="1.7" />
-          <path d="M12 13a3 3 0 100-6 3 3 0 000 6z" stroke="currentColor" strokeWidth="1.7" />
-        </svg>
-      );
-    }
-    if (icon === "clock") {
-      return (
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
-          <path d="M12 22a10 10 0 110-20 10 10 0 010 20z" stroke="currentColor" strokeWidth="1.7" />
-          <path
-            d="M12 7v6l4 2"
-            stroke="currentColor"
-            strokeWidth="1.7"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      );
-    }
-    return (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
-        <path
-          d="M22 16.5v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.5 4.2 2 2 0 014.5 2h3a2 2 0 012 1.7c.2 1.2.5 2.4 1 3.5a2 2 0 01-.5 2.1L9 10.3a16 16 0 006 6l1-1a2 2 0 012.1-.5c1.1.5 2.3.8 3.5 1A2 2 0 0122 16.5z"
-          stroke="currentColor"
-          strokeWidth="1.7"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    );
-  };
+function SectionLabel({ text }: { text: string }) {
+  return <div className="text-[12px] font-semibold tracking-[0.22em] text-zinc-400">{text}</div>;
+}
 
+function BackButton({ onBack }: { onBack: () => void }) {
   return (
-    <div className="flex items-start gap-3">
-      <div className="mt-[2px] text-zinc-400">
-        <Icon />
-      </div>
-      <div className="text-zinc-900">{value}</div>
-    </div>
+    <button
+      type="button"
+      onClick={onBack}
+      className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-4 py-2 text-[13px] font-semibold text-zinc-800 shadow-[0_10px_30px_rgba(15,23,42,0.06)] transition hover:bg-zinc-50"
+      aria-label="뒤로가기"
+    >
+      <span aria-hidden className="text-[16px] leading-none">
+        ←
+      </span>
+      뒤로
+    </button>
   );
 }

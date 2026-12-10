@@ -2,42 +2,43 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import Modal from "@/components/common/Modal";
 
 const ACCENT = "#B71919";
 
-const PHOTOS = [
-  { src: "/branches/dunchon/01.jpg", alt: "위엠디 둔촌본점 내부 1" },
-  { src: "/branches/dunchon/02.jpg", alt: "위엠디 둔촌본점 내부 2" },
-  { src: "/branches/dunchon/03.jpg", alt: "위엠디 둔촌본점 내부 3" },
-  { src: "/branches/dunchon/04.jpg", alt: "위엠디 둔촌본점 내부 4" },
-];
+type Photo = { src: string; alt: string };
 
-export default function StoreAmbienceSection() {
+type Props = {
+  photos: Photo[];
+  title?: string;
+  desc?: string;
+};
+
+// 0-11-2-7: 지점 페이지에서 재사용. photos는 호출하는 쪽(지점 config)에서 넘겨준다.
+export default function StoreAmbienceSection({ photos, title = "매장은 이런 공간입니다", desc }: Props) {
   const [openIdx, setOpenIdx] = useState<number | null>(null);
+
+  if (photos.length === 0) {
+    return (
+      <section className="bg-white">
+        <div className="mx-auto max-w-6xl px-4 py-14 md:px-8">
+          <SectionHeading title={title} desc={desc} />
+          <div className="mt-8 flex h-[200px] items-center justify-center rounded-[20px] bg-zinc-100 text-[14px] text-zinc-500">
+            매장 사진 준비중
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="bg-white">
       <div className="mx-auto max-w-6xl px-4 py-14 md:px-8">
-        <div className="text-left md:text-center">
-          <div
-            className="font-['Pretendard'] font-bold text-[13px] tracking-[0.28em]"
-            style={{ color: ACCENT }}
-          >
-            SPACE
-          </div>
-          <h2 className="mt-2 font-['Pretendard'] font-light text-[26px] leading-[32px] text-zinc-900 md:text-[34px] md:leading-[40px]">
-            위엠디 둔촌본점, 이런 공간입니다
-          </h2>
-          <p className="mt-2 font-['Pretendard'] font-light text-[15px] text-zinc-500 md:text-[16px]">
-            편안하게 쉬어 가실 수 있도록 준비했습니다.
-          </p>
-        </div>
+        <SectionHeading title={title} desc={desc} />
 
         {/* PC: 2x2 그리드 / 모바일: 가로 스와이프 */}
         <div className="mt-8 hidden gap-4 md:grid md:grid-cols-2">
-          {PHOTOS.map((p, i) => (
+          {photos.map((p, i) => (
             <button
               key={p.src}
               type="button"
@@ -65,7 +66,7 @@ export default function StoreAmbienceSection() {
             md:hidden
           "
         >
-          {PHOTOS.map((p, i) => (
+          {photos.map((p, i) => (
             <button
               key={p.src}
               type="button"
@@ -73,14 +74,7 @@ export default function StoreAmbienceSection() {
               className="relative aspect-[4/3] w-[78vw] shrink-0 snap-start overflow-hidden rounded-[18px] ring-1 ring-black/5"
               aria-label={`${p.alt} 크게 보기`}
             >
-              <Image
-                src={p.src}
-                alt={p.alt}
-                fill
-                loading="lazy"
-                sizes="80vw"
-                className="object-cover"
-              />
+              <Image src={p.src} alt={p.alt} fill loading="lazy" sizes="80vw" className="object-cover" />
             </button>
           ))}
 
@@ -90,27 +84,18 @@ export default function StoreAmbienceSection() {
             }
           `}</style>
         </div>
-
-        <div className="mt-8 text-center">
-          <Link
-            href="/branches/dunchon"
-            className="inline-flex h-12 items-center justify-center rounded-full border border-zinc-300 px-6 text-[14px] font-semibold text-zinc-800 hover:border-zinc-400"
-          >
-            지점 안내 보기
-          </Link>
-        </div>
       </div>
 
       <Modal open={openIdx !== null} onClose={() => setOpenIdx(null)} labelledBy="store-ambience-modal-title">
         {openIdx !== null ? (
           <div className="p-3">
             <p id="store-ambience-modal-title" className="sr-only">
-              {PHOTOS[openIdx].alt}
+              {photos[openIdx].alt}
             </p>
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[16px]">
               <Image
-                src={PHOTOS[openIdx].src}
-                alt={PHOTOS[openIdx].alt}
+                src={photos[openIdx].src}
+                alt={photos[openIdx].alt}
                 fill
                 sizes="(min-width: 768px) 560px, 92vw"
                 className="object-cover"
@@ -120,5 +105,21 @@ export default function StoreAmbienceSection() {
         ) : null}
       </Modal>
     </section>
+  );
+}
+
+function SectionHeading({ title, desc }: { title: string; desc?: string }) {
+  return (
+    <div className="text-left md:text-center">
+      <div className="font-['Pretendard'] font-bold text-[13px] tracking-[0.28em]" style={{ color: ACCENT }}>
+        SPACE
+      </div>
+      <h2 className="mt-2 font-['Pretendard'] font-light text-[26px] leading-[32px] text-zinc-900 md:text-[34px] md:leading-[40px]">
+        {title}
+      </h2>
+      {desc ? (
+        <p className="mt-2 font-['Pretendard'] font-light text-[15px] text-zinc-500 md:text-[16px]">{desc}</p>
+      ) : null}
+    </div>
   );
 }

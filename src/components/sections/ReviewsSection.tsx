@@ -43,13 +43,21 @@ function ArrowIcon({ dir }: { dir: "left" | "right" }) {
   );
 }
 
-export default function ReviewsSection() {
-  const count = REVIEWS.length;
+type Props = {
+  branch?: string; // 0-11-1: 지점 slug로 걸러서 보여줄 때 사용(지점 페이지)
+};
+
+export default function ReviewsSection({ branch }: Props) {
+  const reviews = useMemo(
+    () => (branch ? REVIEWS.filter((r) => r.branch === branch) : REVIEWS),
+    [branch]
+  );
+  const count = reviews.length;
 
   // 무한 루프: 리뷰 배열을 3번 이어 붙이고 가운데 구간(count ~ count*2-1)에서 시작.
   // index는 계속 늘어나기만 하다가(또는 줄기만 하다가) 가운데 구간을 벗어나면
   // 애니메이션 없이 count만큼 되돌려서 같은 자리처럼 보이게 한다.
-  const extended = useMemo(() => [...REVIEWS, ...REVIEWS, ...REVIEWS], []);
+  const extended = useMemo(() => [...reviews, ...reviews, ...reviews], [reviews]);
   const [index, setIndex] = useState(count);
   const [skipTransition, setSkipTransition] = useState(false);
 

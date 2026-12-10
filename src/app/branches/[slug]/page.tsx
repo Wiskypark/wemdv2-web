@@ -1,18 +1,14 @@
 // FILE: src/app/branches/[slug]/page.tsx
 "use client";
 
-import { useMemo } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useCallback, useMemo, useState } from "react";
 import { BRANCHES } from "@/config/branches";
-import { PROGRAM_CATALOG } from "@/config/programCatalog";
+import { PROGRAM_CATALOG, PROGRAM_CATALOG_LIST, type ProgramCatalogEntry } from "@/config/programCatalog";
 import { yeonwoo } from "@/app/fonts";
-import Header from "@/components/header/Header";
-import MobileShell from "@/components/_legacy/MobileShell";
-import Footer from "@/components/footer/Footer";
 import ReviewsSection from "@/components/sections/ReviewsSection";
 import StoreAmbienceSection from "@/components/sections/StoreAmbienceSection";
 import CtaButton from "@/components/booking/CtaButton";
+import ProgramDetailModal from "@/components/branch/ProgramDetailModal";
 
 const ACCENT = "#B71919";
 
@@ -23,11 +19,8 @@ function formatKRW(n: number) {
 }
 
 export default function BranchDetailPage({ params }: Props) {
-  const router = useRouter();
-
   const branch = useMemo(() => BRANCHES.find((b) => b.slug === params.slug) ?? null, [params.slug]);
   const isFlagship = branch?.slug === "dunchon";
-  const isOpen = branch?.status === "open";
 
   const director = branch?.director ?? null;
   const directorPhotos = useMemo(() => {
@@ -41,16 +34,28 @@ export default function BranchDetailPage({ params }: Props) {
     [branch]
   );
 
+  const withOverride = useCallback(
+    (p: ProgramCatalogEntry) => ({
+      ...p,
+      priceOnce: branch?.priceOverrides?.[p.slug] ?? p.priceOnce,
+    }),
+    [branch]
+  );
+
   const featured = useMemo(() => {
     const slugs = branch?.featuredPrograms ?? [];
     return slugs
       .map((slug) => PROGRAM_CATALOG[slug])
-      .filter((p): p is NonNullable<typeof p> => !!p)
-      .map((p) => ({
-        ...p,
-        priceOnce: branch?.priceOverrides?.[p.slug] ?? p.priceOnce,
-      }));
-  }, [branch]);
+      .filter((p): p is ProgramCatalogEntry => !!p)
+      .map(withOverride);
+  }, [branch, withOverride]);
+
+  const fullCatalog = useMemo(() => PROGRAM_CATALOG_LIST.map(withOverride), [withOverride]);
+
+  const [openProgramSlug, setOpenProgramSlug] = useState<string | null>(null);
+  const openProgram = openProgramSlug ? fullCatalog.find((p) => p.slug === openProgramSlug) ?? null : null;
+
+  const [showFullPriceTable, setShowFullPriceTable] = useState(false);
 
   const telHref = useMemo(() => {
     if (!branch?.phone || branch.phone === "준비중") return null;
@@ -68,32 +73,15 @@ export default function BranchDetailPage({ params }: Props) {
   if (!branch) {
     return (
       <main className="bg-white">
-        <div className="hidden md:block">
-          <Header />
-        </div>
-        <div className="h-[78px]" aria-hidden />
-        <section className="mx-auto max-w-6xl px-4 py-10">
-          <BackButton onBack={() => router.back()} />
-          <div className="mt-8 text-[16px] text-zinc-700">존재하지 않는 지점입니다.</div>
-        </section>
+        <section className="mx-auto max-w-6xl px-4 py-10 text-[16px] text-zinc-700">존재하지 않는 지점입니다.</section>
       </main>
     );
   }
 
   return (
-    <main className="bg-white pb-[88px] md:pb-0">
-      <div className="hidden md:block">
-        <Header />
-      </div>
-      <MobileShell variant="manage" />
-      <div className="h-[78px]" aria-hidden />
-
-      <div className="mx-auto max-w-6xl px-4 pt-2">
-        <BackButton onBack={() => router.back()} />
-      </div>
-
+    <main className="bg-white">
       {/* ===== 1) 대표원장 히어로 ===== */}
-      <section className="relative mt-4 overflow-hidden bg-zinc-900 md:mt-6">
+      <section id="hero" className="relative overflow-hidden bg-zinc-900">
         <div className="mx-auto grid max-w-6xl gap-0 md:grid-cols-2 md:gap-8 md:px-4">
           <div className="relative aspect-[4/5] w-full md:aspect-auto md:h-[520px] md:rounded-[28px]">
             {directorPhotos.length > 0 ? (
@@ -167,15 +155,12 @@ export default function BranchDetailPage({ params }: Props) {
               자료 대기: 대표원장 손 사진/영상
             </div>
           )}
-          {branch.hands?.caption ? (
-            <p className="mt-4 text-center text-[14px] text-zinc-600">{branch.hands.caption}</p>
-          ) : null}
         </div>
       </section>
 
       {/* ===== 3) 원장 소개 ===== */}
       {director?.bio && director.bio.length > 0 ? (
-        <section className="bg-zinc-50">
+        <section id="director" className="scroll-mt-[64px] bg-zinc-50">
           <div className="mx-auto max-w-6xl px-4 py-10 md:py-16">
             <SectionLabel text="DIRECTOR" />
             {director.bioIsSample ? (
@@ -194,9 +179,9 @@ export default function BranchDetailPage({ params }: Props) {
         </section>
       ) : null}
 
-      {/* ===== 4) 대표 관리 & 가격 ===== */}
+      {/* ===== 4) 대표 관리 (누르면 지점 안 모달) ===== */}
       {featured.length > 0 ? (
-        <section className="bg-white">
+        <section id="care" className="scroll-mt-[64px] bg-white">
           <div className="mx-auto max-w-6xl px-4 py-10 md:py-16">
             <SectionLabel text="SIGNATURE CARE" />
             {isFlagship ? (
@@ -204,35 +189,30 @@ export default function BranchDetailPage({ params }: Props) {
             ) : null}
             <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {featured.map((p) => (
-                <Link
+                <button
                   key={p.slug}
-                  href={p.href}
-                  className="group rounded-3xl bg-white p-6 ring-1 ring-black/10 shadow-[0_18px_70px_rgba(15,23,42,0.08)] transition-transform hover:-translate-y-[2px]"
+                  type="button"
+                  onClick={() => setOpenProgramSlug(p.slug)}
+                  className="group rounded-3xl bg-white p-6 text-left ring-1 ring-black/10 shadow-[0_18px_70px_rgba(15,23,42,0.08)] transition-transform hover:-translate-y-[2px]"
                 >
                   <div className="text-[16px] font-semibold text-zinc-900">{p.titleKo}</div>
                   <div className="mt-2 text-[13px] text-zinc-500">{p.durationMin}분</div>
                   <div className="mt-4 text-[18px] font-semibold" style={{ color: ACCENT }}>
                     {formatKRW(p.priceOnce)}
                   </div>
-                </Link>
+                  <div className="mt-3 text-[12px] font-semibold text-zinc-400 group-hover:text-[#B71919]">자세히 보기 →</div>
+                </button>
               ))}
-            </div>
-            <div className="mt-6">
-              <Link
-                href="/face"
-                className="inline-flex items-center gap-2 text-[13px] font-semibold text-zinc-700 hover:text-[#B71919]"
-              >
-                전체 프로그램 보기 →
-              </Link>
             </div>
           </div>
         </section>
       ) : null}
 
-      {/* ===== 5) 영업시간 ===== */}
-      <section className="bg-zinc-50">
+      {/* ===== 5) 가격·영업시간 ===== */}
+      <section id="pricehours" className="scroll-mt-[64px] bg-zinc-50">
         <div className="mx-auto max-w-6xl px-4 py-10 md:py-16">
-          <SectionLabel text="HOURS" />
+          <SectionLabel text="HOURS & PRICE" />
+
           <div className="mt-5 max-w-md overflow-hidden rounded-2xl bg-white ring-1 ring-black/10">
             {(branch.businessHours ?? []).map((h, i) => (
               <div
@@ -256,21 +236,55 @@ export default function BranchDetailPage({ params }: Props) {
               실시간 예약 가능 시간 보기
             </CtaButton>
           </div>
+
+          <div className="mt-10">
+            <button
+              type="button"
+              onClick={() => setShowFullPriceTable((v) => !v)}
+              className="inline-flex items-center gap-2 text-[13px] font-semibold text-zinc-700 hover:text-[#B71919]"
+            >
+              전체 가격표 {showFullPriceTable ? "접기" : "펼치기"}
+              <span aria-hidden>{showFullPriceTable ? "▲" : "▼"}</span>
+            </button>
+
+            {showFullPriceTable ? (
+              <div className="mt-4 overflow-hidden rounded-2xl bg-white ring-1 ring-black/10">
+                {fullCatalog.map((p, i) => (
+                  <button
+                    key={p.slug}
+                    type="button"
+                    onClick={() => setOpenProgramSlug(p.slug)}
+                    className={`flex w-full items-center justify-between px-5 py-3 text-left text-[14px] hover:bg-zinc-50 ${
+                      i > 0 ? "border-t border-zinc-100" : ""
+                    }`}
+                  >
+                    <span className="text-zinc-800">{p.titleKo}</span>
+                    <span className="flex items-center gap-3 text-zinc-600">
+                      <span>{p.durationMin}분</span>
+                      <span className="font-semibold" style={{ color: ACCENT }}>
+                        {formatKRW(p.priceOnce)}
+                      </span>
+                    </span>
+                  </button>
+                ))}
+              </div>
+            ) : null}
+          </div>
         </div>
       </section>
 
       {/* ===== 6) 고객 후기 ===== */}
-      <section id="reviews" className="scroll-mt-[78px] bg-white">
+      <section id="reviews" className="scroll-mt-[64px] bg-white">
         <ReviewsSection branch={branch.slug} />
       </section>
 
       {/* ===== 7) 매장 사진 ===== */}
-      <section className="bg-white">
+      <section id="store" className="scroll-mt-[64px] bg-white">
         <StoreAmbienceSection photos={storePhotos} title={`${branch.name}, 이런 공간입니다`} />
       </section>
 
       {/* ===== 8) 오시는 길 ===== */}
-      <section className="bg-zinc-50">
+      <section id="location" className="scroll-mt-[64px] bg-zinc-50">
         <div className="mx-auto max-w-6xl px-4 py-10 md:py-16">
           <SectionLabel text="LOCATION" />
 
@@ -329,64 +343,11 @@ export default function BranchDetailPage({ params }: Props) {
         </div>
       </section>
 
-      <div className="bg-[#1A1A1A]">
-        <Footer />
-      </div>
-
-      {/* ===== 9) 하단 고정 바(모바일) / 오른쪽 플로팅(PC) — 이 지점 예약/상담만 ===== */}
-      {isOpen ? (
-        <>
-          <div className="fixed inset-x-0 bottom-0 z-[4000] flex gap-2 bg-white p-3 shadow-[0_-10px_30px_rgba(0,0,0,0.12)] md:hidden">
-            <CtaButton
-              action="consult"
-              className="inline-flex h-12 flex-1 items-center justify-center rounded-full bg-zinc-100 text-[14px] font-semibold text-zinc-900"
-            >
-              상담하기
-            </CtaButton>
-            <CtaButton
-              action="book"
-              className="inline-flex h-12 flex-1 items-center justify-center rounded-full bg-[#B71919] text-[14px] font-semibold text-white"
-            >
-              예약하기
-            </CtaButton>
-          </div>
-
-          <div className="fixed right-6 top-1/2 z-[4000] hidden -translate-y-1/2 flex-col gap-3 md:flex">
-            <CtaButton
-              action="consult"
-              className="inline-flex h-12 items-center justify-center rounded-full bg-white px-5 text-[14px] font-semibold text-zinc-900 shadow-[0_10px_30px_rgba(0,0,0,0.18)] ring-1 ring-black/10"
-            >
-              상담하기
-            </CtaButton>
-            <CtaButton
-              action="book"
-              className="inline-flex h-12 items-center justify-center rounded-full bg-[#B71919] px-5 text-[14px] font-semibold text-white shadow-[0_10px_30px_rgba(0,0,0,0.18)]"
-            >
-              예약하기
-            </CtaButton>
-          </div>
-        </>
-      ) : null}
+      <ProgramDetailModal program={openProgram} onClose={() => setOpenProgramSlug(null)} />
     </main>
   );
 }
 
 function SectionLabel({ text }: { text: string }) {
   return <div className="text-[12px] font-semibold tracking-[0.22em] text-zinc-400">{text}</div>;
-}
-
-function BackButton({ onBack }: { onBack: () => void }) {
-  return (
-    <button
-      type="button"
-      onClick={onBack}
-      className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-4 py-2 text-[13px] font-semibold text-zinc-800 shadow-[0_10px_30px_rgba(15,23,42,0.06)] transition hover:bg-zinc-50"
-      aria-label="뒤로가기"
-    >
-      <span aria-hidden className="text-[16px] leading-none">
-        ←
-      </span>
-      뒤로
-    </button>
-  );
 }

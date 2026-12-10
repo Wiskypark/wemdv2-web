@@ -12,14 +12,13 @@ import {
 import { useRouter } from "next/navigation";
 import { MessageCircle } from "lucide-react";
 import {
-  BOOKING_URL,
-  CONSULT_CHAT_URL,
   NAV_ITEMS,
   type NavItem,
   type NavMega,
 } from "@/config/nav";
 import { cn } from "@/lib/cn";
 import MembershipModal from "@/components/membership/MembershipModal";
+import CtaButton from "@/components/booking/CtaButton";
 
 const ROUTES = {
   face: {
@@ -320,14 +319,12 @@ export default function Header() {
                 colorClass={dividerColor}
               />
 
-              <a
-                href={BOOKING_URL}
-                target="_blank"
-                rel="noreferrer"
+              <CtaButton
+                action="book"
                 className="ml-5 hidden h-10 shrink-0 items-center whitespace-nowrap rounded-full bg-[#B71919] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#9c1515] md:inline-flex lg:ml-6 lg:text-[15px]"
               >
                 예약하기
-              </a>
+              </CtaButton>
             </div>
 
             <div className="ml-6 flex shrink-0 items-center gap-5 lg:gap-7">
@@ -374,7 +371,6 @@ export default function Header() {
       <MembershipModal
         open={membershipOpen}
         onClose={() => setMembershipOpen(false)}
-        bookingUrl={BOOKING_URL}
       />
     </>
   );
@@ -529,24 +525,20 @@ function MegaMenuTossLike({
               </div>
 
               <div className="flex items-center gap-3">
-                <a
-                  href={CONSULT_CHAT_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <CtaButton
+                  action="consult"
                   className="inline-flex h-[44px] items-center justify-center gap-1.5 rounded-full border border-zinc-300 px-5 text-[14px] font-semibold text-zinc-800 hover:border-zinc-400"
                 >
                   <MessageCircle size={16} />
                   카카오톡 상담
-                </a>
+                </CtaButton>
 
-                <a
-                  href={BOOKING_URL}
-                  target="_blank"
-                  rel="noreferrer"
+                <CtaButton
+                  action="book"
                   className="inline-flex h-[44px] items-center justify-center rounded-full bg-[#B90E0A] px-6 text-[14px] font-semibold text-white hover:bg-[#a40c09]"
                 >
                   예약하기
-                </a>
+                </CtaButton>
               </div>
             </div>
           </div>

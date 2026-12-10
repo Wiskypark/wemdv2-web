@@ -3,7 +3,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import MobileDrawer from "@/components/drawer/MobileDrawer";
-import { BOOKING_URL as DEFAULT_BOOKING_URL } from "@/config/nav";
+import CtaButton from "@/components/booking/CtaButton";
 
 const ACCENT = "#B71919";
 
@@ -26,8 +26,7 @@ export default function MobileShell({
 }: Props) {
   // (현재 파일에서는 안 쓰지만, props로 받는 건 의미 있음)
   void showReviewsLink;
-
-  const BOOKING = bookingUrl || DEFAULT_BOOKING_URL;
+  void bookingUrl; // 0-11-3: 예약 버튼은 CtaButton이 지점 선택 시트/지점 링크를 알아서 처리
 
   const consultTelHref = useMemo(() => {
     const CONSULT_TEL = "02-6959-8989";
@@ -168,10 +167,8 @@ export default function MobileShell({
 
       {/* ================= HOME: 예약 FAB (드로어 열리면 숨김) ================= */}
       {variant === "home" && !open ? (
-        <a
-          href={BOOKING}
-          target="_blank"
-          rel="noreferrer"
+        <CtaButton
+          action="book"
           aria-label="예약하기"
           className="
             md:hidden fixed right-5 z-[9000]
@@ -211,7 +208,7 @@ export default function MobileShell({
               }
             }
           `}</style>
-        </a>
+        </CtaButton>
       ) : null}
 
       {/* ================= TOP 버튼 (드로어 열리면 숨김) ================= */}
@@ -251,7 +248,6 @@ export default function MobileShell({
       <MobileDrawer
         open={open}
         onClose={() => setOpen(false)}
-        bookingUrl={BOOKING}
         consultTelHref={consultTelHref}
         variant={variant}
       />

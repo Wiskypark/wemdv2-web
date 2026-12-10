@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Script from "next/script";
 import FloatingActionButtons from "@/components/common/FloatingActionButtons";
+import { BranchPickerProvider } from "@/components/booking/BranchPickerContext";
 
 // 구글 애널리틱스(GA4) 측정 ID
 const GA_ID = "G-BXEB96775L";
@@ -99,8 +100,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
         />
-        {children}
-        <FloatingActionButtons />
+        <BranchPickerProvider>
+          {children}
+          <FloatingActionButtons />
+        </BranchPickerProvider>
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
           strategy="afterInteractive"

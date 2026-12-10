@@ -2,14 +2,13 @@
 
 import React, { useEffect } from "react";
 import { MessageCircle } from "lucide-react";
-import { CONSULT_CHAT_URL } from "@/config/nav";
+import CtaButton from "@/components/booking/CtaButton";
 
 const ACCENT = "#B71919";
 
 type Props = {
   open: boolean;
   onClose: () => void;
-  bookingUrl: string;
 };
 
 const memberships = [
@@ -39,7 +38,7 @@ const memberships = [
   },
 ];
 
-export default function MembershipModal({ open, onClose, bookingUrl }: Props) {
+export default function MembershipModal({ open, onClose }: Props) {
   useEffect(() => {
     if (!open) return;
 
@@ -183,10 +182,8 @@ export default function MembershipModal({ open, onClose, bookingUrl }: Props) {
             </div>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a
-                href={bookingUrl}
-                target="_blank"
-                rel="noreferrer"
+              <CtaButton
+                action="book"
                 className="
                   inline-flex h-14 w-full items-center justify-center rounded-2xl
                   text-[16px] font-semibold text-white
@@ -196,11 +193,9 @@ export default function MembershipModal({ open, onClose, bookingUrl }: Props) {
                 style={{ backgroundColor: ACCENT }}
               >
                 회원권 상담 예약하기
-              </a>
-              <a
-                href={CONSULT_CHAT_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+              </CtaButton>
+              <CtaButton
+                action="consult"
                 className="
                   inline-flex h-14 w-full items-center justify-center gap-2 rounded-2xl
                   border border-zinc-300 text-[16px] font-semibold text-zinc-800
@@ -210,7 +205,7 @@ export default function MembershipModal({ open, onClose, bookingUrl }: Props) {
               >
                 <MessageCircle size={18} />
                 카카오톡 상담
-              </a>
+              </CtaButton>
             </div>
           </div>
         </div>

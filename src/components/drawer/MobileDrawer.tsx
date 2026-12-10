@@ -4,7 +4,6 @@ import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { DRAWER_INFO_LINKS, DRAWER_ROUTES } from "./drawerData";
-import { BOOKING_URL } from "@/config/nav";
 import MembershipModal from "@/components/membership/MembershipModal";
 
 const ACCENT = "#B71919";
@@ -214,7 +213,6 @@ console.log(DRAWER_ROUTES.skin);
       <MembershipModal
         open={membershipOpen}
         onClose={() => setMembershipOpen(false)}
-        bookingUrl={BOOKING_URL}
       />
     </>
   );

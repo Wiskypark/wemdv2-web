@@ -7,8 +7,8 @@ import { MessageCircle } from "lucide-react";
 import Header from "@/components/header/Header";
 import Footer from "@/components/footer/Footer";
 import MobileShell from "@/components/_legacy/MobileShell";
-import { CONSULT_CHAT_URL } from "@/config/nav";
 import { getFaqsBySlug } from "@/config/faqData";
+import CtaButton from "@/components/booking/CtaButton";
 
 import ProgramHero from "./ProgramHero";
 import ProgramTabs, { type ProgramTab } from "./ProgramTabs";
@@ -281,6 +281,7 @@ export default function ProgramPage({ config }: { config: ProgramPageConfig }) {
             <h2 className="mt-3 text-[28px] font-semibold tracking-tight text-zinc-900 md:text-[44px]">
               관리 가격 안내
             </h2>
+            <p className="mt-2 text-[13px] text-zinc-500">둔촌본점 기준</p>
 
             <div className="mt-10">
               <PriceCards
@@ -326,23 +327,19 @@ export default function ProgramPage({ config }: { config: ProgramPageConfig }) {
                 <div className="mt-2 text-[13px] text-white/90 md:text-[15px]">네이버 예약 페이지로 바로 이동합니다.</div>
 
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                  <a
-                    href={bookingUrl}
-                    target="_blank"
-                    rel="noreferrer"
+                  <CtaButton
+                    action="book"
                     className="inline-flex h-12 w-full items-center justify-center rounded-2xl bg-white text-[15px] font-semibold text-zinc-900 active:scale-[0.99] md:h-14 md:text-[16px]"
                   >
                     예약하기
-                  </a>
-                  <a
-                    href={CONSULT_CHAT_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  </CtaButton>
+                  <CtaButton
+                    action="consult"
                     className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl border border-white/60 text-[15px] font-semibold text-white active:scale-[0.99] md:h-14 md:text-[16px]"
                   >
                     <MessageCircle size={18} />
                     카카오톡 상담
-                  </a>
+                  </CtaButton>
                 </div>
               </div>
             </div>

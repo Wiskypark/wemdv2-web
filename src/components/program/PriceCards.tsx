@@ -135,8 +135,11 @@ function PriceCard({
         <div className="bg-white px-5 py-6">
           <div className="min-h-[20px] text-right">
             {hasOriginal ? (
-              <div className="text-[13px] font-medium text-zinc-400 line-through">
-                {formatPrice(originalPrice)}
+              <div className="flex items-baseline justify-end gap-1.5">
+                <span className="text-[11px] font-medium text-zinc-400">1회 기준</span>
+                <span className="text-[13px] font-medium text-zinc-400 line-through">
+                  {formatPrice(originalPrice)}
+                </span>
               </div>
             ) : (
               <div className="text-[13px] text-transparent">.</div>

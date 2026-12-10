@@ -84,7 +84,7 @@ export default function Footer() {
 
         <div className="mt-10 border-t border-white/10 pt-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="text-[12px] text-zinc-400">
-            © 2025 WeMD lbs. All rights reserved.
+            © 2025 WeMD ibs. All rights reserved.
           </div>
           <div className="flex gap-6 text-[12px] text-zinc-400">
             <Link href="#" className="transition hover:text-white">

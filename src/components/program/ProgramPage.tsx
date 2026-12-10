@@ -3,9 +3,12 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { MessageCircle } from "lucide-react";
 import Header from "@/components/header/Header";
 import Footer from "@/components/footer/Footer";
 import MobileShell from "@/components/_legacy/MobileShell";
+import { CONSULT_CHAT_URL } from "@/config/nav";
+import { getFaqsBySlug } from "@/config/faqData";
 
 import ProgramHero from "./ProgramHero";
 import ProgramTabs, { type ProgramTab } from "./ProgramTabs";
@@ -33,9 +36,6 @@ export type ProgramBase = {
 
   // 추천대상
   recommendedTargets?: string[];
-
-  // 자주 묻는 질문 (질문형 소제목 + 첫 문장에 답)
-  faqs?: { q: string; a: string }[];
 };
 
 export type ProgramPageConfig = {
@@ -66,21 +66,29 @@ export default function ProgramPage({ config }: { config: ProgramPageConfig }) {
   const sp = useSearchParams();
   const { basePath, programs, bookingUrl, heroImageSrc, infoImageSrc } = config;
 
+  // 주소의 ?p= 값으로 처음부터 맞는 프로그램을 그린다 (검색 로봇 · AI 가 받는 첫 HTML 에도 그 프로그램 내용이 담기게)
+  const [active, setActive] = useState(() => {
+    const idx = programs.findIndex((x) => x.slug === sp.get("p"));
+    return idx >= 0 ? idx : 0;
+  });
+
+  const currentFaqs = useMemo(
+    () => getFaqsBySlug(programs[active]?.slug) ?? [],
+    [programs, active]
+  );
+  const hasFaqs = currentFaqs.length > 0;
+
+  // 0-6-2: 안내 → 구성 → 가격 → 예약 → 자주 묻는 질문 순서
   const tabs: ProgramTab[] = useMemo(
     () => [
       { id: "프로그램 안내", label: "프로그램 안내" },
       { id: "프로그램 구성", label: "프로그램 구성" },
       { id: "가격", label: "가격" },
       { id: "예약", label: "예약" },
+      ...(hasFaqs ? [{ id: "자주 묻는 질문" as const, label: "자주 묻는 질문" }] : []),
     ],
-    []
+    [hasFaqs]
   );
-
-  // 주소의 ?p= 값으로 처음부터 맞는 프로그램을 그린다 (검색 로봇 · AI 가 받는 첫 HTML 에도 그 프로그램 내용이 담기게)
-  const [active, setActive] = useState(() => {
-    const idx = programs.findIndex((x) => x.slug === sp.get("p"));
-    return idx >= 0 ? idx : 0;
-  });
 
   useEffect(() => {
   const p = sp.get("p");
@@ -105,6 +113,21 @@ export default function ProgramPage({ config }: { config: ProgramPageConfig }) {
 
   const current = programs[active];
 
+  const faqJsonLd = currentFaqs.length
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: currentFaqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: f.a,
+          },
+        })),
+      }
+    : null;
+
   const goProgram = (slug: string) => {
     const idx = programs.findIndex((x) => x.slug === slug);
     if (idx >= 0) {
@@ -120,6 +143,7 @@ export default function ProgramPage({ config }: { config: ProgramPageConfig }) {
   // ✅ 섹션 refs (any 제거: HTMLDivElement로 통일)
   const infoRef = useRef<HTMLDivElement | null>(null);
   const processRef = useRef<HTMLDivElement | null>(null);
+  const faqRef = useRef<HTMLDivElement | null>(null);
   const priceRef = useRef<HTMLDivElement | null>(null);
   const reservationRef = useRef<HTMLDivElement | null>(null);
 
@@ -127,6 +151,7 @@ export default function ProgramPage({ config }: { config: ProgramPageConfig }) {
     () => ({
       "프로그램 안내": infoRef,
       "프로그램 구성": processRef,
+      "자주 묻는 질문": faqRef,
       가격: priceRef,
       예약: reservationRef,
     }),
@@ -164,6 +189,13 @@ export default function ProgramPage({ config }: { config: ProgramPageConfig }) {
 
   return (
     <>
+      {faqJsonLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      ) : null}
+
       {showMobileTopButtons ? <MobileShell variant="manage" bookingUrl={bookingUrl} /> : null}
 
       {showTop ? (
@@ -241,28 +273,6 @@ export default function ProgramPage({ config }: { config: ProgramPageConfig }) {
           </div>
         </section>
 
-        {current.faqs?.length ? (
-          <section id="자주 묻는 질문" className="bg-white">
-            <div className="mx-auto max-w-6xl px-5 py-12 md:px-8 md:py-16">
-              <div className="text-[12px] font-semibold tracking-[0.30em]" style={{ color: ACCENT }}>
-                Q&amp;A
-              </div>
-              <div className="mt-6 divide-y divide-zinc-200 border-y border-zinc-200">
-                {current.faqs.map((f) => (
-                  <div key={f.q} className="py-7 md:py-9">
-                    <h2 className="text-[20px] font-semibold tracking-tight text-zinc-900 md:text-[26px]">
-                      {f.q}
-                    </h2>
-                    <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-zinc-700 md:text-[17px]">
-                      {f.a}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
-        ) : null}
-
         <section id="가격" className="bg-white">
           <div ref={priceRef} className="mx-auto max-w-6xl px-5 py-12 md:px-8 md:py-16">
             <div className="text-[12px] font-semibold tracking-[0.30em]" style={{ color: ACCENT }}>
@@ -285,7 +295,7 @@ export default function ProgramPage({ config }: { config: ProgramPageConfig }) {
                   {
                     type: "ten",
                     price: current.priceTen,
-                    originalPrice: current.priceOnce * 10,
+                    originalPrice: current.priceOnce,
                     durationMin: current.durationMin,
                   },
                 ]}
@@ -315,7 +325,7 @@ export default function ProgramPage({ config }: { config: ProgramPageConfig }) {
                 </div>
                 <div className="mt-2 text-[13px] text-white/90 md:text-[15px]">네이버 예약 페이지로 바로 이동합니다.</div>
 
-                <div className="mt-8">
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                   <a
                     href={bookingUrl}
                     target="_blank"
@@ -324,15 +334,49 @@ export default function ProgramPage({ config }: { config: ProgramPageConfig }) {
                   >
                     예약하기
                   </a>
+                  <a
+                    href={CONSULT_CHAT_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl border border-white/60 text-[15px] font-semibold text-white active:scale-[0.99] md:h-14 md:text-[16px]"
+                  >
+                    <MessageCircle size={18} />
+                    카카오톡 상담
+                  </a>
                 </div>
               </div>
             </div>
           </div>
-
-          <div className="bg-[#1A1A1A]">
-            <Footer />
-          </div>
         </section>
+
+        {hasFaqs ? (
+          <section id="자주 묻는 질문" className="bg-white">
+            <div ref={faqRef} className="mx-auto max-w-6xl px-5 py-12 md:px-8 md:py-16">
+              <div className="text-[12px] font-semibold tracking-[0.30em]" style={{ color: ACCENT }}>
+                Q&amp;A
+              </div>
+              <h2 className="mt-3 text-[28px] font-semibold tracking-tight text-zinc-900 md:text-[44px]">
+                자주 묻는 질문
+              </h2>
+              <div className="mt-8 md:mt-10 divide-y divide-zinc-200 border-y border-zinc-200">
+                {currentFaqs.map((f) => (
+                  <div key={f.q} className="py-7 md:py-9">
+                    <h3 className="text-[20px] font-semibold tracking-tight text-zinc-900 md:text-[26px]">
+                      {f.q}
+                    </h3>
+                    <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-zinc-700 md:text-[17px]">
+                      {f.a}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        ) : null}
+
+        <div className="bg-[#1A1A1A]">
+          <Footer />
+        </div>
       </main>
     </>
   );

@@ -40,7 +40,7 @@ export default function ProgramHero({
   }, [open]);
 
   return (
-    <section className="relative pt-0 md:pt-[78px]">
+    <section className="relative pt-0 transition-[padding-top] duration-300 md:pt-[calc(78px+var(--mega-extra,0px))]">
       <div className="relative">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img

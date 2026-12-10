@@ -5,10 +5,48 @@ import ProgramPage, {
   ProgramBase,
   ProgramPageConfig,
 } from "@/components/program/ProgramPage";
+import { BOOKING_URL } from "@/config/nav";
 
 export default function FaceCareClient() {
   const programs: ProgramBase[] = useMemo(
     () => [
+      {
+        slug: "face-slimming",
+        titleKo: "작은 얼굴 관리",
+        titleEn: "Face Slimming Treatment",
+
+        heroImgSrc: "/programs/face/face-slimming-hero.png",
+        infoImgSrc: "/programs/face/face-slimming-info.png",
+
+        durationMin: 80,
+        priceOnce: 150000,
+        priceTen: 120000,
+
+        steps: [
+          "클렌징",
+          "어깨·목 (데콜테)",
+          "두피",
+          "탄력 관리",
+          "골선 관리",
+          "팩",
+          "마무리",
+        ],
+
+        introTitle: "WeMD 작은 얼굴 관리",
+
+        introBody:
+          "WeMD만의 독창적인 골선 테라피로 수술 없이 자연스럽게 얼굴형을 다듬어 동안 이미지와 다운사이징 효과를 연출합니다.",
+
+        recommendedTargets: [
+          "얼굴 축소를 원하시는 분",
+          "사각턱이나 광대가 고민이신 분",
+          "수술 없이 부드러운 얼굴형을 원하시는 분",
+          "긴 얼굴이나 팔자 주름이 고민이신 분",
+          "카메라 앞에서 자신 있고 싶으신 분",
+        ],
+        // FAQ는 src/config/faqData.ts로 이동(0-6-3, 중복 제거)
+      },
+
       {
         slug: "facial-lifting",
         titleKo: "얼굴 리프팅 관리",
@@ -80,65 +118,6 @@ export default function FaceCareClient() {
       },
 
       {
-        slug: "face-slimming",
-        titleKo: "작은 얼굴 관리",
-        titleEn: "Face Slimming Treatment",
-
-        heroImgSrc: "/programs/face/face-slimming-hero.png",
-        infoImgSrc: "/programs/face/face-slimming-info.png",
-
-        durationMin: 80,
-        priceOnce: 150000,
-        priceTen: 120000,
-
-        steps: [
-          "클렌징",
-          "어깨·목",
-          "두피",
-          "탄력 관리",
-          "골선 관리",
-          "팩",
-          "마무리",
-        ],
-
-        introTitle: "WeMD 작은 얼굴 관리",
-
-        introBody:
-          "WeMD만의 독창적인 골선 테라피로 수술 없이 자연스럽게 얼굴형을 다듬어 동안 이미지와 다운사이징 효과를 연출합니다.",
-
-        recommendedTargets: [
-          "얼굴 축소를 원하시는 분",
-          "사각턱이나 광대가 고민이신 분",
-          "수술 없이 부드러운 얼굴형을 원하시는 분",
-          "긴 얼굴이나 팔자 주름이 고민이신 분",
-          "카메라 앞에서 자신 있고 싶으신 분",
-        ],
-
-        faqs: [
-          {
-            q: "작은 얼굴 관리는 어떤 관리인가요?",
-            a: "얼굴만이 아니라 어깨·목과 두피까지 함께 풀고, 탄력 관리와 골선 관리로 얼굴선을 정돈하는 80분 관리입니다.",
-          },
-          {
-            q: "관리는 어떤 순서로 진행되나요?",
-            a: "클렌징, 어깨·목, 두피, 탄력 관리, 골선 관리, 팩, 마무리 순서로 진행합니다. 컨디션에 따라 순서와 구성이 일부 달라질 수 있습니다.",
-          },
-          {
-            q: "어떤 분께 맞는 관리인가요?",
-            a: "사각턱이나 광대가 고민이신 분, 수술 없이 부드러운 얼굴형을 원하시는 분께 맞습니다.",
-          },
-          {
-            q: "시간과 가격은 어떻게 되나요?",
-            a: "관리 시간은 80분이며, 정상가 150,000원 · 회원가 120,000원입니다(VAT 포함).",
-          },
-          {
-            q: "어디에서 받을 수 있나요?",
-            a: "강동구 둔촌동역에서 1분 거리인 위엠디 에스테틱 본점에서 받을 수 있습니다.",
-          },
-        ],
-      },
-
-      {
         slug: "face-balance",
         titleKo: "얼굴 균형 관리",
         titleEn: "Facial Balance Treatment",
@@ -176,8 +155,8 @@ export default function FaceCareClient() {
         titleKo: "웨딩 관리",
         titleEn: "Wedding Care",
 
-        heroImgSrc: "/programs/face/wedding-hero.png",
-        infoImgSrc: "/programs/face/wedding-info.png",
+        heroImgSrc: "/programs/custom/wedding-hero.png",
+        infoImgSrc: "/programs/custom/wedding-info.png",
 
         durationMin: 110,
         priceOnce: 200000,
@@ -217,7 +196,7 @@ export default function FaceCareClient() {
     heroImageSrc: "/programs/face/facial-lifting-hero.png",
     infoImageSrc: "/programs/face/facial-lifting-info.png",
 
-    bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL!,
+    bookingUrl: BOOKING_URL,
 
     programs,
   };

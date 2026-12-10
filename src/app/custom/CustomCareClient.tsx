@@ -5,6 +5,7 @@ import ProgramPage, {
   type ProgramBase,
   type ProgramPageConfig,
 } from "@/components/program/ProgramPage";
+import { BOOKING_URL } from "@/config/nav";
 
 export default function CustomCareClient() {
   const programs: ProgramBase[] = useMemo(
@@ -121,7 +122,7 @@ export default function CustomCareClient() {
     heroImageSrc: "/programs/custom/apple-hip-hero.png",
     infoImageSrc: "/programs/custom/apple-hip-info.png",
 
-    bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL!,
+    bookingUrl: BOOKING_URL,
 
     programs,
   };

@@ -8,7 +8,7 @@ const BASE = "https://www.wemdibs.com";
 export default function sitemap(): MetadataRoute.Sitemap {
   // 대표 주소(canonical)가 자기 자신인 주소만 넣는다.
   // /face?p=… 중 작은 얼굴 관리만 자기 제목 · 설명 · 대표 주소가 있다 (face/page.tsx 참고)
-  const paths = new Set<string>(["/", "/branches", "/face?p=face-slimming"]);
+  const paths = new Set<string>(["/", "/branches", "/faq", "/face?p=face-slimming"]);
 
   for (const item of NAV_ITEMS) {
     if (item.type === "link") {

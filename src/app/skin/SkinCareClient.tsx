@@ -5,6 +5,7 @@ import ProgramPage, {
   ProgramBase,
   ProgramPageConfig,
 } from "@/components/program/ProgramPage";
+import { BOOKING_URL } from "@/config/nav";
 
 export default function SkinCareClient() {
   const programs: ProgramBase[] = useMemo(
@@ -46,7 +47,7 @@ recommendedTargets: [
         titleEn: "Trouble Care",
 
         heroImgSrc: "/programs/skin/trouble-hero.png",
-        infoImgSrc: "/programs/skin/trouble-info.png",
+        infoImgSrc: "/programs/skin/trouble-info.jpg",
 
         durationMin: 70,
 priceOnce: 130000,
@@ -78,8 +79,8 @@ recommendedTargets: [
         titleKo: "광채 채움",
         titleEn: "Glow Care",
 
-        heroImgSrc: "/programs/skin/glow-hero.png",
-        infoImgSrc: "/programs/skin/glow-info.png",
+        heroImgSrc: "/programs/skin/glow-hero.jpg",
+        infoImgSrc: "/programs/skin/glow-info.jpg",
 
         durationMin: 70,
 priceOnce: 150000,
@@ -113,7 +114,7 @@ recommendedTargets: [
         titleEn: "Ampoule Boosting",
 
         heroImgSrc: "/programs/skin/ampoule-hero.png",
-        infoImgSrc: "/programs/skin/ampoule-info.png",
+        infoImgSrc: "/programs/skin/ampoule-info.jpg",
 
         durationMin: 80,
 priceOnce: 200000,
@@ -148,7 +149,7 @@ recommendedTargets: [
     heroImageSrc: "/programs/skin/moisture-hero.png",
     infoImageSrc: "/programs/skin/moisture-info.png",
 
-    bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL!,
+    bookingUrl: BOOKING_URL,
 
     programs,
   };

@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import Modal from "@/components/common/Modal";
+import { REVIEWS, NAVER_REVIEWS_URL, type Review } from "@/config/reviews";
 
 const ACCENT = "#B71919";
 
@@ -9,15 +11,9 @@ const CARD_BG = "#F4EEE8";
 const CARD_BORDER = "rgba(0,0,0,0.06)";
 const FADE_BG = "#FFFFFF";
 
-type Review = {
-  id: string;
-  program: string;
-  date: string;
-  stars: number;
-  text: string;
-  author: string;
-  meta: string;
-};
+const AUTOPLAY_MS = 4000;
+const DRAG_START_THRESHOLD = 8; // px — 이 이상 움직여야 드래그로 판정, 그 전엔 버튼 클릭을 막지 않음
+const DOT_WINDOW = 8; // 점 인디케이터 최대 표시 개수
 
 function Stars({ stars }: { stars: number }) {
   return (
@@ -39,66 +35,25 @@ function ArrowIcon({ dir }: { dir: "left" | "right" }) {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
       {dir === "left" ? (
-        <path
-          d="M15 18l-6-6 6-6"
-          stroke="currentColor"
-          strokeWidth="2.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
+        <path d="M15 18l-6-6 6-6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
       ) : (
-        <path
-          d="M9 6l6 6-6 6"
-          stroke="currentColor"
-          strokeWidth="2.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
+        <path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
       )}
     </svg>
   );
 }
 
 export default function ReviewsSection() {
-  const reviews: Review[] = useMemo(
-    () => [
-      {
-        id: "1",
-        program: "작은 얼굴 관리",
-        date: "2026.01.26",
-        stars: 5,
-        text:
-          "대표 원장님 손이 완전 금손..다른 유명 샵에서도 받아 봤지만,, 위엠디는 합리적인 가격으로 꼼꼼한 테크닉까지 완벽해요! 새로 생겨서 시설도 좋고 무엇보다 얼굴에 닿는 모든 스킨케어 제품들이 좋은 제품들오 케어해 주셔서 피부 관리샵 다닌거 처럼 얼굴이 맑아졌어요! 오늘도 눈물은 찔끔 흘렸지만,, 예뻐지기 위해 참을거예요!! 3회차 까지 받아보고 좋아서 내돈내산 후기 남깁니다!",
-        author: "이소**** 고객님",
-        meta: "둔촌본점",
-      },
-      {
-        id: "2",
-        program: "웨딩 관리",
-        date: "2026.01.23",
-        stars: 5,
-        text:
-          "곧 결혼 예정이라 친구 추천으로 다녀왔습니다! 관리 처음 받아봤는데, 너무 좋네요.. 일단 매장 자체가 매우 청결하고 깔끔해서 좋았습니다. 관리 후에 파우더 룸에서 머리 정리나 화장도 할 수 있어서 더더욱 좋았어요! 두피도 싹싹 다 풀어주시고 광대도 뿌셔뿌셔 해주셔서 대만족입니다! 뭉친 뒷목과 어깨까지 하나하나 다 풀어주셔서 그런가..팩할 때 꿀잠잤네요ㅎ 관리 후 파우더룸에서 머리 정리하며 거울을 봤는데 확실히 붓기며 혈색이 달라졌더라구요! 여러번 받으면 더 확실한 효과가 있을 것 같아 기대가 됩니다!",
-        author: "suj**** 고객님",
-        meta: "둔촌본점",
-      },
-      {
-        id: "3",
-        program: "얼굴 리프팅 관리",
-        date: "2026.01.15",
-        stars: 5,
-        text:
-          "받는 동안 압도 계속 체크해주셔서 아프기보다는 시원하게 받을 수 있었어요~ 관리 끝나고 거울 보니까 턱선이랑 얼굴 라인이 정리된 느낌이 바로 들었고, 붓기도 많이 빠져있었습니다! 확실히 받고나니 얼굴이 한결 가볍고 혈색도 좋아진 느낌이었어요ㅎㅎ 관리 후 스킨케어도 해주시고 헤어정돈 할 수 있는 공간도 따로 마련되어있어서 편하게 관리받고 왔습니다.",
-        author: "lovem**** 고객님",
-        meta: "둔촌본점",
-      },
-    ],
-    []
-  );
+  const count = REVIEWS.length;
 
-  const count = reviews.length;
-  const [index, setIndex] = useState(0);
-  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
+  // 무한 루프: 리뷰 배열을 3번 이어 붙이고 가운데 구간(count ~ count*2-1)에서 시작.
+  // index는 계속 늘어나기만 하다가(또는 줄기만 하다가) 가운데 구간을 벗어나면
+  // 애니메이션 없이 count만큼 되돌려서 같은 자리처럼 보이게 한다.
+  const extended = useMemo(() => [...REVIEWS, ...REVIEWS, ...REVIEWS], []);
+  const [index, setIndex] = useState(count);
+  const [skipTransition, setSkipTransition] = useState(false);
+
+  const realIndex = ((index % count) + count) % count;
 
   // 반응형
   const wrapRef = useRef<HTMLDivElement | null>(null);
@@ -121,27 +76,94 @@ export default function ReviewsSection() {
   const cardW = isDesktop ? 360 : Math.min(Math.round(vw * 0.8), 340);
   const cardH = isDesktop ? 430 : 360;
 
-  // 중앙정렬 기준(데스크탑 정중앙)
-  const centerX = Math.round((vw - cardW) / 2);
-  const baseTranslateX = -(index * (cardW + gap)) + centerX;
+  // 첫 카드를 콘텐츠 왼쪽 여백에 맞춰 시작(데스크탑은 섹션 좌측선과 동일, 모바일은 좌측 거터만큼만 inset)
+  const leftInset = isDesktop ? 0 : 16;
+  const baseTranslateX = -(index * (cardW + gap)) + leftInset;
+
+  // 수동 이동(화살표·점·드래그)이 있으면 자동 재생 타이머를 리셋하기 위한 값
+  const [interactionNonce, setInteractionNonce] = useState(0);
+  const bumpInteraction = () => setInteractionNonce((n) => n + 1);
+
+  const goPrev = () => {
+    setIndex((p) => p - 1);
+    bumpInteraction();
+  };
+  const goNext = () => {
+    setIndex((p) => p + 1);
+    bumpInteraction();
+  };
+  const goToRealIndex = (target: number) => {
+    let diff = target - realIndex;
+    if (diff > count / 2) diff -= count;
+    if (diff < -count / 2) diff += count;
+    if (diff === 0) return;
+    setIndex((p) => p + diff);
+    bumpInteraction();
+  };
+
+  // 가운데 구간을 벗어나면 다음 렌더에서 transition 없이 순간이동
+  useEffect(() => {
+    if (index >= count * 2) {
+      requestAnimationFrame(() => {
+        setSkipTransition(true);
+        setIndex((p) => p - count);
+      });
+    } else if (index < count) {
+      requestAnimationFrame(() => {
+        setSkipTransition(true);
+        setIndex((p) => p + count);
+      });
+    }
+  }, [index, count]);
+
+  useEffect(() => {
+    if (!skipTransition) return;
+    const id = requestAnimationFrame(() => setSkipTransition(false));
+    return () => cancelAnimationFrame(id);
+  }, [skipTransition]);
 
   // 스와이프
   const dragging = useRef(false);
+  const didDrag = useRef(false);
   const startX = useRef(0);
   const startY = useRef(0);
   const lastX = useRef(0);
   const [dragX, setDragX] = useState(0);
+  const [isPointerDown, setIsPointerDown] = useState(false);
 
-  const goPrev = () => setIndex((p) => (p - 1 + count) % count);
-  const goNext = () => setIndex((p) => (p + 1) % count);
+  const resetPointerState = () => {
+    if (!dragging.current && !isPointerDown) return;
+    dragging.current = false;
+    didDrag.current = false;
+    setIsPointerDown(false);
+    setDragX(0);
+  };
+
+  // 영역 밖에서 손을 떼거나(onPointerLeave 못 받는 경우 포함) 취소되는 경우까지
+  // window 레벨에서 확실히 풀어줘서 isPointerDown이 영구히 true로 남는 것을 막는다.
+  useEffect(() => {
+    const onWindowPointerUp = () => resetPointerState();
+    window.addEventListener("pointerup", onWindowPointerUp);
+    window.addEventListener("pointercancel", onWindowPointerUp);
+    return () => {
+      window.removeEventListener("pointerup", onWindowPointerUp);
+      window.removeEventListener("pointercancel", onWindowPointerUp);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const onPointerDown = (e: React.PointerEvent) => {
+    // 버튼·링크 위에서 누른 거면 드래그/포인터 캡처를 시작하지 않는다(0-8-1 — 더보기가 안 눌리던 원인)
+    if ((e.target as HTMLElement).closest("button, a")) return;
+
     dragging.current = true;
+    didDrag.current = false;
     startX.current = e.clientX;
     startY.current = e.clientY;
     lastX.current = e.clientX;
     setDragX(0);
-    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    setIsPointerDown(true);
+    // 여기서는 캡처하지 않음 — 실제로 8px 이상 움직였을 때만 아래에서 캡처한다
   };
 
   const onPointerMove = (e: React.PointerEvent) => {
@@ -152,25 +174,41 @@ export default function ReviewsSection() {
 
     if (Math.abs(dy) > Math.abs(dx) * 1.15) return;
 
-    lastX.current = e.clientX;
-    setDragX(dx);
+    if (!didDrag.current && Math.abs(dx) >= DRAG_START_THRESHOLD) {
+      didDrag.current = true;
+      try {
+        (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+      } catch {}
+    }
+
+    if (didDrag.current) {
+      lastX.current = e.clientX;
+      setDragX(dx);
+    }
   };
 
   const onPointerUp = (e: React.PointerEvent) => {
     if (!dragging.current) return;
     dragging.current = false;
+    setIsPointerDown(false);
 
-    const dx = lastX.current - startX.current;
-    const threshold = Math.max(40, Math.round(cardW * 0.18));
+    if (didDrag.current) {
+      const dx = lastX.current - startX.current;
+      const threshold = Math.max(40, Math.round(cardW * 0.18));
 
-    if (dx <= -threshold) goNext();
-    else if (dx >= threshold) goPrev();
+      if (dx <= -threshold) goNext();
+      else if (dx >= threshold) goPrev();
+      else bumpInteraction();
 
+      try {
+        (e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId);
+      } catch {}
+    } else {
+      bumpInteraction();
+    }
+
+    didDrag.current = false;
     setDragX(0);
-
-    try {
-      (e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId);
-    } catch {}
   };
 
   // 데스크탑 키보드
@@ -183,7 +221,51 @@ export default function ReviewsSection() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isDesktop, count]);
+  }, [isDesktop]);
+
+  // 자동 재생 — 드래그 중/모달 열림/탭이 안 보일 때만 멈춤(hover는 멈추지 않음, 0-9-2)
+  const [modalReview, setModalReview] = useState<Review | null>(null);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [tabHidden, setTabHidden] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReducedMotion(mq.matches);
+    const onChange = () => setReducedMotion(mq.matches);
+    mq.addEventListener?.("change", onChange);
+    return () => mq.removeEventListener?.("change", onChange);
+  }, []);
+
+  useEffect(() => {
+    const onVisibility = () => setTabHidden(document.visibilityState === "hidden");
+    onVisibility();
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
+
+  const autoplayPaused = isPointerDown || !!modalReview || tabHidden;
+
+  useEffect(() => {
+    if (autoplayPaused) return;
+    const timer = setInterval(() => {
+      setIndex((p) => p + 1);
+    }, AUTOPLAY_MS);
+    return () => clearInterval(timer);
+    // interactionNonce가 바뀌면(화살표/점/드래그) 타이머를 리셋해서 4초를 다시 센다
+  }, [autoplayPaused, interactionNonce]);
+
+  // prefers-reduced-motion이면 자동 재생은 유지하되 이동 애니메이션만 짧게(페이드 느낌으로)
+  const transitionStyle = skipTransition || dragging.current
+    ? "none"
+    : reducedMotion
+      ? "transform 160ms ease, opacity 160ms ease"
+      : "transform 420ms cubic-bezier(0.2,0.8,0.2,1)";
+
+  // 점 인디케이터 윈도잉(최대 8개만, 현재 위치 주변)
+  const dotWindowSize = Math.min(DOT_WINDOW, count);
+  const windowStart =
+    count <= DOT_WINDOW ? 0 : Math.min(Math.max(realIndex - Math.floor(DOT_WINDOW / 2), 0), count - DOT_WINDOW);
+  const dotIndices = Array.from({ length: dotWindowSize }, (_, k) => windowStart + k);
 
   return (
     <section className="bg-white">
@@ -211,201 +293,261 @@ export default function ReviewsSection() {
             >
               WeMD에서 경험한 변화와 만족을 확인해보세요.
             </div>
+
+            <div className="mt-3">
+              <a
+                href={NAVER_REVIEWS_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-zinc-600 hover:text-[#B71919]"
+              >
+                네이버 리뷰 더 보기
+                <span aria-hidden>→</span>
+              </a>
+            </div>
           </div>
         </div>
 
-        {/* 캐러셀: 모바일 edge-to-edge / 데스크탑 페이드 */}
-        <div
-          ref={wrapRef}
-          className="relative mt-10 -mx-4 md:mx-0 overflow-hidden"
-          style={{
-            WebkitMaskImage: isDesktop
-              ? "linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)"
-              : "none",
-            maskImage: isDesktop
-              ? "linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)"
-              : "none",
-          }}
-        >
-          {/* 데스크탑 화살표: 카드 영역 좌/우 끝으로 이동 */}
-          {isDesktop ? (
-            <>
-              <button
-                type="button"
-                onClick={goPrev}
-                aria-label="이전 리뷰"
-                className="
-                  hidden md:inline-flex
-                  absolute left-0 top-1/2 -translate-y-1/2
-                  h-11 w-11 items-center justify-center rounded-full
-                  bg-white/70 backdrop-blur-md
-                  ring-1 ring-black/5
-                  text-zinc-800
-                  hover:bg-white
-                  active:scale-[0.98]
-                  z-20
-                "
-                style={{
-                  boxShadow: "0 10px 26px rgba(15,23,42,0.08)",
-                  transform: "translate(-110%, -50%)",
-                }}
-              >
-                <ArrowIcon dir="left" />
-              </button>
-
-              <button
-                type="button"
-                onClick={goNext}
-                aria-label="다음 리뷰"
-                className="
-                  hidden md:inline-flex
-                  absolute right-0 top-1/2 -translate-y-1/2
-                  h-11 w-11 items-center justify-center rounded-full
-                  bg-white/70 backdrop-blur-md
-                  ring-1 ring-black/5
-                  text-zinc-800
-                  hover:bg-white
-                  active:scale-[0.98]
-                  z-20
-                "
-                style={{
-                  boxShadow: "0 10px 26px rgba(15,23,42,0.08)",
-                  transform: "translate(110%, -50%)",
-                }}
-              >
-                <ArrowIcon dir="right" />
-              </button>
-            </>
-          ) : null}
-
+        {/* 캐러셀: 화살표는 마스크 밖(바깥 래퍼)에 둬서 오른쪽 페이드에 묻히지 않게 한다 */}
+        <div ref={wrapRef} className="relative mt-10 -mx-4 md:mx-0">
           <div
-            className="relative"
-            onPointerDown={onPointerDown}
-            onPointerMove={onPointerMove}
-            onPointerUp={onPointerUp}
-            onPointerCancel={onPointerUp}
+            className="relative overflow-hidden"
             style={{
-              touchAction: "pan-y",
-              userSelect: "none",
-              background: FADE_BG,
-              paddingLeft: 0,
-              paddingRight: 0,
+              WebkitMaskImage: isDesktop
+                ? "linear-gradient(to right, black 0%, black 72%, transparent 100%)"
+                : "linear-gradient(to right, black 0%, black 80%, transparent 100%)",
+              maskImage: isDesktop
+                ? "linear-gradient(to right, black 0%, black 72%, transparent 100%)"
+                : "linear-gradient(to right, black 0%, black 80%, transparent 100%)",
             }}
           >
             <div
-              className="flex items-stretch"
-              style={{
-                gap,
-                transform: `translate3d(${baseTranslateX + dragX}px, 0, 0)`,
-                transition: dragging.current ? "none" : "transform 420ms cubic-bezier(0.2,0.8,0.2,1)",
-                willChange: "transform",
-              }}
+              className="relative"
+              onPointerDown={onPointerDown}
+              onPointerMove={onPointerMove}
+              onPointerUp={onPointerUp}
+              onPointerCancel={onPointerUp}
+              onPointerLeave={resetPointerState}
+              style={{ touchAction: "pan-y", userSelect: "none", background: FADE_BG }}
             >
-              {reviews.map((r) => {
-                const isOpen = !!expanded[r.id];
+              <div
+                className="flex items-stretch"
+                style={{
+                  gap,
+                  transform: `translate3d(${baseTranslateX + dragX}px, 0, 0)`,
+                  transition: transitionStyle,
+                  willChange: "transform",
+                }}
+              >
+                {extended.map((r, i) => {
+                  const copy = Math.floor(i / count);
+                  return (
+                    <ReviewCard
+                      key={`${r.id}-${copy}`}
+                      review={r}
+                      cardW={cardW}
+                      cardH={cardH}
+                      onOpenModal={() => setModalReview(r)}
+                    />
+                  );
+                })}
+              </div>
 
-                return (
-                  <article
-                    key={r.id}
-                    className="shrink-0 rounded-[26px]"
-                    style={{
-                      width: cardW,
-                      minHeight: cardH,
-                      background: CARD_BG,
-                      border: `1px solid ${CARD_BORDER}`,
-                      boxShadow: "0 10px 30px rgba(15,23,42,0.05)",
-                      overflow: "hidden",
-                    }}
-                  >
-                    <div className="flex h-full flex-col justify-between p-6">
-                      <div>
-                        <div className="flex items-start justify-between gap-4">
-                          <div>
-                            <p className="text-[15px] font-semibold text-zinc-900">{r.program}</p>
-                            <div className="mt-2">
-                              <Stars stars={r.stars} />
-                            </div>
-                          </div>
-                          <span className="text-[12px] text-zinc-500">{r.date}</span>
-                        </div>
-
-                        <p className={`mt-5 text-[15.5px] leading-relaxed text-zinc-800 ${isOpen ? "" : "line-clamp-6"}`}>
-                          {r.text}
-                        </p>
-
-                        {!isOpen ? (
-                          <button
-                            type="button"
-                            onClick={() => setExpanded((p) => ({ ...p, [r.id]: true }))}
-                            className="mt-3 text-[13px] font-medium text-zinc-700"
-                          >
-                            …더보기
-                          </button>
-                        ) : null}
-                      </div>
-
-                      <div className="mt-8 flex items-center gap-3">
-                        <div
-                          className="h-11 w-11 rounded-full flex items-center justify-center font-bold text-white"
-                          style={{ backgroundColor: ACCENT }}
-                        >
-                          W
-                        </div>
-                        <div>
-                          <div className="text-[13px] font-semibold text-zinc-900">{r.author}</div>
-                          <div className="text-[12px] text-zinc-500">{r.meta}</div>
-                        </div>
-                      </div>
-                    </div>
-                  </article>
-                );
-              })}
+              {isDesktop ? (
+                <div
+                  className="pointer-events-none absolute inset-y-0 right-0 w-16"
+                  style={{ background: `linear-gradient(to left, ${FADE_BG} 0%, rgba(255,255,255,0) 100%)` }}
+                />
+              ) : null}
             </div>
+          </div>
 
-            {/* 인디케이터(모바일) */}
-            <div className="mt-6 flex items-center justify-center gap-2 md:hidden">
-              {reviews.map((r, i) => {
-                const active = i === index;
-                return (
+          {/* 좌/우 화살표 — 카드 줄 양 끝에 살짝 겹치게, PC·모바일 모두 표시 */}
+          <button
+            type="button"
+            onClick={goPrev}
+            aria-label="이전 리뷰"
+            className="group absolute left-0 top-1/2 z-20 flex items-center justify-center rounded-full bg-white outline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B71919] active:scale-[0.96]"
+            style={{
+              width: isDesktop ? 56 : 40,
+              height: isDesktop ? 56 : 40,
+              transform: isDesktop ? "translate(-32%, -50%)" : "translate(-28%, -50%)",
+              boxShadow: "0 12px 28px rgba(15,23,42,0.16)",
+              color: "#4B4B4B",
+            }}
+          >
+            <span className="transition-colors group-hover:text-[#B71919]" style={{ color: "inherit" }}>
+              <ArrowIcon dir="left" />
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={goNext}
+            aria-label="다음 리뷰"
+            className="group absolute right-0 top-1/2 z-20 flex items-center justify-center rounded-full bg-white outline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B71919] active:scale-[0.96]"
+            style={{
+              width: isDesktop ? 56 : 40,
+              height: isDesktop ? 56 : 40,
+              transform: isDesktop ? "translate(32%, -50%)" : "translate(28%, -50%)",
+              boxShadow: "0 12px 28px rgba(15,23,42,0.16)",
+              color: "#4B4B4B",
+            }}
+          >
+            <span className="transition-colors group-hover:text-[#B71919]" style={{ color: "inherit" }}>
+              <ArrowIcon dir="right" />
+            </span>
+          </button>
+
+          {/* 점 인디케이터 — 현재 위치는 늘어난 빨간 막대, 최대 8개만 표시 */}
+          <div className="mt-6 flex items-center justify-center gap-2">
+            {dotIndices.map((idx) => {
+              const active = idx === realIndex;
+              const isEdgeSmall =
+                count > DOT_WINDOW &&
+                ((idx === windowStart && windowStart > 0) ||
+                  (idx === windowStart + dotWindowSize - 1 && windowStart + dotWindowSize - 1 < count - 1));
+              return (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => goToRealIndex(idx)}
+                  aria-label={`${idx + 1}번째 리뷰로 이동`}
+                  className="flex items-center justify-center p-1"
+                >
                   <span
-                    key={r.id}
-                    className="inline-block h-[8px] w-[8px] rounded-full"
+                    className="inline-block rounded-full"
                     style={{
-                      background: active ? ACCENT : "rgba(0,0,0,0.14)",
-                      transform: active ? "scale(1.05)" : "scale(1)",
-                      transition: "transform 200ms ease",
+                      width: active ? 28 : isEdgeSmall ? 5 : 8,
+                      height: 8,
+                      background: active ? ACCENT : "rgba(0,0,0,0.16)",
+                      transition: "width 220ms ease, background-color 220ms ease",
                     }}
                     aria-hidden
                   />
-                );
-              })}
-            </div>
-
-            {isDesktop ? (
-              <>
-                <div
-                  className="pointer-events-none absolute inset-y-0 left-0 w-16"
-                  style={{
-                    background: `linear-gradient(to right, ${FADE_BG} 0%, rgba(255,255,255,0) 100%)`,
-                  }}
-                />
-                <div
-                  className="pointer-events-none absolute inset-y-0 right-0 w-16"
-                  style={{
-                    background: `linear-gradient(to left, ${FADE_BG} 0%, rgba(255,255,255,0) 100%)`,
-                  }}
-                />
-              </>
-            ) : null}
+                </button>
+              );
+            })}
           </div>
         </div>
+      </div>
 
-        <div className="mt-6 md:hidden">
-          <a href="/#reviews" className="inline-flex items-center gap-2 text-[14px] font-semibold text-zinc-900">
-            후기 더보기 <span aria-hidden>→</span>
-          </a>
+      <Modal open={!!modalReview} onClose={() => setModalReview(null)} labelledBy="review-modal-title">
+        {modalReview ? (
+          <div className="px-6 py-8 md:px-8 md:py-10">
+            <div className="flex items-start justify-between gap-4 pr-8">
+              <div>
+                <p id="review-modal-title" className="text-[17px] font-semibold text-zinc-900">
+                  {modalReview.program}
+                </p>
+                {modalReview.stars ? (
+                  <div className="mt-2">
+                    <Stars stars={modalReview.stars} />
+                  </div>
+                ) : null}
+              </div>
+              <span className="text-[12px] text-zinc-500">{modalReview.date}</span>
+            </div>
+
+            <p className="mt-5 whitespace-pre-line text-[15.5px] leading-relaxed text-zinc-800">
+              {modalReview.text}
+            </p>
+
+            <div className="mt-8 flex items-center gap-3">
+              <div
+                className="h-11 w-11 rounded-full flex items-center justify-center font-bold text-white"
+                style={{ backgroundColor: ACCENT }}
+              >
+                W
+              </div>
+              <div>
+                <div className="text-[13px] font-semibold text-zinc-900">{modalReview.author}</div>
+                <div className="text-[12px] text-zinc-500">{modalReview.meta}</div>
+              </div>
+            </div>
+          </div>
+        ) : null}
+      </Modal>
+    </section>
+  );
+}
+
+function ReviewCard({
+  review: r,
+  cardW,
+  cardH,
+  onOpenModal,
+}: {
+  review: Review;
+  cardW: number;
+  cardH: number;
+  onOpenModal: () => void;
+}) {
+  const isBlog = r.source === "blog";
+
+  return (
+    <article
+      className="shrink-0 rounded-[26px]"
+      style={{
+        width: cardW,
+        minHeight: cardH,
+        background: CARD_BG,
+        border: `1px solid ${CARD_BORDER}`,
+        boxShadow: "0 10px 30px rgba(15,23,42,0.05)",
+        overflow: "hidden",
+      }}
+    >
+      <div className="flex h-full flex-col justify-between p-6">
+        <div>
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <p className="text-[15px] font-semibold text-zinc-900">{r.program}</p>
+              <div className="mt-2 flex items-center gap-2">
+                {isBlog ? (
+                  <span className="text-[11px] font-semibold text-zinc-500">블로그 후기</span>
+                ) : (
+                  <Stars stars={r.stars ?? 0} />
+                )}
+              </div>
+            </div>
+            <span className="text-[12px] text-zinc-500">{r.date}</span>
+          </div>
+
+          <p className="mt-5 text-[15.5px] leading-relaxed text-zinc-800 line-clamp-6">{r.text}</p>
+
+          {isBlog ? (
+            <a
+              href={r.url}
+              target="_blank"
+              rel="nofollow noopener noreferrer"
+              className="mt-3 inline-block text-[13px] font-medium text-zinc-700 hover:text-[#B71919]"
+            >
+              블로그 후기 · 원문 보기
+            </a>
+          ) : (
+            <button
+              type="button"
+              onClick={onOpenModal}
+              className="mt-3 text-[13px] font-medium text-zinc-700"
+            >
+              …더보기
+            </button>
+          )}
+        </div>
+
+        <div className="mt-8 flex items-center gap-3">
+          <div
+            className="h-11 w-11 rounded-full flex items-center justify-center font-bold text-white"
+            style={{ backgroundColor: ACCENT }}
+          >
+            W
+          </div>
+          <div>
+            <div className="text-[13px] font-semibold text-zinc-900">{r.author}</div>
+            <div className="text-[12px] text-zinc-500">{r.meta ?? " "}</div>
+          </div>
         </div>
       </div>
-    </section>
+    </article>
   );
 }

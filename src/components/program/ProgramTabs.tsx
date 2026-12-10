@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 
 export type ProgramTab = {
-  id: "프로그램 안내" | "프로그램 구성" | "가격" | "예약";
+  id: "프로그램 안내" | "프로그램 구성" | "자주 묻는 질문" | "가격" | "예약";
   label: string;
 };
 
@@ -49,7 +49,7 @@ export default function ProgramTabs({ accent, tabs, sectionRefs }: Props) {
   return (
     <div
       className="
-        sticky top-0 md:top-[78px]
+        sticky top-0 transition-[top] duration-300 md:top-[calc(78px+var(--mega-extra,0px))]
         z-[1200]
         bg-white/60 backdrop-blur
         ring-1 ring-black/5

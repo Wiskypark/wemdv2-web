@@ -5,6 +5,7 @@ import ProgramPage, {
   type ProgramBase,
   type ProgramPageConfig,
 } from "@/components/program/ProgramPage";
+import { BOOKING_URL } from "@/config/nav";
 
 export default function BodyCareClient() {
   const programs: ProgramBase[] = useMemo(
@@ -116,8 +117,8 @@ export default function BodyCareClient() {
         titleKo: "라운드 숄더 관리",
         titleEn: "Round Shoulder Treatment",
 
-        heroImgSrc: "/programs/body/round-shoulder-hero.png",
-        infoImgSrc: "/programs/body/round-shoulder-info.png",
+        heroImgSrc: "/programs/custom/round-shoulder-hero.png",
+        infoImgSrc: "/programs/custom/round-shoulder-info.png",
 
         durationMin: 70,
         priceOnce: 150000,
@@ -149,16 +150,13 @@ export default function BodyCareClient() {
     []
   );
 
-  const BOOKING =
-    "https://map.naver.com/p/entry/place/1063607602?placePath=/ticket?entry=plt";
-
   const config: ProgramPageConfig = {
     basePath: "/body",
 
     heroImageSrc: "/programs/body/body-upper-hero.png",
     infoImageSrc: "/programs/body/body-upper-info.png",
 
-    bookingUrl: BOOKING,
+    bookingUrl: BOOKING_URL,
     programs,
   };
 

@@ -164,6 +164,12 @@ console.log(DRAWER_ROUTES.skin);
 ) : null}
               </div>
 
+              <div className="mt-3">
+                <DrawerLink href="/faq" onClick={onClose}>
+                  FAQ
+                </DrawerLink>
+              </div>
+
               <div className="mt-7 h-px w-full bg-zinc-100" />
 
               <div className="mt-7 text-[13px] font-semibold tracking-[0.22em] text-zinc-400">INFO</div>

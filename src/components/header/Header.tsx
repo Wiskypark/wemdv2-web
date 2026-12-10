@@ -2,10 +2,18 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type MutableRefObject,
+} from "react";
 import { useRouter } from "next/navigation";
+import { MessageCircle } from "lucide-react";
 import {
   BOOKING_URL,
+  CONSULT_CHAT_URL,
   NAV_ITEMS,
   type NavItem,
   type NavMega,
@@ -15,19 +23,19 @@ import MembershipModal from "@/components/membership/MembershipModal";
 
 const ROUTES = {
   face: {
-    default: "/face?p=facial-lifting",
+    default: "/face?p=face-slimming",
     items: [
+      {
+        label: "작은 얼굴 관리",
+        href: "/face?p=face-slimming",
+      },
       {
         label: "얼굴 리프팅 관리",
         href: "/face?p=facial-lifting",
       },
       {
         label: "얼굴 V라인 관리",
-        href: "/face?p=ellazo-face",
-      },
-      {
-        label: "작은 얼굴 관리",
-        href: "/face?p=face-slimming",
+        href: "/face?p=face-vline",
       },
       {
         label: "얼굴 균형 관리",
@@ -81,23 +89,23 @@ const ROUTES = {
   },
 
   skin: {
-    default: "/skin?p=hydration-fill",
+    default: "/skin?p=moisture",
     items: [
       {
         label: "수분 채움",
-        href: "/skin?p=hydration-fill",
+        href: "/skin?p=moisture",
       },
       {
         label: "트러블 케어",
-        href: "/skin?p=trouble-care",
+        href: "/skin?p=trouble",
       },
       {
         label: "광채 채움",
-        href: "/skin?p=glow-fill",
+        href: "/skin?p=glow",
       },
       {
         label: "앰플 부스팅",
-        href: "/skin?p=ampoule-boosting",
+        href: "/skin?p=ampoule",
       },
     ],
   },
@@ -128,6 +136,7 @@ export default function Header() {
   const [membershipOpen, setMembershipOpen] = useState(false);
 
   const headerRef = useRef<HTMLElement | null>(null);
+  const megaPanelRef = useRef<HTMLDivElement | null>(null);
 
   const face = getItem("얼굴 관리");
   const body = getItem("바디 관리");
@@ -175,6 +184,34 @@ export default function Header() {
       window.removeEventListener("keydown", onKeyDown);
     };
   }, []);
+
+  // 메가메뉴가 열려 있는 높이만큼 본문을 아래로 밀어낸다(0-3-6).
+  // 헤더는 fixed라 자기 높이가 늘어나도 아래 콘텐츠를 자동으로 밀어내지 않으므로,
+  // 실제 패널 높이를 측정해 CSS 변수(--mega-extra)로 전달하고
+  // ProgramHero/ProgramTabs 쪽에서 그 변수만큼 상단 여백을 더 준다.
+  useEffect(() => {
+    if (!activeMega) {
+      document.documentElement.style.setProperty("--mega-extra", "0px");
+      return;
+    }
+
+    const el = megaPanelRef.current;
+    if (!el) return;
+
+    const apply = () => {
+      document.documentElement.style.setProperty(
+        "--mega-extra",
+        `${el.offsetHeight}px`
+      );
+    };
+
+    apply();
+
+    const ro = new ResizeObserver(apply);
+    ro.observe(el);
+
+    return () => ro.disconnect();
+  }, [activeMega]);
 
   const headerIsWhite = true;
 
@@ -287,11 +324,7 @@ export default function Header() {
                 href={BOOKING_URL}
                 target="_blank"
                 rel="noreferrer"
-                className={cn(
-                  "ml-5 hidden shrink-0 whitespace-nowrap text-[15px] font-medium transition-colors md:inline-block lg:ml-6 lg:text-[16px]",
-                  topText,
-                  topTextHover
-                )}
+                className="ml-5 hidden h-10 shrink-0 items-center whitespace-nowrap rounded-full bg-[#B71919] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#9c1515] md:inline-flex lg:ml-6 lg:text-[15px]"
               >
                 예약하기
               </a>
@@ -335,7 +368,7 @@ export default function Header() {
           </div>
         </div>
 
-        <MegaMenuTossLike item={activeItem} />
+        <MegaMenuTossLike item={activeItem} panelRef={megaPanelRef} />
       </header>
 
       <MembershipModal
@@ -407,8 +440,10 @@ function MegaTopButton({
 
 function MegaMenuTossLike({
   item,
+  panelRef,
 }: {
   item: NavMega | null;
+  panelRef: MutableRefObject<HTMLDivElement | null>;
 }) {
   if (!item) return null;
 
@@ -416,7 +451,10 @@ function MegaMenuTossLike({
   const normalized = normalizeMegaItem(item);
 
   return (
-    <div className="relative z-50 border-t border-zinc-200 bg-white shadow-[0_18px_40px_-28px_rgba(0,0,0,0.35)]">
+    <div
+      ref={panelRef}
+      className="relative z-50 border-t border-zinc-200 bg-white shadow-[0_18px_40px_-28px_rgba(0,0,0,0.35)]"
+    >
       <div className="mx-auto max-w-6xl px-4 py-10">
         <div className="grid grid-cols-12 gap-10">
           <div className="col-span-12 md:col-span-3">
@@ -490,14 +528,26 @@ function MegaMenuTossLike({
                 프로그램 상세는 각 페이지에서 확인할 수 있어요.
               </div>
 
-              <a
-                href={BOOKING_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex h-[44px] items-center justify-center rounded-full bg-[#B90E0A] px-6 text-[14px] font-semibold text-white hover:bg-[#a40c09]"
-              >
-                예약하기
-              </a>
+              <div className="flex items-center gap-3">
+                <a
+                  href={CONSULT_CHAT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-[44px] items-center justify-center gap-1.5 rounded-full border border-zinc-300 px-5 text-[14px] font-semibold text-zinc-800 hover:border-zinc-400"
+                >
+                  <MessageCircle size={16} />
+                  카카오톡 상담
+                </a>
+
+                <a
+                  href={BOOKING_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex h-[44px] items-center justify-center rounded-full bg-[#B90E0A] px-6 text-[14px] font-semibold text-white hover:bg-[#a40c09]"
+                >
+                  예약하기
+                </a>
+              </div>
             </div>
           </div>
         </div>

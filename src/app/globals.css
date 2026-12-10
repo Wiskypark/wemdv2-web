@@ -9,6 +9,8 @@ body {
 
 html {
   scroll-behavior: smooth;
+  /* 메가메뉴가 열렸을 때 본문을 밀어내는 여백. Header.tsx가 열림/닫힘에 맞춰 갱신 */
+  --mega-extra: 0px;
 }
 
 html, body {

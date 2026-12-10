@@ -1,6 +1,9 @@
 export const BOOKING_URL =
   "https://map.naver.com/p/entry/place/1063607602?placePath=/ticket?entry=plt&fromPanelNum=1&additionalHeight=76&timestamp=202601231203&locale=ko&svcName=map_pcv5&from=map&fromPanelNum=1&additionalHeight=76&timestamp=202601231203&locale=ko&svcName=map_pcv5&searchType=place&lng=127.1360654&lat=37.5287128&c=15.00,0,0,0,dh";
 
+// 카카오톡 채널 채팅 상담 (0-5, Wisky 동의 2026-12-09)
+export const CONSULT_CHAT_URL = "https://pf.kakao.com/_aLvhX/chat";
+
 export type NavLink = {
   label: string;
   href: string;
@@ -43,16 +46,16 @@ export const NAV_ITEMS: NavItem[] = [
         title: "FACE CARE",
         links: [
           {
+            label: "작은 얼굴 관리",
+            href: "/face?p=face-slimming",
+          },
+          {
             label: "얼굴 리프팅 관리",
             href: "/face?p=facial-lifting",
           },
           {
             label: "얼굴 V라인 관리",
-            href: "/face?p=ellazo-face",
-          },
-          {
-            label: "작은 얼굴 관리",
-            href: "/face?p=face-slimming",
+            href: "/face?p=face-vline",
           },
           {
             label: "얼굴 균형 관리",
@@ -137,19 +140,19 @@ export const NAV_ITEMS: NavItem[] = [
         links: [
           {
             label: "수분 채움",
-            href: "/skin?p=hydration-fill",
+            href: "/skin?p=moisture",
           },
           {
             label: "트러블 케어",
-            href: "/skin?p=trouble-care",
+            href: "/skin?p=trouble",
           },
           {
             label: "광채 채움",
-            href: "/skin?p=glow-fill",
+            href: "/skin?p=glow",
           },
           {
             label: "앰플 부스팅",
-            href: "/skin?p=ampoule-boosting",
+            href: "/skin?p=ampoule",
           },
         ],
       },
@@ -162,12 +165,12 @@ export const NAV_ITEMS: NavItem[] = [
   {
     type: "link",
     label: "지점 안내",
-    href: "#branches",
+    href: "/#branches",
   },
 
   {
     type: "link",
     label: "가맹 문의",
-    href: "#contact",
+    href: "/#franchise",
   },
 ];

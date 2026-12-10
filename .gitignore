@@ -37,3 +37,8 @@ next-env.d.ts
 
 # Local Netlify folder
 .netlify
+
+# Claude working notes (local only)
+PROJECT_NOTES.md
+_handoff/
+.env*

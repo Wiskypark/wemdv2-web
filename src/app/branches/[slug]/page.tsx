@@ -9,6 +9,7 @@ import ReviewsSection from "@/components/sections/ReviewsSection";
 import StoreAmbienceSection from "@/components/sections/StoreAmbienceSection";
 import CtaButton from "@/components/booking/CtaButton";
 import ProgramDetailModal from "@/components/branch/ProgramDetailModal";
+import HandStory from "@/components/brand/HandStory";
 
 const ACCENT = "#B71919";
 
@@ -134,27 +135,13 @@ export default function BranchDetailPage({ params }: Props) {
         </div>
       </section>
 
-      {/* ===== 2) 손 구간 ===== */}
+      {/* ===== 2) 손 구간 (0-13-2: 본사 홈과 같은 문안 공유) ===== */}
       <section className="bg-white">
         <div className="mx-auto max-w-6xl px-4 py-10 md:py-16">
           <SectionLabel text="HANDS" />
-          {branch.hands && branch.hands.media.length > 0 ? (
-            <div className="mt-5 grid gap-3 md:grid-cols-3">
-              {branch.hands.media.map((src, i) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  key={src}
-                  src={src}
-                  alt={`${director?.name ?? branch.name} 손 ${i + 1}`}
-                  className="aspect-[4/3] w-full rounded-[20px] object-cover"
-                />
-              ))}
-            </div>
-          ) : (
-            <div className="mt-5 flex h-[180px] w-full items-center justify-center rounded-[20px] bg-zinc-100 text-[14px] text-zinc-500 md:h-[240px]">
-              자료 대기: 대표원장 손 사진/영상
-            </div>
-          )}
+          <div className="mt-5">
+            <HandStory media={branch.hands?.media} />
+          </div>
         </div>
       </section>
 

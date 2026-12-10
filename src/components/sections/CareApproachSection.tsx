@@ -1,7 +1,8 @@
+import HandStory from "@/components/brand/HandStory";
+
 const ACCENT = "#B71919";
 
-// 0-11-5: "위엠디 관리 방식(손·맞춤 케어)" 자리. 사이트에 기존 문구가 없어 지어내지 않고
-// 자리만 마련함(작업지시서 0-11-5 "부족한 곳은 {{ }}로"). Wisky가 문구를 주면 바로 채움.
+// 0-13-2: "위엠디 관리 방식" — 손 이야기(A안 확정). 문구는 src/config/brandCopy.ts 한 곳에서만 관리.
 export default function CareApproachSection() {
   return (
     <section className="bg-white">
@@ -15,10 +16,8 @@ export default function CareApproachSection() {
           </h2>
         </div>
 
-        <div className="mt-8 rounded-3xl bg-amber-50 p-8 text-center ring-1 ring-amber-200">
-          <p className="text-[15px] leading-relaxed text-amber-800">
-            {"{{ 위엠디 관리 방식(손·맞춤 케어) 소개 문구 — 기존 사이트에 해당 문구 없음, Wisky 문안 필요 }}"}
-          </p>
+        <div className="mt-8">
+          <HandStory />
         </div>
       </div>
     </section>

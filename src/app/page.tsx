@@ -2,10 +2,11 @@
 
 import React from "react";
 
+import Link from "next/link";
 import Header from "@/components/header/Header";
-import ReviewsSection from "@/components/sections/ReviewsSection";
-import StoreAmbienceSection from "@/components/sections/StoreAmbienceSection";
 import BrandStorySection from "@/components/brand/BrandStorySection";
+import ProgramCategoriesSection from "@/components/sections/ProgramCategoriesSection";
+import CareApproachSection from "@/components/sections/CareApproachSection";
 import BranchesSection from "@/components/sections/BranchesSection";
 import FranchiseSection from "@/components/sections/FranchiseSection";
 import Footer from "@/components/footer/Footer";
@@ -71,28 +72,8 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 섹션들 */}
+        {/* 섹션들 — 0-11-5: 히어로 → 브랜드 → 프로그램 카테고리 → 관리 방식 → 지점 찾기 → 가맹(준비 중) → 푸터 */}
         <div className="bg-white">
-          <section
-            id="reviews"
-            style={{ scrollMarginTop: HEADER_H }}
-            className="bg-white"
-          >
-            <ReviewsSection />
-          </section>
-
-          <div className="h-px w-full bg-zinc-100/80" />
-
-          <section
-            id="space"
-            style={{ scrollMarginTop: HEADER_H }}
-            className="bg-white"
-          >
-            <StoreAmbienceSection />
-          </section>
-
-          <div className="h-px w-full bg-zinc-100/80" />
-
           <section
             id="brand"
             style={{ scrollMarginTop: HEADER_H }}
@@ -104,11 +85,39 @@ export default function HomePage() {
           <div className="h-px w-full bg-zinc-100/80" />
 
           <section
+            id="programs"
+            style={{ scrollMarginTop: HEADER_H }}
+            className="bg-white"
+          >
+            <ProgramCategoriesSection />
+          </section>
+
+          <div className="h-px w-full bg-zinc-100/80" />
+
+          <section
+            id="approach"
+            style={{ scrollMarginTop: HEADER_H }}
+            className="bg-white"
+          >
+            <CareApproachSection />
+          </section>
+
+          <div className="h-px w-full bg-zinc-100/80" />
+
+          <section
             id="branches"
             style={{ scrollMarginTop: HEADER_H }}
             className="bg-white"
           >
             <BranchesSection />
+            <div className="mx-auto max-w-6xl px-4 pb-10 text-center md:px-8">
+              <Link
+                href="/branches/dunchon"
+                className="text-[13px] font-semibold text-zinc-500 underline-offset-2 hover:text-[#B71919] hover:underline"
+              >
+                지점별 후기 보기 →
+              </Link>
+            </div>
           </section>
 
           <div className="h-px w-full bg-zinc-100/80" />

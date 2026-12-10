@@ -6,8 +6,8 @@ import React from "react";
 const DEFAULT_ACCENT = "#AD161B";
 
 type Props = {
-  en: string;                 // 예: "Contact"
-  ko: string;                 // 예: "가맹 문의"
+  en?: string;                 // 예: "Contact". 비우면 EN 줄 자체를 숨김(0-15: 제목만 먼저 보여줄 때 ko/desc 생략용)
+  ko?: string;                 // 예: "가맹 문의". 비우면 KO 줄 숨김(0-15: EN만 먼저 보여줄 때)
   desc?: string;              // optional
   className?: string;         // optional
   align?: "auto" | "left" | "center"; // "auto"면 모바일 left / 데스크탑 center
@@ -32,20 +32,24 @@ export default function SectionTitle({
   return (
     <div className={`${alignCls} ${className}`}>
       {/* EN */}
-      <div
-        className="font-['Pretendard'] font-bold text-[30px] leading-[36px] md:text-[46px] md:leading-[55px]"
-        style={{ color: accent }}
-      >
-        {en}
-      </div>
+      {en ? (
+        <div
+          className="font-['Pretendard'] font-bold text-[30px] leading-[36px] md:text-[46px] md:leading-[55px]"
+          style={{ color: accent }}
+        >
+          {en}
+        </div>
+      ) : null}
 
       {/* KO */}
-      <div
-        className="mt-2 font-['Pretendard'] font-light text-[20px] leading-[24px] md:text-[30px] md:leading-[36px]"
-        style={{ color: "#404040" }}
-      >
-        {ko}
-      </div>
+      {ko ? (
+        <div
+          className="mt-2 font-['Pretendard'] font-light text-[20px] leading-[24px] md:text-[30px] md:leading-[36px]"
+          style={{ color: "#404040" }}
+        >
+          {ko}
+        </div>
+      ) : null}
 
       {/* DESC */}
       {desc ? (

@@ -105,7 +105,6 @@ export default function BrandStorySection() {
           {/* 새 타이틀 규격 (모바일 left / 데스크탑 center) */}
           <div className="mb-16">
             <SectionTitle
-              en="Brand Story"
               ko="위엠디(WeMD)의 미션"
               desc="WeMD의 슬로건, 브랜드 아이덴티티를 이야기합니다."
               align="center"
@@ -293,7 +292,6 @@ function MobileBrandStack() {
           <div className="mx-auto max-w-[520px]">
             {/* 새 타이틀 규격 */}
             <SectionTitle
-              en="Brand Story"
               ko="위엠디(WeMD)의 미션"
               desc="WeMD의 슬로건, 브랜드 아이덴티티를 이야기합니다."
               align="left"

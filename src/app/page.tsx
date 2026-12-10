@@ -112,7 +112,7 @@ export default function HomePage() {
             <BranchesSection />
             <div className="mx-auto max-w-6xl px-4 pb-10 text-center md:px-8">
               <Link
-                href="/branches/dunchon"
+                href="/branches/dunchon?from=hq"
                 className="text-[13px] font-semibold text-zinc-500 underline-offset-2 hover:text-[#B71919] hover:underline"
               >
                 지점별 후기 보기 →

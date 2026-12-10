@@ -155,7 +155,7 @@ export default function BranchesSection() {
                   <div className="mt-6">
                     {isReady ? (
                       <Link
-                        href={`/branches/${selected.branch!.slug}`}
+                        href={`/branches/${selected.branch!.slug}?from=hq`}
                         className="
                           inline-flex h-[52px] w-full items-center justify-center
                           rounded-2xl bg-[#B90E0A]
@@ -307,7 +307,7 @@ export default function BranchesSection() {
               return (
                 <Link
                   key={b.slug}
-                  href={`/branches/${b.slug}`}
+                  href={`/branches/${b.slug}?from=hq`}
                   className={`${cardBase} group transition-transform duration-200 hover:-translate-y-[2px]`}
                 >
                   {CardInner}

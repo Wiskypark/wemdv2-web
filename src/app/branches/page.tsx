@@ -26,7 +26,7 @@ export default function BranchesPage() {
           {BRANCHES.map((b) => (
             <Link
               key={b.slug}
-              href={`/branches/${b.slug}`}
+              href={`/branches/${b.slug}?from=hq`}
               className="
                 group overflow-hidden rounded-3xl bg-white
                 shadow-[0_18px_70px_rgba(15,23,42,0.10)]

@@ -47,8 +47,8 @@ export const DRAWER_ROUTES = {
  * INFO 링크도 여기서 한 번에 관리
  */
 export const DRAWER_INFO_LINKS = {
-  reviews: { label: "고객후기", href: "/branches/dunchon#reviews" },
+  reviews: { label: "고객후기", href: "/branches/dunchon?from=hq#reviews" },
   brand: { label: "브랜드 스토리", href: "/#brand" },
-  branches: { label: "지점 안내", href: "/branches/dunchon" },
+  branches: { label: "지점 안내", href: "/branches/dunchon?from=hq" },
   franchise: { label: "가맹 문의", href: "/#franchise" },
 } as const;

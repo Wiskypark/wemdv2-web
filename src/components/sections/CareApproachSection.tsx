@@ -1,8 +1,8 @@
-import HandStory from "@/components/brand/HandStory";
+import HandWaysCards from "@/components/brand/HandWaysCards";
 
 const ACCENT = "#B71919";
 
-// 0-13-2: "위엠디 관리 방식" — 손 이야기(A안 확정). 문구는 src/config/brandCopy.ts 한 곳에서만 관리.
+// 0-15-6: "위엠디 관리 방식" — 카드 3개만(손 문안은 0-15-2 섹션에 이미 있어서 여기서 반복 안 함).
 export default function CareApproachSection() {
   return (
     <section className="bg-white">
@@ -17,7 +17,7 @@ export default function CareApproachSection() {
         </div>
 
         <div className="mt-8">
-          <HandStory />
+          <HandWaysCards />
         </div>
       </div>
     </section>

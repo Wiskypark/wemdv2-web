@@ -3,12 +3,15 @@
 import React from "react";
 
 import Header from "@/components/header/Header";
+import BrandTitleHeader from "@/components/brand/BrandTitleHeader";
+import HandCopy from "@/components/brand/HandCopy";
+import HandMedia from "@/components/brand/HandMedia";
 import BrandStorySection from "@/components/brand/BrandStorySection";
 import ProgramCategoriesSection from "@/components/sections/ProgramCategoriesSection";
 import CareApproachSection from "@/components/sections/CareApproachSection";
 import ReviewsSection from "@/components/sections/ReviewsSection";
 import BranchesSection from "@/components/sections/BranchesSection";
-import FranchiseSection from "@/components/sections/FranchiseSection";
+import ContactSection from "@/components/sections/ContactSection";
 import Footer from "@/components/footer/Footer";
 import MobileShell from "@/components/_legacy/MobileShell";
 import { BOOKING_URL } from "@/config/nav";
@@ -31,7 +34,7 @@ export default function HomePage() {
       </div>
 
       <main className="bg-white">
-        {/* ===== HERO ===== */}
+        {/* ===== 0. 히어로 ===== */}
         <section
           id="hero"
           className="
@@ -72,13 +75,33 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 섹션들 — 0-13-1: 히어로 → 브랜드 → 프로그램 카테고리 → 관리 방식 → 전체 후기 → 지점 찾기 → 가맹 → 푸터 */}
+        {/* 섹션들 — 0-15: 히어로 → Brand Story 제목 → 손 문안 A → 손 사진/영상 → 미션 → 관리 카테고리 → 관리 방식 → 지점 → 전체 리뷰 → 컨택 → 푸터 */}
         <div className="bg-white">
           <section
             id="brand"
             style={{ scrollMarginTop: HEADER_H }}
-            className="bg-white"
+            className="bg-white pt-16 md:pt-24"
           >
+            <div className="mx-auto max-w-6xl px-4">
+              <BrandTitleHeader />
+            </div>
+          </section>
+
+          <section className="bg-white">
+            <div className="mx-auto max-w-6xl px-4 py-10">
+              <HandCopy leadLarge />
+            </div>
+          </section>
+
+          <section className="bg-white">
+            <div className="mx-auto max-w-6xl px-4 pb-16 md:pb-24">
+              <HandMedia />
+            </div>
+          </section>
+
+          <div className="h-px w-full bg-zinc-100/80" />
+
+          <section className="bg-white">
             <BrandStorySection />
           </section>
 
@@ -105,16 +128,6 @@ export default function HomePage() {
           <div className="h-px w-full bg-zinc-100/80" />
 
           <section
-            id="reviews"
-            style={{ scrollMarginTop: HEADER_H }}
-            className="bg-white"
-          >
-            <ReviewsSection />
-          </section>
-
-          <div className="h-px w-full bg-zinc-100/80" />
-
-          <section
             id="branches"
             style={{ scrollMarginTop: HEADER_H }}
             className="bg-white"
@@ -125,12 +138,16 @@ export default function HomePage() {
           <div className="h-px w-full bg-zinc-100/80" />
 
           <section
-            id="franchise"
+            id="reviews"
             style={{ scrollMarginTop: HEADER_H }}
             className="bg-white"
           >
-            <FranchiseSection />
+            <ReviewsSection />
           </section>
+
+          <div className="h-px w-full bg-zinc-100/80" />
+
+          <ContactSection />
         </div>
 
         <div className="bg-[#1A1A1A]">

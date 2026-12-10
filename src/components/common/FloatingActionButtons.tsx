@@ -2,8 +2,10 @@
 
 import { HelpCircle, MessageCircle, CalendarCheck } from "lucide-react";
 import { usePathname } from "next/navigation";
+import Image from "next/image";
 import CtaButton from "@/components/booking/CtaButton";
 import { cn } from "@/lib/cn";
+import { HQ_INSTAGRAM } from "@/config/site";
 
 // 0-6-1: 모든 페이지(홈/프로그램/지점/FAQ)에서 같은 위치에 뜨는 FAQ/상담/예약 버튼 3개.
 // 데스크탑은 화면 오른쪽 가운데, 모바일은 오른쪽 아래에 작게(기존 "맨 위로" 버튼과 안 겹치게
@@ -43,6 +45,17 @@ export default function FloatingActionButtons() {
         <CalendarCheck size={18} className="shrink-0" />
         <ButtonLabel>예약하기</ButtonLabel>
       </CtaButton>
+
+      {/* 0-14-3a: 본사는 계정 1개라 목록 없이 바로 이동, 예약하기 아래 아이콘만 */}
+      <a
+        href={`https://www.instagram.com/${HQ_INSTAGRAM}/`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="인스타그램"
+        className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-zinc-800 shadow-[0_10px_30px_rgba(0,0,0,0.18)] ring-1 ring-black/10 md:h-12 md:w-12"
+      >
+        <Image src="/icons/instagram.svg" alt="" width={20} height={20} />
+      </a>
     </div>
   );
 }

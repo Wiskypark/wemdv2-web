@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { HQ_INSTAGRAM } from "@/config/site";
 
 export default function Footer() {
   return (
@@ -37,7 +38,7 @@ export default function Footer() {
           <div className="flex items-center gap-2 md:gap-3">
             {/* Instagram */}
             <Link
-              href="https://www.instagram.com/wemd_official/"
+              href={`https://www.instagram.com/${HQ_INSTAGRAM}/`}
               target="_blank"
               rel="noreferrer"
               className="grid h-12 w-12 place-items-center rounded-full transition hover:bg-white/10 active:scale-[0.98]"

@@ -20,6 +20,19 @@ export type BranchHands = {
   caption?: string;
 };
 
+export type BranchInstagram = {
+  label: string; // "대표원장" | "부원장" 등 표시용
+  handle: string; // "wemd_dunchon" (@ 없이)
+  role: "director" | "vice" | "branch";
+};
+
+export type BranchSocials = {
+  instagram?: BranchInstagram[]; // 순서 = 표시 순서
+  kakaoChannel?: string; // 지점 카카오 채널 홈 URL
+  naverBlog?: string;
+  youtube?: string;
+};
+
 export type Branch = {
   slug: string;
   name: string;
@@ -52,6 +65,9 @@ export type Branch = {
   featuredPrograms?: string[];
   // 지점별 가격이 다를 경우만 채움(프로그램 slug -> priceOnce). 비우면 기본가.
   priceOverrides?: Record<string, number>;
+
+  // 0-14: 지점별 SNS. 값이 없는 항목은 화면에서 자동으로 숨김.
+  socials?: BranchSocials;
 };
 
 export const BRANCHES: Branch[] = [
@@ -107,6 +123,14 @@ export const BRANCHES: Branch[] = [
 
     featuredPrograms: ["face-slimming", "face-vline", "runner-recovery", "golf"],
     priceOverrides: {},
+
+    socials: {
+      instagram: [
+        { label: "대표원장", handle: "wemd_dunchon", role: "director" },
+        { label: "부원장", handle: "wemd_goeun", role: "vice" },
+      ],
+      kakaoChannel: "https://pf.kakao.com/_aLvhX",
+    },
 
     // mapEmbedUrl: "https://www.google.com/maps?q=...&output=embed",
   },

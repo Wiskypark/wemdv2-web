@@ -6,6 +6,11 @@ import { REVIEWS, NAVER_REVIEWS_URL, type Review } from "@/config/reviews";
 
 const ACCENT = "#B71919";
 
+// 0-13-1: 카드마다 작은 지점 표시. 새 지점이 늘면 여기만 추가하면 됨.
+const BRANCH_LABEL: Record<string, string> = {
+  dunchon: "둔촌본점",
+};
+
 // 카드 톤(은은한 웜 베이지)
 const CARD_BG = "#F4EEE8";
 const CARD_BORDER = "rgba(0,0,0,0.06)";
@@ -492,6 +497,7 @@ function ReviewCard({
   onOpenModal: () => void;
 }) {
   const isBlog = r.source === "blog";
+  const branchLabel = BRANCH_LABEL[r.branch] ?? r.branch;
 
   return (
     <article
@@ -516,6 +522,9 @@ function ReviewCard({
                 ) : (
                   <Stars stars={r.stars ?? 0} />
                 )}
+                <span className="rounded-full bg-black/5 px-2 py-0.5 text-[10px] font-semibold text-zinc-600">
+                  {branchLabel}
+                </span>
               </div>
             </div>
             <span className="text-[12px] text-zinc-500">{r.date}</span>

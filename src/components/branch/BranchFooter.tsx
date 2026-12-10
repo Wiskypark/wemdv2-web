@@ -1,10 +1,15 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Branch } from "@/config/branches";
 
 type Props = { branch: Branch };
 
-// 0-12-2: 지점 전용 푸터 — 본문은 이 지점 정보만, 본사 링크는 맨 아래 한 줄만.
+// 0-12-2, 0-14-3: 지점 전용 푸터 — 본문은 이 지점 정보 + SNS, 본사 링크는 맨 아래 한 줄만.
 export default function BranchFooter({ branch }: Props) {
+  const socials = branch.socials;
+  const hasSocials =
+    !!socials && ((socials.instagram?.length ?? 0) > 0 || socials.kakaoChannel || socials.naverBlog || socials.youtube);
+
   return (
     <footer className="bg-[#1A1A1A]">
       <div className="mx-auto max-w-6xl px-4 py-12 text-zinc-200">
@@ -26,6 +31,53 @@ export default function BranchFooter({ branch }: Props) {
             </>
           ) : null}
         </div>
+
+        {hasSocials ? (
+          <div className="mt-5 flex flex-wrap items-center gap-2">
+            {socials?.instagram?.map((a) => (
+              <a
+                key={a.handle}
+                href={`https://www.instagram.com/${a.handle}/`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-9 items-center gap-1.5 rounded-full bg-white/10 px-3 text-[12px] text-zinc-200 hover:bg-white/20"
+              >
+                <Image src="/icons/instagram.svg" alt="" width={16} height={16} />
+                {a.label}
+              </a>
+            ))}
+            {socials?.kakaoChannel ? (
+              <a
+                href={socials.kakaoChannel}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-9 items-center rounded-full bg-white/10 px-3 text-[12px] text-zinc-200 hover:bg-white/20"
+              >
+                카카오 채널
+              </a>
+            ) : null}
+            {socials?.naverBlog ? (
+              <a
+                href={socials.naverBlog}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-9 items-center rounded-full bg-white/10 px-3 text-[12px] text-zinc-200 hover:bg-white/20"
+              >
+                블로그
+              </a>
+            ) : null}
+            {socials?.youtube ? (
+              <a
+                href={socials.youtube}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-9 items-center rounded-full bg-white/10 px-3 text-[12px] text-zinc-200 hover:bg-white/20"
+              >
+                유튜브
+              </a>
+            ) : null}
+          </div>
+        ) : null}
 
         <div className="mt-10 border-t border-white/10 pt-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="flex gap-6 text-[12px] text-zinc-400">

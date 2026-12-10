@@ -10,6 +10,7 @@ import StoreAmbienceSection from "@/components/sections/StoreAmbienceSection";
 import CtaButton from "@/components/booking/CtaButton";
 import ProgramDetailModal from "@/components/branch/ProgramDetailModal";
 import HandStory from "@/components/brand/HandStory";
+import Image from "next/image";
 
 const ACCENT = "#B71919";
 
@@ -32,6 +33,11 @@ export default function BranchDetailPage({ params }: Props) {
 
   const storePhotos = useMemo(
     () => (branch?.photos ?? []).map((src, i) => ({ src, alt: `${branch?.name ?? ""} 사진 ${i + 1}` })),
+    [branch]
+  );
+
+  const directorInstagram = useMemo(
+    () => branch?.socials?.instagram?.find((a) => a.role === "director"),
     [branch]
   );
 
@@ -109,8 +115,18 @@ export default function BranchDetailPage({ params }: Props) {
               {director?.quote ? (
                 <p className={`mt-3 text-[16px] leading-relaxed ${yeonwoo.className}`}>“{director.quote}”</p>
               ) : null}
-              <div className="mt-3 text-[13px] text-white/80">
+              <div className="mt-3 flex items-center gap-2 text-[13px] text-white/80">
                 {director?.title ?? "대표원장"} {director?.name ?? ""}
+                {directorInstagram ? (
+                  <a
+                    href={`https://www.instagram.com/${directorInstagram.handle}/`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${director?.name ?? "대표원장"} 인스타그램`}
+                  >
+                    <Image src="/icons/instagram.svg" alt="" width={16} height={16} />
+                  </a>
+                ) : null}
               </div>
             </div>
           </div>
@@ -127,9 +143,19 @@ export default function BranchDetailPage({ params }: Props) {
               <p className={`mt-8 max-w-md text-[26px] leading-relaxed ${yeonwoo.className}`}>“{director.quote}”</p>
             ) : null}
 
-            <div className="mt-8 text-[14px] text-white/80">
+            <div className="mt-8 flex items-center gap-2 text-[14px] text-white/80">
               <span className="font-semibold text-white">{director?.name ?? "대표원장"}</span>{" "}
               {director?.title ?? "대표원장"}
+              {directorInstagram ? (
+                <a
+                  href={`https://www.instagram.com/${directorInstagram.handle}/`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${director?.name ?? "대표원장"} 인스타그램`}
+                >
+                  <Image src="/icons/instagram.svg" alt="" width={18} height={18} />
+                </a>
+              ) : null}
             </div>
           </div>
         </div>

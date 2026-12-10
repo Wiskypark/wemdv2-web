@@ -28,11 +28,23 @@ export default function BranchesPage() {
               key={b.slug}
               href={`/branches/${b.slug}`}
               className="
-                group rounded-3xl bg-white p-8
+                group overflow-hidden rounded-3xl bg-white
                 shadow-[0_18px_70px_rgba(15,23,42,0.10)]
                 transition-transform duration-200 hover:-translate-y-[2px]
               "
             >
+              <div className="aspect-[16/9] bg-zinc-100">
+                {b.photos?.[0] ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={b.photos[0]} alt={`${b.name} 사진`} className="h-full w-full object-cover" />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center text-[12px] text-zinc-400">
+                    사진 준비중
+                  </div>
+                )}
+              </div>
+
+              <div className="p-8">
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0">
                   <div className="text-[18px] font-semibold tracking-tight text-zinc-900">
@@ -50,7 +62,7 @@ export default function BranchesPage() {
                     transition group-hover:border-zinc-300
                   "
                 >
-                  상세 →
+                  지점 보기 →
                 </span>
               </div>
 
@@ -75,6 +87,7 @@ export default function BranchesPage() {
                   )}
                 </div>
               )}
+              </div>
             </Link>
           ))}
         </div>

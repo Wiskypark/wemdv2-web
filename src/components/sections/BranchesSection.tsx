@@ -163,7 +163,7 @@ export default function BranchesSection() {
                           transition active:scale-[0.99]
                         "
                       >
-                        상세보기
+                        지점 보기
                       </Link>
                     ) : (
                       <button
@@ -223,8 +223,21 @@ export default function BranchesSection() {
               const isReady = b.address && b.address !== "준비중";
               const isFlagship = b.slug === "dunchon";
 
+              const thumb = b.photos?.[0];
+
               const CardInner = (
                 <>
+                  <div className="-mx-7 -mt-7 mb-5 aspect-[16/9] overflow-hidden rounded-t-3xl bg-zinc-100">
+                    {thumb ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={thumb} alt={`${b.name} 사진`} className="h-full w-full object-cover" />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center text-[12px] text-zinc-400">
+                        사진 준비중
+                      </div>
+                    )}
+                  </div>
+
                   <div className="flex items-center justify-between">
                     <div
                       className={
@@ -267,7 +280,7 @@ export default function BranchesSection() {
                   >
                     {isReady ? (
                       <>
-                        상세 보기
+                        지점 보기
                         <span aria-hidden className="transition group-hover:translate-x-[2px]">
                           →
                         </span>

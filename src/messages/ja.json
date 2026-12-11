@@ -176,7 +176,9 @@
     "branchPreparing": "店舗準備中",
     "dunchonOption": "ソウル江東区 本店",
     "jamsilOption": "ソウル松坡区 チャムシル店（準備中）",
-    "yongsanOption": "ソウル龍山区 ハンナム店（準備中）"
+    "yongsanOption": "ソウル龍山区 ハンナム店（準備中）",
+    "listDesc": "WeMDエステティックの店舗情報をご確認ください。",
+    "hoursLabel": "営業時間"
   },
   "Reviews": {
     "eyebrow": "Review",
@@ -553,5 +555,41 @@
         "集中的なアンチエイジングケアを望む方"
       ]
     }
+  },
+  "BranchDetail": {
+    "anchorDirector": "院長紹介",
+    "anchorCare": "代表ケア",
+    "anchorPriceHours": "価格・営業時間",
+    "anchorReviews": "お客様の声",
+    "anchorStore": "店内の様子",
+    "anchorLocation": "アクセス",
+    "scrollTopAriaLabel": "ページトップへ",
+    "menuOpenAriaLabel": "メニューを開く",
+    "backToHq": "WeMD本社へ",
+    "directorPhotoPreparing": "院長写真準備中",
+    "defaultDirectorTitle": "院長",
+    "sampleBadge": "サンプル — 実際の経歴に差し替え予定",
+    "notFound": "存在しない店舗です。",
+    "flagshipPriceNote": "表示価格は屯村本店基準です。",
+    "minutesSuffix": "{min}分",
+    "viewDetailArrow": "詳しく見る →",
+    "liveBookingCta": "リアルタイム予約可能時間を見る",
+    "fullPriceExpand": "全価格表を開く",
+    "fullPriceCollapse": "全価格表を閉じる",
+    "closedLabel": "休み",
+    "storeTitleTemplate": "{name}はこんな空間です",
+    "mapPreparing": "地図準備中",
+    "naverMapLink": "Naver地図",
+    "kakaoMapLink": "Kakaoマップ",
+    "callCta": "電話する",
+    "instagramLabel": "インスタグラム",
+    "dayMonSat": "月〜土",
+    "daySun": "日",
+    "programCompositionLabel": "ケア内容",
+    "bookHereCta": "この店舗で予約する",
+    "kakaoChannelLabel": "カカオチャンネル",
+    "blogLabel": "ブログ",
+    "youtubeLabel": "YouTube",
+    "hqLinkLabel": "WeMDエステティック本社へ"
   }
 }

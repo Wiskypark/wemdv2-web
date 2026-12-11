@@ -2,6 +2,7 @@
 "use client";
 
 import { useCallback, useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
 import { BRANCHES } from "@/config/branches";
 import { PROGRAM_CATALOG, PROGRAM_CATALOG_LIST, type ProgramCatalogEntry } from "@/config/programCatalog";
 import { yeonwoo } from "@/app/fonts";
@@ -21,6 +22,10 @@ function formatKRW(n: number) {
 }
 
 export default function BranchDetailPage({ params }: Props) {
+  const t = useTranslations("BranchDetail");
+  const tc = useTranslations("Common");
+  const tPrograms = useTranslations("Programs");
+  const tDetails = useTranslations("ProgramDetails");
   const branch = useMemo(() => BRANCHES.find((b) => b.slug === params.slug) ?? null, [params.slug]);
   const isFlagship = branch?.slug === "dunchon";
 
@@ -32,7 +37,7 @@ export default function BranchDetailPage({ params }: Props) {
   }, [director]);
 
   const storePhotos = useMemo(
-    () => (branch?.photos ?? []).map((src, i) => ({ src, alt: `${branch?.name ?? ""} 사진 ${i + 1}` })),
+    () => (branch?.photos ?? []).map((src, i) => ({ src, alt: `${branch?.name ?? ""} ${i + 1}` })),
     [branch]
   );
 
@@ -44,9 +49,12 @@ export default function BranchDetailPage({ params }: Props) {
   const withOverride = useCallback(
     (p: ProgramCatalogEntry) => ({
       ...p,
+      titleKo: tPrograms(p.slug),
+      introBody: tDetails(`${p.slug}.introBody`),
+      steps: tDetails.raw(`${p.slug}.steps`) as string[],
       priceOnce: branch?.priceOverrides?.[p.slug] ?? p.priceOnce,
     }),
-    [branch]
+    [branch, tPrograms, tDetails]
   );
 
   const featured = useMemo(() => {
@@ -80,7 +88,7 @@ export default function BranchDetailPage({ params }: Props) {
   if (!branch) {
     return (
       <main className="bg-white">
-        <section className="mx-auto max-w-6xl px-4 py-10 text-[16px] text-zinc-700">존재하지 않는 지점입니다.</section>
+        <section className="mx-auto max-w-6xl px-4 py-10 text-[16px] text-zinc-700">{t("notFound")}</section>
       </main>
     );
   }
@@ -95,13 +103,13 @@ export default function BranchDetailPage({ params }: Props) {
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={directorPhotos[0]}
-                alt={`${director?.name ?? branch.name} 대표원장`}
+                alt={`${director?.name ?? branch.name} ${t("defaultDirectorTitle")}`}
                 className="h-full w-full object-cover md:rounded-[28px]"
                 draggable={false}
               />
             ) : (
               <div className="flex h-full w-full items-center justify-center bg-zinc-800 text-[13px] text-zinc-400 md:rounded-[28px]">
-                대표원장 사진 준비중
+                {t("directorPhotoPreparing")}
               </div>
             )}
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent md:hidden" />
@@ -116,13 +124,13 @@ export default function BranchDetailPage({ params }: Props) {
                 <p className={`mt-3 text-[16px] leading-relaxed ${yeonwoo.className}`}>“{director.quote}”</p>
               ) : null}
               <div className="mt-3 flex items-center gap-2 text-[13px] text-white/80">
-                {director?.title ?? "대표원장"} {director?.name ?? ""}
+                {director?.title ?? t("defaultDirectorTitle")} {director?.name ?? ""}
                 {directorInstagram ? (
                   <a
                     href={`https://www.instagram.com/${directorInstagram.handle}/`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`${director?.name ?? "대표원장"} Instagram`}
+                    aria-label={`${director?.name ?? t("defaultDirectorTitle")} Instagram`}
                   >
                     <InstagramGlyph size={29} />
                   </a>
@@ -144,14 +152,14 @@ export default function BranchDetailPage({ params }: Props) {
             ) : null}
 
             <div className="mt-8 flex items-center gap-2 text-[14px] text-white/80">
-              <span className="font-semibold text-white">{director?.name ?? "대표원장"}</span>{" "}
-              {director?.title ?? "대표원장"}
+              <span className="font-semibold text-white">{director?.name ?? t("defaultDirectorTitle")}</span>{" "}
+              {director?.title ?? t("defaultDirectorTitle")}
               {directorInstagram ? (
                 <a
                   href={`https://www.instagram.com/${directorInstagram.handle}/`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`${director?.name ?? "대표원장"} Instagram`}
+                  aria-label={`${director?.name ?? t("defaultDirectorTitle")} Instagram`}
                 >
                   <InstagramGlyph size={29} />
                 </a>
@@ -178,7 +186,7 @@ export default function BranchDetailPage({ params }: Props) {
             <SectionLabel text="DIRECTOR" />
             {director.bioIsSample ? (
               <div className="mt-4 inline-flex items-center rounded-full bg-red-600 px-3 py-1 text-[12px] font-semibold text-white">
-                샘플 — 실제 이력으로 교체 예정
+                {t("sampleBadge")}
               </div>
             ) : null}
             <ul className="mt-5 space-y-2">
@@ -198,7 +206,7 @@ export default function BranchDetailPage({ params }: Props) {
           <div className="mx-auto max-w-6xl px-4 py-10 md:py-16">
             <SectionLabel text="SIGNATURE CARE" />
             {isFlagship ? (
-              <p className="mt-2 text-[13px] text-zinc-500">표시 가격은 둔촌본점 기준입니다.</p>
+              <p className="mt-2 text-[13px] text-zinc-500">{t("flagshipPriceNote")}</p>
             ) : null}
             <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {featured.map((p) => (
@@ -209,11 +217,11 @@ export default function BranchDetailPage({ params }: Props) {
                   className="group rounded-3xl bg-white p-6 text-left ring-1 ring-black/10 shadow-[0_18px_70px_rgba(15,23,42,0.08)] transition-transform hover:-translate-y-[2px]"
                 >
                   <div className="text-[16px] font-semibold text-zinc-900">{p.titleKo}</div>
-                  <div className="mt-2 text-[13px] text-zinc-500">{p.durationMin}분</div>
+                  <div className="mt-2 text-[13px] text-zinc-500">{t("minutesSuffix", { min: p.durationMin })}</div>
                   <div className="mt-4 text-[18px] font-semibold" style={{ color: ACCENT }}>
                     {formatKRW(p.priceOnce)}
                   </div>
-                  <div className="mt-3 text-[12px] font-semibold text-zinc-400 group-hover:text-[#B71919]">자세히 보기 →</div>
+                  <div className="mt-3 text-[12px] font-semibold text-zinc-400 group-hover:text-[#B71919]">{t("viewDetailArrow")}</div>
                 </button>
               ))}
             </div>
@@ -234,8 +242,10 @@ export default function BranchDetailPage({ params }: Props) {
                   i > 0 ? "border-t border-zinc-100" : ""
                 }`}
               >
-                <span className="font-semibold text-zinc-700">{h.day}</span>
-                <span className="text-zinc-600">{h.open === "-" ? "휴무" : `${h.open} - ${h.close}`}</span>
+                <span className="font-semibold text-zinc-700">
+                  {h.day === "월~토" ? t("dayMonSat") : h.day === "일" ? t("daySun") : h.day}
+                </span>
+                <span className="text-zinc-600">{h.open === "-" ? t("closedLabel") : `${h.open} - ${h.close}`}</span>
               </div>
             ))}
           </div>
@@ -246,7 +256,7 @@ export default function BranchDetailPage({ params }: Props) {
               action="book"
               className="inline-flex h-12 items-center justify-center rounded-full bg-[#B71919] px-6 text-[14px] font-semibold text-white transition hover:bg-[#9c1515]"
             >
-              실시간 예약 가능 시간 보기
+              {t("liveBookingCta")}
             </CtaButton>
           </div>
 
@@ -256,7 +266,7 @@ export default function BranchDetailPage({ params }: Props) {
               onClick={() => setShowFullPriceTable((v) => !v)}
               className="inline-flex items-center gap-2 text-[13px] font-semibold text-zinc-700 hover:text-[#B71919]"
             >
-              전체 가격표 {showFullPriceTable ? "접기" : "펼치기"}
+              {showFullPriceTable ? t("fullPriceCollapse") : t("fullPriceExpand")}
               <span aria-hidden>{showFullPriceTable ? "▲" : "▼"}</span>
             </button>
 
@@ -273,7 +283,7 @@ export default function BranchDetailPage({ params }: Props) {
                   >
                     <span className="text-zinc-800">{p.titleKo}</span>
                     <span className="flex items-center gap-3 text-zinc-600">
-                      <span>{p.durationMin}분</span>
+                      <span>{t("minutesSuffix", { min: p.durationMin })}</span>
                       <span className="font-semibold" style={{ color: ACCENT }}>
                         {formatKRW(p.priceOnce)}
                       </span>
@@ -293,7 +303,7 @@ export default function BranchDetailPage({ params }: Props) {
 
       {/* ===== 7) 매장 사진 ===== */}
       <section id="store" className="scroll-mt-[64px] bg-white">
-        <StoreAmbienceSection photos={storePhotos} title={`${branch.name}, 이런 공간입니다`} />
+        <StoreAmbienceSection photos={storePhotos} title={t("storeTitleTemplate", { name: branch.name })} />
       </section>
 
       {/* ===== 8) 오시는 길 ===== */}
@@ -304,7 +314,7 @@ export default function BranchDetailPage({ params }: Props) {
           <div className="mt-5 overflow-hidden rounded-3xl bg-white shadow-[0_18px_70px_rgba(15,23,42,0.08)]">
             {mapEmbedUrl ? (
               <iframe
-                title={`${branch.name} 지도`}
+                title={t("anchorLocation")}
                 src={mapEmbedUrl}
                 className="h-[260px] w-full md:h-[380px]"
                 loading="lazy"
@@ -312,14 +322,14 @@ export default function BranchDetailPage({ params }: Props) {
               />
             ) : (
               <div className="flex h-[260px] w-full items-center justify-center text-[14px] text-zinc-500 md:h-[380px]">
-                지도 준비중
+                {t("mapPreparing")}
               </div>
             )}
           </div>
 
           <div className="mt-5 space-y-2 text-[15px] text-zinc-800">
-            <div>{branch.address || "준비중"}</div>
-            <div>{branch.phone || "준비중"}</div>
+            <div>{branch.address || tc("preparing")}</div>
+            <div>{branch.phone || tc("preparing")}</div>
             {branch.parking ? <div className="text-zinc-600">{branch.parking}</div> : null}
           </div>
 
@@ -331,7 +341,7 @@ export default function BranchDetailPage({ params }: Props) {
                 rel="noreferrer"
                 className="inline-flex h-11 items-center justify-center rounded-full bg-zinc-100 px-5 text-[13px] font-semibold text-zinc-800 hover:bg-zinc-200"
               >
-                네이버 지도
+                {t("naverMapLink")}
               </a>
             ) : null}
             {branch.kakaoMapUrl ? (
@@ -341,7 +351,7 @@ export default function BranchDetailPage({ params }: Props) {
                 rel="noreferrer"
                 className="inline-flex h-11 items-center justify-center rounded-full bg-zinc-100 px-5 text-[13px] font-semibold text-zinc-800 hover:bg-zinc-200"
               >
-                카카오맵
+                {t("kakaoMapLink")}
               </a>
             ) : null}
             {telHref ? (
@@ -349,7 +359,7 @@ export default function BranchDetailPage({ params }: Props) {
                 href={telHref}
                 className="inline-flex h-11 items-center justify-center rounded-full bg-zinc-100 px-5 text-[13px] font-semibold text-zinc-800 hover:bg-zinc-200"
               >
-                전화하기
+                {t("callCta")}
               </a>
             ) : null}
           </div>

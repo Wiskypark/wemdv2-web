@@ -176,7 +176,9 @@
     "branchPreparing": "门店筹备中",
     "dunchonOption": "首尔江东区总店",
     "jamsilOption": "首尔松坡区蚕室店（筹备中）",
-    "yongsanOption": "首尔龙山区汉南店（筹备中）"
+    "yongsanOption": "首尔龙山区汉南店（筹备中）",
+    "listDesc": "请查看WeMD Aesthetic的门店信息。",
+    "hoursLabel": "营业时间"
   },
   "Reviews": {
     "eyebrow": "Review",
@@ -553,5 +555,41 @@
         "希望进行集中抗衰老护理的人"
       ]
     }
+  },
+  "BranchDetail": {
+    "anchorDirector": "院长介绍",
+    "anchorCare": "代表护理",
+    "anchorPriceHours": "价格·营业时间",
+    "anchorReviews": "顾客评价",
+    "anchorStore": "店内环境",
+    "anchorLocation": "交通指南",
+    "scrollTopAriaLabel": "回到页面顶部",
+    "menuOpenAriaLabel": "打开菜单",
+    "backToHq": "前往WeMD本社",
+    "directorPhotoPreparing": "院长照片准备中",
+    "defaultDirectorTitle": "院长",
+    "sampleBadge": "示例 — 将替换为实际履历",
+    "notFound": "该门店不存在。",
+    "flagshipPriceNote": "显示价格以屯村本店为准。",
+    "minutesSuffix": "{min}分钟",
+    "viewDetailArrow": "查看详情 →",
+    "liveBookingCta": "查看实时可预约时间",
+    "fullPriceExpand": "展开全部价格表",
+    "fullPriceCollapse": "收起全部价格表",
+    "closedLabel": "休息",
+    "storeTitleTemplate": "{name}，就是这样的空间",
+    "mapPreparing": "地图准备中",
+    "naverMapLink": "Naver地图",
+    "kakaoMapLink": "Kakao地图",
+    "callCta": "电话咨询",
+    "instagramLabel": "Instagram",
+    "dayMonSat": "周一至周六",
+    "daySun": "周日",
+    "programCompositionLabel": "护理流程",
+    "bookHereCta": "在该门店预约",
+    "kakaoChannelLabel": "Kakao频道",
+    "blogLabel": "博客",
+    "youtubeLabel": "YouTube",
+    "hqLinkLabel": "前往WeMD Aesthetic本社"
   }
 }

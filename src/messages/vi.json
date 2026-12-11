@@ -176,7 +176,9 @@
     "branchPreparing": "Chi nhánh đang được chuẩn bị",
     "dunchonOption": "Cơ sở chính - Gangdong-gu, Seoul",
     "jamsilOption": "Chi nhánh Jamsil, Songpa-gu, Seoul (đang chuẩn bị)",
-    "yongsanOption": "Chi nhánh Hannam, Yongsan-gu, Seoul (đang chuẩn bị)"
+    "yongsanOption": "Chi nhánh Hannam, Yongsan-gu, Seoul (đang chuẩn bị)",
+    "listDesc": "Xem thông tin các chi nhánh của WeMD Aesthetic.",
+    "hoursLabel": "Giờ hoạt động"
   },
   "Reviews": {
     "eyebrow": "Review",
@@ -553,5 +555,41 @@
         "Người muốn chương trình chăm sóc chống lão hóa chuyên sâu"
       ]
     }
+  },
+  "BranchDetail": {
+    "anchorDirector": "Giới thiệu giám đốc",
+    "anchorCare": "Chăm sóc tiêu biểu",
+    "anchorPriceHours": "Giá & giờ hoạt động",
+    "anchorReviews": "Đánh giá khách hàng",
+    "anchorStore": "Không gian cửa hàng",
+    "anchorLocation": "Hướng dẫn đường đi",
+    "scrollTopAriaLabel": "Lên đầu trang",
+    "menuOpenAriaLabel": "Mở menu",
+    "backToHq": "Về trang chủ WeMD",
+    "directorPhotoPreparing": "Ảnh giám đốc đang được chuẩn bị",
+    "defaultDirectorTitle": "Giám đốc",
+    "sampleBadge": "Mẫu — sẽ được thay bằng hồ sơ thực tế",
+    "notFound": "Chi nhánh này không tồn tại.",
+    "flagshipPriceNote": "Giá hiển thị theo chi nhánh chính Dunchon.",
+    "minutesSuffix": "{min} phút",
+    "viewDetailArrow": "Xem chi tiết →",
+    "liveBookingCta": "Xem giờ đặt lịch còn trống",
+    "fullPriceExpand": "Xem toàn bộ bảng giá",
+    "fullPriceCollapse": "Thu gọn bảng giá",
+    "closedLabel": "Đóng cửa",
+    "storeTitleTemplate": "Không gian tại {name}",
+    "mapPreparing": "Bản đồ đang được chuẩn bị",
+    "naverMapLink": "Naver Map",
+    "kakaoMapLink": "Kakao Map",
+    "callCta": "Gọi điện",
+    "instagramLabel": "Instagram",
+    "dayMonSat": "Thứ 2 - Thứ 7",
+    "daySun": "Chủ nhật",
+    "programCompositionLabel": "Quy trình",
+    "bookHereCta": "Đặt lịch tại chi nhánh này",
+    "kakaoChannelLabel": "Kênh Kakao",
+    "blogLabel": "Blog",
+    "youtubeLabel": "YouTube",
+    "hqLinkLabel": "Về trang chủ WeMD Aesthetic"
   }
 }

@@ -176,7 +176,9 @@
     "branchPreparing": "Branch Coming Soon",
     "dunchonOption": "Flagship Clinic, Gangdong-gu, Seoul",
     "jamsilOption": "Jamsil Branch, Songpa-gu, Seoul (Opening Soon)",
-    "yongsanOption": "Hannam Branch, Yongsan-gu, Seoul (Opening Soon)"
+    "yongsanOption": "Hannam Branch, Yongsan-gu, Seoul (Opening Soon)",
+    "listDesc": "Check WeMD Aesthetic's branch information.",
+    "hoursLabel": "Hours"
   },
   "Reviews": {
     "eyebrow": "Review",
@@ -553,5 +555,41 @@
         "Those who want an intensive anti-aging program"
       ]
     }
+  },
+  "BranchDetail": {
+    "anchorDirector": "Our Director",
+    "anchorCare": "Signature Care",
+    "anchorPriceHours": "Hours & Pricing",
+    "anchorReviews": "Reviews",
+    "anchorStore": "Our Space",
+    "anchorLocation": "Location",
+    "scrollTopAriaLabel": "Back to top",
+    "menuOpenAriaLabel": "Open menu",
+    "backToHq": "WeMD Headquarters",
+    "directorPhotoPreparing": "Director photo coming soon",
+    "defaultDirectorTitle": "Director",
+    "sampleBadge": "Sample — to be replaced with actual profile",
+    "notFound": "This branch does not exist.",
+    "flagshipPriceNote": "Prices shown are based on the Dunchon flagship branch.",
+    "minutesSuffix": "{min} min",
+    "viewDetailArrow": "View Details →",
+    "liveBookingCta": "View Live Booking Availability",
+    "fullPriceExpand": "Show Full Price List",
+    "fullPriceCollapse": "Hide Full Price List",
+    "closedLabel": "Closed",
+    "storeTitleTemplate": "A look inside {name}",
+    "mapPreparing": "Map coming soon",
+    "naverMapLink": "Naver Map",
+    "kakaoMapLink": "Kakao Map",
+    "callCta": "Call",
+    "instagramLabel": "Instagram",
+    "dayMonSat": "Mon–Sat",
+    "daySun": "Sun",
+    "programCompositionLabel": "Steps",
+    "bookHereCta": "Book at This Branch",
+    "kakaoChannelLabel": "Kakao Channel",
+    "blogLabel": "Blog",
+    "youtubeLabel": "YouTube",
+    "hqLinkLabel": "Go to WeMD Aesthetic Headquarters"
   }
 }

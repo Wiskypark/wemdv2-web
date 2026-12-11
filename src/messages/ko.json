@@ -176,7 +176,9 @@
     "branchPreparing": "지점 준비중",
     "dunchonOption": "서울 강동구 본점",
     "jamsilOption": "서울 송파구 잠실점(준비중)",
-    "yongsanOption": "서울 용산구 한남점(준비중)"
+    "yongsanOption": "서울 용산구 한남점(준비중)",
+    "listDesc": "위엠디에스테틱의 지점 정보를 확인하세요.",
+    "hoursLabel": "운영"
   },
   "Reviews": {
     "eyebrow": "Review",
@@ -553,5 +555,41 @@
         "집중적인 안티에이징 관리를 원하는 분"
       ]
     }
+  },
+  "BranchDetail": {
+    "anchorDirector": "원장 소개",
+    "anchorCare": "대표 관리",
+    "anchorPriceHours": "가격·영업시간",
+    "anchorReviews": "후기",
+    "anchorStore": "매장",
+    "anchorLocation": "오시는 길",
+    "scrollTopAriaLabel": "페이지 맨 위로",
+    "menuOpenAriaLabel": "메뉴 열기",
+    "backToHq": "위엠디 본사로",
+    "directorPhotoPreparing": "대표원장 사진 준비중",
+    "defaultDirectorTitle": "대표원장",
+    "sampleBadge": "샘플 — 실제 이력으로 교체 예정",
+    "notFound": "존재하지 않는 지점입니다.",
+    "flagshipPriceNote": "표시 가격은 둔촌본점 기준입니다.",
+    "minutesSuffix": "{min}분",
+    "viewDetailArrow": "자세히 보기 →",
+    "liveBookingCta": "실시간 예약 가능 시간 보기",
+    "fullPriceExpand": "전체 가격표 펼치기",
+    "fullPriceCollapse": "전체 가격표 접기",
+    "closedLabel": "휴무",
+    "storeTitleTemplate": "{name}, 이런 공간입니다",
+    "mapPreparing": "지도 준비중",
+    "naverMapLink": "네이버 지도",
+    "kakaoMapLink": "카카오맵",
+    "callCta": "전화하기",
+    "instagramLabel": "인스타그램",
+    "dayMonSat": "월~토",
+    "daySun": "일",
+    "programCompositionLabel": "구성",
+    "bookHereCta": "이 지점에서 예약하기",
+    "kakaoChannelLabel": "카카오 채널",
+    "blogLabel": "블로그",
+    "youtubeLabel": "유튜브",
+    "hqLinkLabel": "WeMD 위엠디에스테틱 본사 바로가기"
   }
 }

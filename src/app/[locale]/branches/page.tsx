@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 import { BRANCHES } from "@/config/branches";
 
 export const metadata = {
@@ -7,17 +8,19 @@ export const metadata = {
   alternates: { canonical: "/branches" },
 };
 
-export default function BranchesPage() {
+export default async function BranchesPage() {
+  const t = await getTranslations("Branches");
+
   return (
     <main className="bg-white">
       <section className="mx-auto max-w-6xl px-4 py-28">
         {/* 타이틀 */}
         <div className="mx-auto mb-16 max-w-3xl text-center">
           <h1 className="text-[40px] font-semibold tracking-tight text-zinc-900 md:text-[52px]">
-            지점 안내
+            {t("title")}
           </h1>
           <p className="mt-4 text-[15px] leading-relaxed text-zinc-600 md:text-[16px]">
-            위엠디에스테틱의 지점 정보를 확인하세요.
+            {t("listDesc")}
           </p>
         </div>
 
@@ -36,10 +39,10 @@ export default function BranchesPage() {
               <div className="aspect-[16/9] bg-zinc-100">
                 {b.photos?.[0] ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={b.photos[0]} alt={`${b.name} 사진`} className="h-full w-full object-cover" />
+                  <img src={b.photos[0]} alt={b.name} className="h-full w-full object-cover" />
                 ) : (
                   <div className="flex h-full w-full items-center justify-center text-[12px] text-zinc-400">
-                    사진 준비중
+                    {t("photoPreparing")}
                   </div>
                 )}
               </div>
@@ -62,12 +65,12 @@ export default function BranchesPage() {
                     transition group-hover:border-zinc-300
                   "
                 >
-                  지점 보기 →
+                  {t("viewBranch")} →
                 </span>
               </div>
 
               <div className="mt-6 text-[13px] leading-relaxed text-zinc-600">
-                <div className="text-zinc-500">주소</div>
+                <div className="text-zinc-500">{t("addressLabel")}</div>
                 <div className="mt-1 text-zinc-800">{b.address}</div>
               </div>
 
@@ -75,13 +78,13 @@ export default function BranchesPage() {
                 <div className="mt-5 grid gap-2 text-[13px] text-zinc-600">
                   {b.phone && (
                     <div>
-                      <span className="text-zinc-500">전화</span>{" "}
+                      <span className="text-zinc-500">{t("phoneLabel")}</span>{" "}
                       <span className="text-zinc-800">{b.phone}</span>
                     </div>
                   )}
                   {b.hours && (
                     <div>
-                      <span className="text-zinc-500">운영</span>{" "}
+                      <span className="text-zinc-500">{t("hoursLabel")}</span>{" "}
                       <span className="text-zinc-800">{b.hours}</span>
                     </div>
                   )}

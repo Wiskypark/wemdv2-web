@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import CtaButton from "@/components/booking/CtaButton";
 import InstagramButton from "./InstagramButton";
 import type { Branch } from "@/config/branches";
@@ -12,6 +13,8 @@ const PILL_PC = "inline-flex h-12 items-center justify-center gap-2 rounded-full
 // 0-12-1, 0-14-2: 본사 FloatingActionButtons 대신 쓰는 지점 전용 플로팅.
 // 순서(위→아래, 모바일은 좌→우): 인스타그램 → 상담하기 → 예약하기.
 export default function BranchFloatingButtons({ branch }: Props) {
+  const tc = useTranslations("Common");
+
   if (branch.status !== "open") return null;
 
   const instagramAccounts = branch.socials?.instagram ?? [];
@@ -24,13 +27,13 @@ export default function BranchFloatingButtons({ branch }: Props) {
           action="consult"
           className="inline-flex h-12 flex-1 items-center justify-center rounded-full bg-zinc-100 text-[14px] font-semibold text-zinc-900"
         >
-          상담하기
+          {tc("consultShort")}
         </CtaButton>
         <CtaButton
           action="book"
           className="inline-flex h-12 flex-1 items-center justify-center rounded-full bg-[#B71919] text-[14px] font-semibold text-white"
         >
-          예약하기
+          {tc("bookNow")}
         </CtaButton>
       </div>
 
@@ -40,13 +43,13 @@ export default function BranchFloatingButtons({ branch }: Props) {
           action="consult"
           className="inline-flex h-12 items-center justify-center rounded-full bg-white px-5 text-[14px] font-semibold text-zinc-900 shadow-[0_10px_30px_rgba(0,0,0,0.18)] ring-1 ring-black/10"
         >
-          상담하기
+          {tc("consultShort")}
         </CtaButton>
         <CtaButton
           action="book"
           className="inline-flex h-12 items-center justify-center rounded-full bg-[#B71919] px-5 text-[14px] font-semibold text-white shadow-[0_10px_30px_rgba(0,0,0,0.18)]"
         >
-          예약하기
+          {tc("bookNow")}
         </CtaButton>
       </div>
 

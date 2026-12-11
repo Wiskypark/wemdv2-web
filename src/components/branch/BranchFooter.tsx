@@ -1,3 +1,6 @@
+"use client";
+
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import InstagramGlyph from "@/components/common/InstagramGlyph";
 import type { Branch } from "@/config/branches";
@@ -6,6 +9,9 @@ type Props = { branch: Branch };
 
 // 0-12-2, 0-14-3: 지점 전용 푸터 — 본문은 이 지점 정보 + SNS, 본사 링크는 맨 아래 한 줄만.
 export default function BranchFooter({ branch }: Props) {
+  const t = useTranslations("Footer");
+  const tc = useTranslations("Common");
+  const td = useTranslations("BranchDetail");
   const socials = branch.socials;
   const hasSocials =
     !!socials && ((socials.instagram?.length ?? 0) > 0 || socials.kakaoChannel || socials.naverBlog || socials.youtube);
@@ -15,9 +21,9 @@ export default function BranchFooter({ branch }: Props) {
       <div className="mx-auto max-w-6xl px-4 py-12 text-zinc-200">
         <div className="text-[18px] font-semibold tracking-tight">{branch.name}</div>
         <div className="mt-3 text-[13px] leading-relaxed text-zinc-300">
-          {branch.address || "준비중"}
+          {branch.address || tc("preparing")}
           <br />
-          TEL: {branch.phone || "준비중"}
+          TEL: {branch.phone || tc("preparing")}
           {branch.hours ? (
             <>
               <br />
@@ -55,7 +61,7 @@ export default function BranchFooter({ branch }: Props) {
                 rel="noopener noreferrer"
                 className="flex h-9 items-center rounded-full bg-white/10 px-3 text-[12px] text-zinc-200 hover:bg-white/20"
               >
-                카카오 채널
+                {td("kakaoChannelLabel")}
               </a>
             ) : null}
             {socials?.naverBlog ? (
@@ -65,7 +71,7 @@ export default function BranchFooter({ branch }: Props) {
                 rel="noopener noreferrer"
                 className="flex h-9 items-center rounded-full bg-white/10 px-3 text-[12px] text-zinc-200 hover:bg-white/20"
               >
-                블로그
+                {td("blogLabel")}
               </a>
             ) : null}
             {socials?.youtube ? (
@@ -75,7 +81,7 @@ export default function BranchFooter({ branch }: Props) {
                 rel="noopener noreferrer"
                 className="flex h-9 items-center rounded-full bg-white/10 px-3 text-[12px] text-zinc-200 hover:bg-white/20"
               >
-                유튜브
+                {td("youtubeLabel")}
               </a>
             ) : null}
           </div>
@@ -85,14 +91,14 @@ export default function BranchFooter({ branch }: Props) {
           <div className="flex gap-6 text-[12px] text-zinc-400">
             {/* 0-10(개인정보처리방침·이용약관 페이지)이 main에 없는 동안은 본사 푸터와 동일하게 "#" */}
             <Link href="#" className="font-semibold transition hover:text-white">
-              개인정보처리방침
+              {t("privacyPolicy")}
             </Link>
             <Link href="#" className="transition hover:text-white">
-              이용약관
+              {t("termsOfService")}
             </Link>
           </div>
           <Link href="/" className="text-[12px] text-zinc-500 underline-offset-2 hover:text-zinc-300 hover:underline">
-            WeMD 위엠디에스테틱 본사 바로가기
+            {td("hqLinkLabel")}
           </Link>
         </div>
       </div>

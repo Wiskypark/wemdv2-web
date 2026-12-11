@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import InstagramGlyph from "@/components/common/InstagramGlyph";
 import type { BranchInstagram } from "@/config/branches";
 
@@ -12,6 +13,8 @@ type Props = {
 
 // 0-14-2: 계정 1개면 바로 이동, 2개 이상이면 목록(PC는 왼쪽, 모바일은 하단 시트)을 펼침.
 export default function InstagramButton({ accounts, className, listSide }: Props) {
+  const t = useTranslations("BranchDetail");
+  const tc = useTranslations("Common");
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement | null>(null);
 
@@ -44,7 +47,7 @@ export default function InstagramButton({ accounts, className, listSide }: Props
         className={className}
       >
         {icon}
-        인스타그램
+        {t("instagramLabel")}
       </a>
     );
   }
@@ -53,7 +56,7 @@ export default function InstagramButton({ accounts, className, listSide }: Props
     <div ref={wrapRef} className="relative">
       <button type="button" onClick={() => setOpen((v) => !v)} className={className} aria-expanded={open}>
         {icon}
-        인스타그램
+        {t("instagramLabel")}
       </button>
 
       {open && listSide === "left" ? (
@@ -68,7 +71,7 @@ export default function InstagramButton({ accounts, className, listSide }: Props
         <div className="fixed inset-0 z-[6000]">
           <button
             type="button"
-            aria-label="닫기"
+            aria-label={tc("close")}
             className="absolute inset-0 bg-black/35"
             onClick={() => setOpen(false)}
           />

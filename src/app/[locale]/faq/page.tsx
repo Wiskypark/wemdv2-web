@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import Header from "@/components/header/Header";
 import Footer from "@/components/footer/Footer";
 import MobileShell from "@/components/_legacy/MobileShell";
 import { BOOKING_URL } from "@/config/nav";
-import { FAQ_CATEGORIES, FAQ_GENERAL, getProgramFaqs } from "@/config/faqData";
+import { FAQ_CATEGORIES, getProgramFaqs } from "@/config/faqData";
 
 const ACCENT = "#B71919";
 
@@ -14,21 +15,29 @@ export const metadata: Metadata = {
   alternates: { canonical: "/faq" },
 };
 
-export default function FaqPage() {
+export default async function FaqPage() {
+  const tFaq = await getTranslations("Faq");
+  const tFaqPrograms = await getTranslations("FaqPrograms");
+  const tProgramDetails = await getTranslations("ProgramDetails");
+  const tPrograms = await getTranslations("Programs");
+  const tProgramUI = await getTranslations("ProgramUI");
+  const categories = tFaq.raw("categories") as Record<string, string>;
+  const generalFaqs = tFaq.raw("general") as { q: string; a: string }[];
+
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: [
       ...FAQ_CATEGORIES.flatMap((cat) =>
         cat.programs.flatMap((p) =>
-          getProgramFaqs(p).map((f) => ({
+          getProgramFaqs(p, tProgramDetails.raw(`${p.slug}.steps`), tFaq, tFaqPrograms).map((f) => ({
             "@type": "Question",
             name: f.q,
             acceptedAnswer: { "@type": "Answer", text: f.a },
           }))
         )
       ),
-      ...FAQ_GENERAL.faqs.map((f) => ({
+      ...generalFaqs.map((f) => ({
         "@type": "Question",
         name: f.q,
         acceptedAnswer: { "@type": "Answer", text: f.a },
@@ -58,11 +67,10 @@ export default function FaqPage() {
             FAQ
           </div>
           <h1 className="mt-3 text-[32px] font-semibold tracking-tight text-zinc-900 md:text-[52px]">
-            자주 묻는 질문
+            {tProgramUI("tabFaq")}
           </h1>
           <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-zinc-600 md:text-[16px]">
-            프로그램 구성·시간·가격부터 영업시간·예약·회원권까지, 자주 묻는 질문을
-            분류별로 모았습니다.
+            {tFaq("pageDesc")}
           </p>
 
           <div className="mt-8 flex flex-wrap gap-2">
@@ -72,14 +80,14 @@ export default function FaqPage() {
                 href={`#${cat.key}`}
                 className="rounded-full px-4 py-[10px] text-[14px] font-semibold text-zinc-900 ring-1 ring-black/5 transition hover:text-white hover:bg-[#B71919]"
               >
-                {cat.label}
+                {categories[cat.key]}
               </a>
             ))}
             <a
-              href={`#${FAQ_GENERAL.key}`}
+              href="#info"
               className="rounded-full px-4 py-[10px] text-[14px] font-semibold text-zinc-900 ring-1 ring-black/5 transition hover:text-white hover:bg-[#B71919]"
             >
-              {FAQ_GENERAL.label}
+              {tFaq("generalLabel")}
             </a>
           </div>
         </section>
@@ -92,18 +100,18 @@ export default function FaqPage() {
           >
             <div className="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-16">
               <h2 className="text-[26px] font-semibold tracking-tight text-zinc-900 md:text-[36px]">
-                {cat.label}
+                {categories[cat.key]}
               </h2>
 
               <div className="mt-8 space-y-10">
                 {cat.programs.map((p) => (
                   <div key={p.slug}>
                     <h3 className="text-[18px] font-semibold text-zinc-900 md:text-[20px]">
-                      {p.titleKo}
+                      {tPrograms(p.slug)}
                     </h3>
 
                     <div className="mt-3 divide-y divide-zinc-200 border-y border-zinc-200">
-                      {getProgramFaqs(p).map((f) => (
+                      {getProgramFaqs(p, tProgramDetails.raw(`${p.slug}.steps`), tFaq, tFaqPrograms).map((f) => (
                         <details key={f.q} className="group py-4">
                           <summary className="cursor-pointer list-none text-[15px] font-semibold text-zinc-900 marker:content-none md:text-[16px]">
                             <span className="mr-2" style={{ color: ACCENT }}>
@@ -128,7 +136,7 @@ export default function FaqPage() {
                       href={`${cat.basePath}?p=${p.slug}`}
                       className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-zinc-700 hover:text-[#B71919]"
                     >
-                      이 프로그램 자세히 보기
+                      {tFaq("viewProgramDetail")}
                       <span aria-hidden>→</span>
                     </a>
                   </div>
@@ -139,16 +147,16 @@ export default function FaqPage() {
         ))}
 
         <section
-          id={FAQ_GENERAL.key}
+          id="info"
           className="scroll-mt-[90px] border-t border-zinc-100 bg-zinc-50"
         >
           <div className="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-16">
             <h2 className="text-[26px] font-semibold tracking-tight text-zinc-900 md:text-[36px]">
-              {FAQ_GENERAL.label}
+              {tFaq("generalLabel")}
             </h2>
 
             <div className="mt-8 divide-y divide-zinc-200 border-y border-zinc-200 bg-white rounded-2xl px-5 md:px-6">
-              {FAQ_GENERAL.faqs.map((f) => (
+              {generalFaqs.map((f) => (
                 <details key={f.q} className="group py-4">
                   <summary className="cursor-pointer list-none text-[15px] font-semibold text-zinc-900 marker:content-none md:text-[16px]">
                     <span className="mr-2" style={{ color: ACCENT }}>

@@ -66,6 +66,8 @@ export default function ProgramPage({ config }: { config: ProgramPageConfig }) {
   const router = useRouter();
   const sp = useSearchParams();
   const t = useTranslations("ProgramUI");
+  const tFaq = useTranslations("Faq");
+  const tFaqPrograms = useTranslations("FaqPrograms");
   const { basePath, programs, bookingUrl, heroImageSrc, infoImageSrc } = config;
 
   // 주소의 ?p= 값으로 처음부터 맞는 프로그램을 그린다 (검색 로봇 · AI 가 받는 첫 HTML 에도 그 프로그램 내용이 담기게)
@@ -75,8 +77,11 @@ export default function ProgramPage({ config }: { config: ProgramPageConfig }) {
   });
 
   const currentFaqs = useMemo(
-    () => getFaqsBySlug(programs[active]?.slug) ?? [],
-    [programs, active]
+    () =>
+      programs[active]?.slug
+        ? getFaqsBySlug(programs[active].slug, programs[active].steps, tFaq, tFaqPrograms) ?? []
+        : [],
+    [programs, active, tFaq, tFaqPrograms]
   );
   const hasFaqs = currentFaqs.length > 0;
 

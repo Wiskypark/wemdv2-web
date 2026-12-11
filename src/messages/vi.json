@@ -591,5 +591,167 @@
     "blogLabel": "Blog",
     "youtubeLabel": "YouTube",
     "hqLinkLabel": "Về trang chủ WeMD Aesthetic"
+  },
+  "Faq": {
+    "categories": {
+      "face": "Chăm sóc mặt",
+      "body": "Chăm sóc body",
+      "custom": "Chăm sóc tập trung",
+      "skin": "Giải pháp da"
+    },
+    "generalLabel": "Hướng dẫn sử dụng",
+    "pageDesc": "Từ quy trình, thời gian, giá cả chương trình đến giờ hoạt động, đặt lịch và hội viên — đây là các câu hỏi thường gặp được tổng hợp theo từng nhóm.",
+    "viewProgramDetail": "Xem chi tiết chương trình này",
+    "common": {
+      "q2Question": "Quy trình chăm sóc diễn ra theo thứ tự nào?",
+      "q2AnswerTemplate": "Tiến hành theo thứ tự: {steps}. Thứ tự và thành phần có thể thay đổi một phần tùy theo tình trạng của bạn.",
+      "q3Question": "Thời gian và giá cả là bao nhiêu?",
+      "q3AnswerTemplate": "Thời gian chăm sóc là {min} phút, giá thông thường {once} · giá hội viên {ten} (theo 1 lần). Đã bao gồm VAT.",
+      "q4": {
+        "q": "Đặt lịch và tư vấn như thế nào?",
+        "a": "Bạn có thể đặt giờ mong muốn qua Naver Booking, và dễ dàng tư vấn qua kênh KakaoTalk nếu có thắc mắc. Giờ hoạt động là Thứ 2 - Thứ 7 10:00-22:00, nghỉ Chủ nhật (ngày lễ thông báo riêng)."
+      },
+      "q5": {
+        "q": "Có thể chăm sóc ở đâu?",
+        "a": "Tại chi nhánh chính WeMD Aesthetic, phòng 307 tòa nhà Dunchon, 1371 Yangjae-daero, Gangdong-gu, Seoul — gần cổng ra số 4 ga Dunchon-dong."
+      },
+      "listSeparator": ", "
+    },
+    "general": [
+      {
+        "q": "Giờ hoạt động như thế nào?",
+        "a": "Thứ 2 - Thứ 7: 10:00 - 22:00, nghỉ Chủ nhật. Giờ hoạt động vào ngày lễ sẽ được thông báo riêng."
+      },
+      {
+        "q": "Chi nhánh chính ở đâu?",
+        "a": "WeMD Aesthetic chi nhánh chính, phòng 307 tòa nhà Dunchon, 1371 Yangjae-daero, Gangdong-gu, Seoul. Điện thoại 02-6959-8989."
+      },
+      {
+        "q": "Đặt lịch như thế nào?",
+        "a": "Việc đặt lịch được thực hiện qua Naver Booking. Nhấn nút 'Đặt lịch' trên trang bất kỳ chương trình để chuyển thẳng đến trang đặt lịch Naver."
+      },
+      {
+        "q": "Các loại hội viên có gì?",
+        "a": "Có 3 loại: Classic 50 Membership (500,000 won, hạn dùng 3 tháng), Premium 110 Membership (1,000,000 won, tặng thêm 10% nên tổng có thể dùng 1.1 triệu won, hạn dùng 6 tháng), Royal 220 Membership (2,000,000 won, tặng thêm 10% nên tổng có thể dùng 2.2 triệu won kèm tặng mỹ phẩm cao cấp, hạn dùng 12 tháng). Hạn sử dụng được tính từ ngày thanh toán, điều kiện chi tiết sẽ được hướng dẫn khi tư vấn trực tiếp tại cửa hàng."
+      }
+    ]
+  },
+  "FaqPrograms": {
+    "face-slimming": [
+      {
+        "q": "Chăm sóc thon gọn mặt là chăm sóc như thế nào?",
+        "a": "Không chỉ riêng khuôn mặt mà cả vai - cổ (vùng cổ áo) và da đầu cũng được thư giãn, kết hợp chăm sóc độ đàn hồi và đường viền xương để chỉnh gọn đường nét khuôn mặt trong 80 phút."
+      },
+      {
+        "q": "Quy trình chăm sóc diễn ra theo thứ tự nào?",
+        "a": "Làm sạch da, vai - cổ (vùng cổ áo), da đầu, chăm sóc độ đàn hồi, chăm sóc đường viền xương, mặt nạ, hoàn thiện. Thứ tự và thành phần có thể thay đổi một phần tùy theo tình trạng của bạn."
+      },
+      {
+        "q": "Chăm sóc này phù hợp với ai?",
+        "a": "Phù hợp với người lo lắng về hàm vuông hoặc gò má cao, hoặc người muốn khuôn mặt mềm mại hơn mà không cần phẫu thuật."
+      },
+      {
+        "q": "Thời gian và giá cả là bao nhiêu?",
+        "a": "Thời gian chăm sóc là 80 phút, giá thông thường 150,000 won · giá hội viên 120,000 won (đã bao gồm VAT)."
+      },
+      {
+        "q": "Có thể chăm sóc ở đâu?",
+        "a": "Tại chi nhánh chính WeMD Aesthetic, cách ga Dunchon-dong 1 phút đi bộ, Gangdong-gu."
+      },
+      {
+        "q": "Đặt lịch và tư vấn như thế nào?",
+        "a": "Bạn có thể đặt giờ mong muốn qua Naver Booking, và dễ dàng tư vấn qua kênh KakaoTalk nếu có thắc mắc. Giờ hoạt động là Thứ 2 - Thứ 7 10:00-22:00, nghỉ Chủ nhật (ngày lễ thông báo riêng)."
+      }
+    ],
+    "facial-lifting": {
+      "q1": {
+        "q": "Chăm sóc nâng cơ mặt là chăm sóc như thế nào?",
+        "a": "Sau khi làm sạch da, thư giãn vai - cổ (vùng cổ áo) và da đầu trước, rồi hoàn thiện bằng chăm sóc độ đàn hồi và mặt nạ — chăm sóc mặt trong 60 phút."
+      }
+    },
+    "face-vline": {
+      "q1": {
+        "q": "Chăm sóc tạo V-line là chăm sóc như thế nào?",
+        "a": "Thư giãn vùng cổ áo và da đầu cùng lúc, dành nhiều thời gian cho chăm sóc đường viền mặt — chăm sóc mặt trong 70 phút."
+      }
+    },
+    "face-balance": {
+      "q1": {
+        "q": "Chăm sóc cân chỉnh khuôn mặt là chăm sóc như thế nào?",
+        "a": "Dành nhiều thời gian cho liệu pháp đường viền xương và chăm sóc cân bằng trái phải khuôn mặt — chăm sóc mặt trong 120 phút."
+      }
+    },
+    "wedding": {
+      "q1": {
+        "q": "Chăm sóc cô dâu là chăm sóc như thế nào?",
+        "a": "Chăm sóc 110 phút dành cho người sắp cử hành hôn lễ hoặc chụp ảnh cưới, kết hợp vùng cổ áo, nâng cơ mặt, chăm sóc đường viền xương, chăm sóc độ đàn hồi và chăm sóc da đầu trong một buổi."
+      }
+    },
+    "body-upper": {
+      "q1": {
+        "q": "Chăm sóc phần trên cơ thể là chăm sóc như thế nào?",
+        "a": "Chăm sóc lưng và cánh tay bằng kem dưỡng, đồng thời thư giãn vai, cổ và da đầu — chăm sóc phần trên cơ thể trong 50 phút."
+      }
+    },
+    "body-lower": {
+      "q1": {
+        "q": "Chăm sóc phần dưới cơ thể là chăm sóc như thế nào?",
+        "a": "Chăm sóc phần dưới cơ thể trong 50 phút, gồm chăm sóc đường nét, chăm sóc cân cơ và chăm sóc tiêu giảm mỡ phần dưới cơ thể."
+      }
+    },
+    "body-sline": {
+      "q1": {
+        "q": "Chăm sóc tạo S-line là chăm sóc như thế nào?",
+        "a": "Chăm sóc toàn thân trong 100 phút, kết hợp chăm sóc phần trên cơ thể (lưng, cánh tay, vai, cổ, da đầu) với chăm sóc phần dưới cơ thể."
+      }
+    },
+    "round-shoulder": {
+      "q1": {
+        "q": "Chăm sóc bờ vai tròn là chăm sóc như thế nào?",
+        "a": "Chăm sóc chuyên sâu phần trên cơ thể trong 70 phút, thư giãn lần lượt lưng, vai - cổ, cân cơ ngực, vùng cơ thang rồi hoàn thiện bằng chăm sóc da đầu."
+      }
+    },
+    "apple-hip": {
+      "q1": {
+        "q": "Chăm sóc tạo mông apple hip là chăm sóc như thế nào?",
+        "a": "Chăm sóc cân bằng phần dưới cơ thể, vùng chậu và cơ dựng sống lưng, hoàn thiện bằng chăm sóc kem dưỡng hông — chăm sóc trong 60 phút."
+      }
+    },
+    "runner-recovery": {
+      "q1": {
+        "q": "Chăm sóc hồi phục sau chạy bộ là chăm sóc như thế nào?",
+        "a": "Chương trình 120 phút chăm sóc cả khuôn mặt và cơ thể sau khi vận động như chạy bộ, jogging — bao gồm lưng, hông, bắp chân, vai - cổ (vùng cổ áo), da đầu và chăm sóc độ đàn hồi khuôn mặt."
+      }
+    },
+    "golf": {
+      "q1": {
+        "q": "Chăm sóc dành cho golfer là chăm sóc như thế nào?",
+        "a": "Chăm sóc 60 phút phù hợp để thực hiện trước hoặc sau khi chơi golf, tập trung vào hông, lưng, vai - cổ (vùng cổ áo)."
+      }
+    },
+    "moisture": {
+      "q1": {
+        "q": "Cấp ẩm chuyên sâu là chăm sóc như thế nào?",
+        "a": "Chăm sóc cấp ẩm 60 phút cho da khô, tiến hành theo thứ tự làm sạch da, vùng cổ áo, chăm sóc giọt nước, mặt nạ tùy chỉnh."
+      }
+    },
+    "trouble": {
+      "q1": {
+        "q": "Chăm sóc da mụn, viêm là chăm sóc như thế nào?",
+        "a": "Chăm sóc 70 phút cho da gặp vấn đề về dầu nhờn và tế bào chết tích tụ, gồm làm sạch sâu, chăm sóc mặt bằng tay, chăm sóc AC, ampoule tùy chỉnh theo da và mặt nạ tùy chỉnh."
+      }
+    },
+    "glow": {
+      "q1": {
+        "q": "Tạo rạng rỡ cho da là chăm sóc như thế nào?",
+        "a": "Chăm sóc 70 phút cải thiện kết cấu và tông da, gồm làm sạch sâu, chăm sóc mặt bằng tay, chăm sóc giọt nước và mặt nạ tùy chỉnh."
+      }
+    },
+    "ampoule": {
+      "q1": {
+        "q": "Dưỡng ampoule tăng cường là chăm sóc như thế nào?",
+        "a": "Chăm sóc chuyên sâu 80 phút đưa thành phần hoạt tính của ampoule vào da bằng MTS. Sau khi làm sạch sâu và chăm sóc vùng cổ áo, hoàn thiện bằng thẩm thấu ampoule MTS và mặt nạ tùy chỉnh."
+      }
+    }
   }
 }

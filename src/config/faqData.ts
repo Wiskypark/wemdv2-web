@@ -60,7 +60,12 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
             a: "강동구 둔촌동역에서 1분 거리인 위엠디 에스테틱 본점에서 받을 수 있습니다.",
           },
           // 6번째: 0-6-4 지시대로 공통 질문 중 "예약과 상담"만 추가
-          COMMON_Q4(),
+          // 0-18-3: 실제 화면 문구는 messages/*.json의 FaqPrograms["face-slimming"]로 옮김(5개 언어).
+          // 이 customFaqs 배열은 더 이상 렌더링에 쓰이지 않지만, 참고용 원본으로 남겨둔다.
+          {
+            q: "예약과 상담은 어떻게 하나요?",
+            a: "네이버 예약에서 원하시는 시간을 신청하실 수 있고, 궁금한 점은 카카오톡 채널로 편하게 상담하실 수 있습니다. 영업시간은 월~토 10:00-22:00이며 일요일은 쉽니다(공휴일은 별도 공지).",
+          },
         ],
       },
       {
@@ -298,76 +303,60 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
   },
 ];
 
-// 이용 안내 — 사이트에 이미 있는 사실만(영업시간/주소/예약 방법/회원권 3종)
-export const FAQ_GENERAL = {
-  key: "info",
-  label: "이용 안내",
-  faqs: [
-    {
-      q: "영업시간이 어떻게 되나요?",
-      a: "월~토 10:00 - 22:00이며, 일요일은 휴무입니다. 공휴일 운영은 별도로 공지됩니다.",
-    },
-    {
-      q: "본점은 어디에 있나요?",
-      a: "서울특별시 강동구 양재대로 1371, 둔촌빌딩 307호 위엠디 에스테틱 본점입니다. 전화 02-6959-8989.",
-    },
-    {
-      q: "예약은 어떻게 하나요?",
-      a: "네이버 예약으로 받고 있습니다. 각 프로그램 페이지의 '예약하기' 버튼을 누르면 네이버 예약 페이지로 바로 이동합니다.",
-    },
-    {
-      q: "회원권 종류가 궁금해요.",
-      a: "Classic 50 Membership(500,000원, 사용 기한 3개월), Premium 110 Membership(1,000,000원, 10% 추가 적립으로 총 110만원 사용 가능, 사용 기한 6개월), Royal 220 Membership(2,000,000원, 10% 추가 적립으로 총 220만원 사용 가능·프리미엄 화장품 증정, 사용 기한 12개월) 3종이 있습니다. 회원권은 결제일 기준 사용 기한이 적용되며, 자세한 사용 조건은 방문 상담 시 안내해 드립니다.",
-    },
-  ],
-};
+// 0-18-3: 문구는 전부 src/messages/*.json의 "Faq"(공통 문구) · "FaqPrograms"(프로그램별 ①번 문답,
+// 작은 얼굴 관리는 전체 세트) 네임스페이스로 옮김. 이 파일은 숫자(시간·가격)·slug 조회용 구조만 남긴다.
+// ko 문구는 messages/ko.json에 기존 화면 그대로 옮겨져 있어 결과는 바뀌지 않는다(0-18-2 회귀 없음).
 
 function formatKRW(n: number) {
   return `${n.toLocaleString("ko-KR")}원`;
 }
 
-// 모든 프로그램 공통 ③④⑤ (0-6-4)
-function COMMON_Q3(p: FaqProgram) {
-  return {
-    q: "시간과 가격은 어떻게 되나요?",
-    a: `관리 시간은 ${p.durationMin}분이며, 정상가 ${formatKRW(p.priceOnce)} · 회원가 ${formatKRW(p.priceTen)}(1회 기준)입니다. 모두 VAT 포함입니다.`,
-  };
-}
+type TFunc = {
+  (key: string, params?: Record<string, string | number>): string;
+  raw: (key: string) => any;
+};
 
-function COMMON_Q4() {
-  return {
-    q: "예약과 상담은 어떻게 하나요?",
-    a: "네이버 예약에서 원하시는 시간을 신청하실 수 있고, 궁금한 점은 카카오톡 채널로 편하게 상담하실 수 있습니다. 영업시간은 월~토 10:00-22:00이며 일요일은 쉽니다(공휴일은 별도 공지).",
-  };
-}
-
-function COMMON_Q5() {
-  return {
-    q: "어디에서 받을 수 있나요?",
-    a: "서울 강동구 양재대로 1371 둔촌빌딩 307호, 위엠디 에스테틱 본점에서 받을 수 있습니다. 둔촌동역 4번 출구 근처입니다.",
-  };
-}
-
-// 프로그램별 FAQ: customFaqs가 있으면 그대로(작은 얼굴 관리),
-// 없으면 ①②③④⑤ 다섯 개를 고정 규칙으로 만든다.
-export function getProgramFaqs(p: FaqProgram): { q: string; a: string }[] {
-  if (p.customFaqs) return p.customFaqs;
-  if (!p.faq1 || !p.faq2a) return [];
+// 프로그램별 FAQ: FaqPrograms[slug]가 배열이면 그대로(작은 얼굴 관리),
+// {q1}만 있으면 ①②③④⑤를 공통 문구 + 번역된 steps/가격으로 만든다.
+export function getProgramFaqs(
+  p: FaqProgram,
+  steps: string[],
+  tFaq: TFunc,
+  tFaqPrograms: TFunc
+): { q: string; a: string }[] {
+  const data = tFaqPrograms.raw(p.slug);
+  if (Array.isArray(data)) return data;
+  if (!data?.q1) return [];
 
   return [
-    p.faq1,
-    { q: "관리는 어떤 순서로 진행되나요?", a: p.faq2a },
-    COMMON_Q3(p),
-    COMMON_Q4(),
-    COMMON_Q5(),
+    data.q1,
+    {
+      q: tFaq("common.q2Question"),
+      a: tFaq("common.q2AnswerTemplate", { steps: steps.join(tFaq("common.listSeparator")) }),
+    },
+    {
+      q: tFaq("common.q3Question"),
+      a: tFaq("common.q3AnswerTemplate", {
+        min: p.durationMin,
+        once: formatKRW(p.priceOnce),
+        ten: formatKRW(p.priceTen),
+      }),
+    },
+    tFaq.raw("common.q4"),
+    tFaq.raw("common.q5"),
   ];
 }
 
 // slug 하나로 바로 찾기(프로그램 페이지에서 사용) — 사이트 전체에서 slug는 겹치지 않는다.
-export function getFaqsBySlug(slug: string): { q: string; a: string }[] | undefined {
+export function getFaqsBySlug(
+  slug: string,
+  steps: string[],
+  tFaq: TFunc,
+  tFaqPrograms: TFunc
+): { q: string; a: string }[] | undefined {
   for (const cat of FAQ_CATEGORIES) {
     const p = cat.programs.find((x) => x.slug === slug);
-    if (p) return getProgramFaqs(p);
+    if (p) return getProgramFaqs(p, steps, tFaq, tFaqPrograms);
   }
   return undefined;
 }

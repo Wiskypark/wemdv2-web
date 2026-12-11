@@ -591,5 +591,167 @@
     "blogLabel": "Blog",
     "youtubeLabel": "YouTube",
     "hqLinkLabel": "Go to WeMD Aesthetic Headquarters"
+  },
+  "Faq": {
+    "categories": {
+      "face": "Face Care",
+      "body": "Body Care",
+      "custom": "Focused Care",
+      "skin": "Skin Solution"
+    },
+    "generalLabel": "Using WeMD",
+    "pageDesc": "From program steps, duration, and pricing to hours, booking, and memberships — here are answers to common questions, organized by category.",
+    "viewProgramDetail": "View This Program",
+    "common": {
+      "q2Question": "What is the order of the care?",
+      "q2AnswerTemplate": "The care proceeds in this order: {steps}. The order and composition may vary slightly depending on your condition.",
+      "q3Question": "How long does it take and what does it cost?",
+      "q3AnswerTemplate": "The session is {min} minutes; the regular price is {once} and the member price is {ten} (per session). VAT included.",
+      "q4": {
+        "q": "How do I book or ask a question?",
+        "a": "You can request your preferred time through Naver Booking, and reach out anytime via our KakaoTalk channel for questions. Hours are Mon–Sat 10:00–22:00; closed Sundays (holiday hours announced separately)."
+      },
+      "q5": {
+        "q": "Where can I get this care?",
+        "a": "At the WeMD Aesthetic flagship, Dunchon Building Rm. 307, 1371 Yangjae-daero, Gangdong-gu, Seoul — near Exit 4 of Dunchon-dong Station."
+      },
+      "listSeparator": ", "
+    },
+    "general": [
+      {
+        "q": "What are your business hours?",
+        "a": "Mon–Sat 10:00 AM – 10:00 PM; closed on Sundays. Holiday hours are announced separately."
+      },
+      {
+        "q": "Where is the flagship branch?",
+        "a": "WeMD Aesthetic flagship, Dunchon Building Rm. 307, 1371 Yangjae-daero, Gangdong-gu, Seoul. Phone 02-6959-8989."
+      },
+      {
+        "q": "How do I make a reservation?",
+        "a": "Reservations are handled through Naver Booking. Tap the 'Book Now' button on any program page to go straight to the Naver booking page."
+      },
+      {
+        "q": "What membership plans are available?",
+        "a": "There are three plans: Classic 50 Membership (₩500,000, valid 3 months), Premium 110 Membership (₩1,000,000 with a 10% bonus for ₩1.1M total usable, valid 6 months), and Royal 220 Membership (₩2,000,000 with a 10% bonus for ₩2.2M total usable plus a premium cosmetics gift, valid 12 months). The validity period is counted from the payment date; detailed terms are explained during an in-person consultation."
+      }
+    ]
+  },
+  "FaqPrograms": {
+    "face-slimming": [
+      {
+        "q": "What is Face Slimming Care?",
+        "a": "An 80-minute care that works beyond just the face — releasing tension in the shoulders/neck (décolleté) and scalp too, then refining the facial line with elasticity care and bone-line care."
+      },
+      {
+        "q": "What is the order of the care?",
+        "a": "Cleansing, shoulder & neck (décolleté), scalp, elasticity care, bone-line care, pack, finishing. The order and composition may vary slightly depending on your condition."
+      },
+      {
+        "q": "Who is this care best suited for?",
+        "a": "Best suited for those concerned about a square jaw or prominent cheekbones, or those who want a softer face shape without surgery."
+      },
+      {
+        "q": "How long does it take and what does it cost?",
+        "a": "The session is 80 minutes; the regular price is ₩150,000 and the member price is ₩120,000 (VAT included)."
+      },
+      {
+        "q": "Where can I get this care?",
+        "a": "At the WeMD Aesthetic flagship branch, a 1-minute walk from Dunchon-dong Station, Gangdong-gu."
+      },
+      {
+        "q": "How do I book or ask a question?",
+        "a": "You can request your preferred time through Naver Booking, and reach out anytime via our KakaoTalk channel for questions. Hours are Mon–Sat 10:00–22:00; closed Sundays (holiday hours announced separately)."
+      }
+    ],
+    "facial-lifting": {
+      "q1": {
+        "q": "What is Facial Lifting Care?",
+        "a": "A 60-minute facial care that starts by releasing the shoulders/neck (décolleté) and scalp after cleansing, then finishes with facial elasticity care and a pack."
+      }
+    },
+    "face-vline": {
+      "q1": {
+        "q": "What is V-Line Face Care?",
+        "a": "A 70-minute facial care that releases the décolleté and scalp together, spending extra time on face line care."
+      }
+    },
+    "face-balance": {
+      "q1": {
+        "q": "What is Facial Balance Care?",
+        "a": "A 120-minute facial care that spends extra time on bone-line therapy and left-right facial balance care."
+      }
+    },
+    "wedding": {
+      "q1": {
+        "q": "What is Wedding Care?",
+        "a": "A 110-minute care for those preparing for a wedding or wedding photoshoot, combining décolleté, facial lifting, bone-line care, elasticity care, and scalp care in one session."
+      }
+    },
+    "body-upper": {
+      "q1": {
+        "q": "What is Upper Body Care?",
+        "a": "A 50-minute upper body care that treats the back and arms with cream and also releases the shoulders, neck, and scalp."
+      }
+    },
+    "body-lower": {
+      "q1": {
+        "q": "What is Lower Body Care?",
+        "a": "A 50-minute lower body care made up of lower body line care, lower body fascia care, and fat-reducing care."
+      }
+    },
+    "body-sline": {
+      "q1": {
+        "q": "What is S-Line Body Care?",
+        "a": "A 100-minute full-body care combining upper body care (back, arms, shoulders, neck, scalp) with lower body care."
+      }
+    },
+    "round-shoulder": {
+      "q1": {
+        "q": "What is Round Shoulder Care?",
+        "a": "A 70-minute intensive upper body care that releases the back, shoulders/neck, chest fascia, and trapezius area in sequence, finishing with scalp care."
+      }
+    },
+    "apple-hip": {
+      "q1": {
+        "q": "What is Apple Hip Care?",
+        "a": "A 60-minute care that treats lower body balance, the pelvic area, and the back erector muscles, finishing with hip cream care."
+      }
+    },
+    "runner-recovery": {
+      "q1": {
+        "q": "What is Post-Run Recovery Care?",
+        "a": "A 120-minute program that cares for both face and body after exercise like running or jogging — including the back, hips, calves, shoulders/neck (décolleté), scalp, and facial elasticity care."
+      }
+    },
+    "golf": {
+      "q1": {
+        "q": "What is Golf Care?",
+        "a": "A 60-minute care ideal before or after a round, focused on the hips, back, and shoulders/neck (décolleté)."
+      }
+    },
+    "moisture": {
+      "q1": {
+        "q": "What is Moisture Care?",
+        "a": "A 60-minute hydrating care for dry skin, proceeding with cleansing, décolleté, water drop care, and a custom pack."
+      }
+    },
+    "trouble": {
+      "q1": {
+        "q": "What is Trouble Care?",
+        "a": "A 70-minute care for skin troubled by sebum and built-up dead skin, made up of deep cleansing, manual facial care, AC care, a custom ampoule, and a custom pack."
+      }
+    },
+    "glow": {
+      "q1": {
+        "q": "What is Glow Care?",
+        "a": "A 70-minute care that improves skin texture and tone, made up of deep cleansing, manual facial care, water drop care, and a custom pack."
+      }
+    },
+    "ampoule": {
+      "q1": {
+        "q": "What is Ampoule Boosting?",
+        "a": "An 80-minute intensive care that delivers the ampoule's active ingredients into the skin using MTS. After deep cleansing and décolleté care, it finishes with MTS ampoule infusion and a custom pack."
+      }
+    }
   }
 }

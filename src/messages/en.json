@@ -753,5 +753,78 @@
         "a": "An 80-minute intensive care that delivers the ampoule's active ingredients into the skin using MTS. After deep cleansing and décolleté care, it finishes with MTS ampoule infusion and a custom pack."
       }
     }
+  },
+  "Franchise": {
+    "sectionLabel": "Franchise & Training Inquiry",
+    "heroTitle": "WeMD's Touch, at Your Store",
+    "heroBody": "We've distilled our head director's hand techniques into a training program, so every location delivers the same standard of care.",
+    "viewGuideCta": "View Franchise Guide",
+    "sampleBanner": "Sample draft — pending review by the HQ director, to be replaced with final content",
+    "whyTitle": "Why WeMD",
+    "whyCards": [
+      {
+        "title": "Hand-technique-first care",
+        "body": "We differentiate through skilled hands, not equipment."
+      },
+      {
+        "title": "Specialized in face slimming & contouring",
+        "body": "We focus on the care customers actively seek out."
+      },
+      {
+        "title": "1:1 personalized consultation",
+        "body": "We've standardized a care process tailored to each client's face on the day."
+      }
+    ],
+    "coursesTitle": "Training Courses (Sample)",
+    "courses": [
+      {
+        "title": "Basic Course",
+        "body": "WeMD's care principles and fundamental hand techniques"
+      },
+      {
+        "title": "Advanced Course",
+        "body": "Face slimming, contouring, décolleté"
+      },
+      {
+        "title": "Director Course",
+        "body": "Consultation, customer management, store operations"
+      }
+    ],
+    "durationNote": "Duration & capacity {{확인 필요}}",
+    "supportTitle": "Franchise Support (Sample)",
+    "supports": [
+      "Location & trade area consultation",
+      "Interior & space guidance",
+      "Pre-opening training and hands-on practice",
+      "Store operations manual",
+      "Support for setting up a branch-specific website and Naver Place listing"
+    ],
+    "stepsTitle": "Process",
+    "steps": [
+      "Inquiry",
+      "Consultation",
+      "HQ visit & care experience",
+      "Training",
+      "Contract",
+      "Opening preparation",
+      "Opening"
+    ],
+    "faqTitle": "FAQ (Sample)",
+    "faqs": [
+      {
+        "q": "Is it possible without a prior career in esthetics?",
+        "a": "The scope of training and support is explained during consultation, tailored to your experience."
+      },
+      {
+        "q": "Can I take only the training course separately?",
+        "a": "How the training course operates is explained during consultation."
+      },
+      {
+        "q": "Where can I check the franchise terms?",
+        "a": "Franchise terms are explained during consultation along with related materials."
+      }
+    ],
+    "inquiryTitle": "Inquiry",
+    "phoneCtaPrefix": "Call"
   }
 }

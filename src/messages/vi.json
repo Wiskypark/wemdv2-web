@@ -753,5 +753,78 @@
         "a": "Chăm sóc chuyên sâu 80 phút đưa thành phần hoạt tính của ampoule vào da bằng MTS. Sau khi làm sạch sâu và chăm sóc vùng cổ áo, hoàn thiện bằng thẩm thấu ampoule MTS và mặt nạ tùy chỉnh."
       }
     }
+  },
+  "Franchise": {
+    "sectionLabel": "Tư vấn đào tạo & nhượng quyền",
+    "heroTitle": "Mang bàn tay WeMD đến cửa hàng của bạn",
+    "heroBody": "Chúng tôi đã hệ thống hóa kỹ thuật tay của giám đốc thành chương trình đào tạo, để mang lại tiêu chuẩn chăm sóc đồng nhất.",
+    "viewGuideCta": "Xem hướng dẫn đào tạo & nhượng quyền",
+    "sampleBanner": "Bản mẫu — đang chờ giám đốc trụ sở xác nhận, sẽ được thay bằng nội dung chính thức",
+    "whyTitle": "Vì sao chọn WeMD",
+    "whyCards": [
+      {
+        "title": "Chăm sóc lấy kỹ thuật tay làm trọng tâm",
+        "body": "Chúng tôi khác biệt nhờ tay nghề điêu luyện, không phải thiết bị."
+      },
+      {
+        "title": "Chuyên về thon gọn mặt & tạo đường nét",
+        "body": "Chúng tôi tập trung vào các liệu trình khách hàng chủ động tìm đến."
+      },
+      {
+        "title": "Tư vấn 1:1 theo yêu cầu",
+        "body": "Chúng tôi đã chuẩn hóa quy trình chăm sóc phù hợp với tình trạng khuôn mặt mỗi ngày."
+      }
+    ],
+    "coursesTitle": "Khóa đào tạo (Mẫu)",
+    "courses": [
+      {
+        "title": "Khóa cơ bản",
+        "body": "Nguyên tắc chăm sóc và kỹ thuật tay cơ bản của WeMD"
+      },
+      {
+        "title": "Khóa chuyên sâu",
+        "body": "Thon gọn mặt, tạo đường nét, vùng cổ áo"
+      },
+      {
+        "title": "Khóa đào tạo giám đốc",
+        "body": "Tư vấn, quản lý khách hàng, vận hành cửa hàng"
+      }
+    ],
+    "durationNote": "Thời gian & số lượng {{확인 필요}}",
+    "supportTitle": "Hỗ trợ nhượng quyền (Mẫu)",
+    "supports": [
+      "Tư vấn vị trí & khu vực kinh doanh",
+      "Hướng dẫn nội thất & không gian",
+      "Đào tạo trước khai trương và thực hành thực tế",
+      "Sổ tay vận hành cửa hàng",
+      "Hỗ trợ thiết lập website riêng & Naver Place cho chi nhánh"
+    ],
+    "stepsTitle": "Quy trình thực hiện",
+    "steps": [
+      "Liên hệ",
+      "Tư vấn",
+      "Tham quan trụ sở & trải nghiệm chăm sóc",
+      "Đào tạo",
+      "Ký hợp đồng",
+      "Chuẩn bị khai trương",
+      "Khai trương"
+    ],
+    "faqTitle": "Câu hỏi thường gặp (Mẫu)",
+    "faqs": [
+      {
+        "q": "Không có kinh nghiệm làm đẹp có được không?",
+        "a": "Phạm vi đào tạo và hỗ trợ sẽ được hướng dẫn phù hợp với kinh nghiệm của bạn khi tư vấn."
+      },
+      {
+        "q": "Có thể chỉ tham gia riêng phần đào tạo không?",
+        "a": "Cách vận hành khóa đào tạo sẽ được hướng dẫn khi tư vấn."
+      },
+      {
+        "q": "Có thể xem điều kiện nhượng quyền ở đâu?",
+        "a": "Điều kiện nhượng quyền sẽ được hướng dẫn cùng tài liệu liên quan khi tư vấn."
+      }
+    ],
+    "inquiryTitle": "Liên hệ",
+    "phoneCtaPrefix": "Gọi"
   }
 }

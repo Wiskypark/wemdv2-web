@@ -24,10 +24,30 @@
     "wemdAesthetic": "WeMD Aesthetic"
   },
   "Categories": {
-    "face": { "label": "Chăm sóc mặt", "shortLabel": "Chăm sóc mặt", "sectionTitle": "FACE CARE", "desc": "Khám phá ngay các chương trình chăm sóc mặt giúp chỉnh chuẩn đường nét và sự cân đối một cách tinh tế." },
-    "body": { "label": "Chăm sóc body", "shortLabel": "Chăm sóc body", "sectionTitle": "BODY CARE", "desc": "Thiết kế đường nét cơ thể gọn gàng dựa trên nền tảng thể trạng và tuần hoàn." },
-    "custom": { "label": "Chăm sóc tập trung", "shortLabel": "Chăm sóc tập trung", "sectionTitle": "FOCUSED CARE", "desc": "Tập trung chăm sóc vùng cần thiết theo mục tiêu và thể trạng cơ thể của bạn." },
-    "skin": { "label": "Giải pháp chăm sóc da", "shortLabel": "Giải pháp da", "sectionTitle": "SKIN CARE SOLUTION", "desc": "Cung cấp các liệu trình cấp ẩm, làm dịu, tạo rạng rỡ và dưỡng ampoule phù hợp với tình trạng và nhu cầu da của bạn." }
+    "face": {
+      "label": "Chăm sóc mặt",
+      "shortLabel": "Chăm sóc mặt",
+      "sectionTitle": "FACE CARE",
+      "desc": "Khám phá ngay các chương trình chăm sóc mặt giúp chỉnh chuẩn đường nét và sự cân đối một cách tinh tế."
+    },
+    "body": {
+      "label": "Chăm sóc body",
+      "shortLabel": "Chăm sóc body",
+      "sectionTitle": "BODY CARE",
+      "desc": "Thiết kế đường nét cơ thể gọn gàng dựa trên nền tảng thể trạng và tuần hoàn."
+    },
+    "custom": {
+      "label": "Chăm sóc tập trung",
+      "shortLabel": "Chăm sóc tập trung",
+      "sectionTitle": "FOCUSED CARE",
+      "desc": "Tập trung chăm sóc vùng cần thiết theo mục tiêu và thể trạng cơ thể của bạn."
+    },
+    "skin": {
+      "label": "Giải pháp chăm sóc da",
+      "shortLabel": "Giải pháp da",
+      "sectionTitle": "SKIN CARE SOLUTION",
+      "desc": "Cung cấp các liệu trình cấp ẩm, làm dịu, tạo rạng rỡ và dưỡng ampoule phù hợp với tình trạng và nhu cầu da của bạn."
+    }
   },
   "Programs": {
     "face-slimming": "Chăm sóc thon gọn mặt",
@@ -85,19 +105,43 @@
   },
   "HandStory": {
     "paragraphs": [
-      ["Vẻ đẹp bắt đầu từ những đôi tay không hoàn hảo."],
-      ["Đôi chân của vũ công ballet đầy chai sạn và vết thương.", "Chính đôi chân ấy lại tạo nên khoảnh khắc đẹp nhất trên sân khấu."],
-      ["Đôi tay của Giám đốc chuyên môn WeMD cũng vậy.", "Bàn tay đã bao năm nâng niu, nắn chỉnh gương mặt khách hàng", "đã trở nên thô ráp hơn, hình dáng cũng đổi khác."],
-      ["Chúng tôi không che giấu đôi tay ấy.", "Vì đó là bằng chứng cho sự tập trung và thời gian đã dành trọn vì khách hàng."]
+      [
+        "Vẻ đẹp bắt đầu từ những đôi tay không hoàn hảo."
+      ],
+      [
+        "Đôi chân của vũ công ballet đầy chai sạn và vết thương.",
+        "Chính đôi chân ấy lại tạo nên khoảnh khắc đẹp nhất trên sân khấu."
+      ],
+      [
+        "Đôi tay của Giám đốc chuyên môn WeMD cũng vậy.",
+        "Bàn tay đã bao năm nâng niu, nắn chỉnh gương mặt khách hàng",
+        "đã trở nên thô ráp hơn, hình dáng cũng đổi khác."
+      ],
+      [
+        "Chúng tôi không che giấu đôi tay ấy.",
+        "Vì đó là bằng chứng cho sự tập trung và thời gian đã dành trọn vì khách hàng."
+      ]
     ],
-    "emphasis": ["đôi tay không hoàn hảo", "bằng chứng cho sự tập trung và thời gian đã dành trọn vì khách hàng"],
+    "emphasis": [
+      "đôi tay không hoàn hảo",
+      "bằng chứng cho sự tập trung và thời gian đã dành trọn vì khách hàng"
+    ],
     "mediaPlaceholder": "Đang chờ tài liệu: hình ảnh/video đôi tay Giám đốc chuyên môn",
     "mediaAlt": "Đôi tay Giám đốc chuyên môn"
   },
   "HandWays": [
-    { "title": "Cảm nhận bằng tay trước tiên", "body": "Trước khi chăm sóc, chúng tôi dùng đầu ngón tay kiểm tra kết cấu da, tình trạng sưng và các vùng căng cứng trên mặt." },
-    { "title": "Điều chỉnh theo tình trạng từng ngày", "body": "Dù là liệu trình giống nhau, lực tay và thứ tự thực hiện sẽ được thay đổi tùy theo tình trạng cơ thể hôm đó." },
-    { "title": "Truyền tải cùng một bàn tay chuẩn mực", "body": "Kỹ thuật tay của Giám đốc chuyên môn được hệ thống hóa thành chương trình đào tạo, giúp tất cả chi nhánh WeMD chăm sóc theo cùng một tiêu chuẩn." }
+    {
+      "title": "Cảm nhận bằng tay trước tiên",
+      "body": "Trước khi chăm sóc, chúng tôi dùng đầu ngón tay kiểm tra kết cấu da, tình trạng sưng và các vùng căng cứng trên mặt."
+    },
+    {
+      "title": "Điều chỉnh theo tình trạng từng ngày",
+      "body": "Dù là liệu trình giống nhau, lực tay và thứ tự thực hiện sẽ được thay đổi tùy theo tình trạng cơ thể hôm đó."
+    },
+    {
+      "title": "Truyền tải cùng một bàn tay chuẩn mực",
+      "body": "Kỹ thuật tay của Giám đốc chuyên môn được hệ thống hóa thành chương trình đào tạo, giúp tất cả chi nhánh WeMD chăm sóc theo cùng một tiêu chuẩn."
+    }
   ],
   "BrandStory": {
     "missionTitle": "Sứ mệnh của WeMD",
@@ -144,7 +188,9 @@
     "readMore": "…xem thêm",
     "prevAriaLabel": "Đánh giá trước",
     "nextAriaLabel": "Đánh giá sau",
-    "branchLabels": { "dunchon": "Cơ sở chính Dunchon" }
+    "branchLabels": {
+      "dunchon": "Cơ sở chính Dunchon"
+    }
   },
   "Contact": {
     "eyebrow": "Contact",
@@ -163,9 +209,27 @@
     "note": "Thời hạn sử dụng của thẻ hội viên được tính từ ngày thanh toán. Điều kiện sử dụng chi tiết sẽ được tư vấn khi bạn đến trực tiếp.",
     "bookCta": "Đặt lịch tư vấn thẻ hội viên",
     "tiers": [
-      { "code": "C-50", "name": "Classic 50 Membership", "price": "500.000 KRW", "benefit": null, "period": "3 tháng" },
-      { "code": "P-110", "name": "Premium 110 Membership", "price": "1.000.000 KRW", "benefit": "Tặng thêm 10% · Tổng giá trị sử dụng 1.100.000 KRW", "period": "6 tháng" },
-      { "code": "R-220", "name": "Royal 220 Membership", "price": "2.000.000 KRW", "benefit": "Tặng thêm 10% · Tổng giá trị sử dụng 2.200.000 KRW · Tặng mỹ phẩm cao cấp", "period": "12 tháng" }
+      {
+        "code": "C-50",
+        "name": "Classic 50 Membership",
+        "price": "500.000 KRW",
+        "benefit": null,
+        "period": "3 tháng"
+      },
+      {
+        "code": "P-110",
+        "name": "Premium 110 Membership",
+        "price": "1.000.000 KRW",
+        "benefit": "Tặng thêm 10% · Tổng giá trị sử dụng 1.100.000 KRW",
+        "period": "6 tháng"
+      },
+      {
+        "code": "R-220",
+        "name": "Royal 220 Membership",
+        "price": "2.000.000 KRW",
+        "benefit": "Tặng thêm 10% · Tổng giá trị sử dụng 2.200.000 KRW · Tặng mỹ phẩm cao cấp",
+        "period": "12 tháng"
+      }
     ]
   },
   "BranchPicker": {
@@ -173,5 +237,321 @@
     "bookTitle": "Vui lòng chọn chi nhánh muốn đặt lịch",
     "select": "Chọn",
     "openingSoon": "Sắp khai trương"
+  },
+  "ProgramUI": {
+    "tabInfo": "Giới thiệu chương trình",
+    "tabComposition": "Quy trình chăm sóc",
+    "tabPrice": "Giá",
+    "tabReservation": "Đặt lịch",
+    "tabFaq": "Câu hỏi thường gặp",
+    "compositionDesc": "Chăm sóc tại WeMD diễn ra theo quy trình dưới đây. Thứ tự/thành phần có thể thay đổi một phần tùy theo tình trạng của bạn.",
+    "priceTitle": "Thông tin giá chăm sóc",
+    "priceBranchNote": "Theo chi nhánh chính Dunchon",
+    "reservationNow": "Đặt lịch {title} ngay",
+    "reservationDesc": "Bạn sẽ được chuyển trực tiếp đến trang đặt lịch Naver.",
+    "bookCta": "Đặt lịch",
+    "consultCta": "Tư vấn qua KakaoTalk",
+    "scrollTopAriaLabel": "Lên đầu trang",
+    "recommendedTitle": "Đối tượng phù hợp",
+    "infoNote": "Chi tiết chương trình có thể được điều chỉnh tùy theo chi nhánh/tình trạng của bạn.",
+    "processTitle": "Quy trình chăm sóc",
+    "stepCount": "Tổng {count} bước",
+    "priceDurationLabel": "Thời gian chăm sóc {min} phút",
+    "priceVatIncluded": "Đã bao gồm VAT",
+    "priceOnceLabel": "Theo 1 lần",
+    "memberPrice": "Giá hội viên",
+    "normalPrice": "Giá thông thường"
+  },
+  "ProgramDetails": {
+    "face-slimming": {
+      "introTitle": "Chăm sóc thon gọn mặt WeMD",
+      "introBody": "Liệu pháp đường viền xương độc quyền của WeMD giúp làm gọn khuôn mặt một cách tự nhiên mà không cần phẫu thuật, mang lại vẻ trẻ trung và hiệu ứng thu nhỏ khuôn mặt.",
+      "steps": [
+        "Làm sạch da",
+        "Vai - cổ (vùng cổ áo)",
+        "Da đầu",
+        "Chăm sóc độ đàn hồi",
+        "Chăm sóc đường viền xương",
+        "Mặt nạ",
+        "Hoàn thiện"
+      ],
+      "recommendedTargets": [
+        "Người muốn khuôn mặt thon gọn hơn",
+        "Người lo lắng về hàm vuông hoặc gò má cao",
+        "Người muốn khuôn mặt mềm mại hơn mà không cần phẫu thuật",
+        "Người lo lắng về khuôn mặt dài hoặc nếp nhăn rãnh mũi má",
+        "Người muốn tự tin hơn trước máy ảnh"
+      ]
+    },
+    "facial-lifting": {
+      "introTitle": "Chăm sóc nâng cơ mặt WeMD",
+      "introBody": "Kỹ thuật nâng cơ tự nhiên không cần phẫu thuật, với tay nghề tinh tế của chuyên gia mang lại ấn tượng thanh lịch, tinh tế cho khách hàng.",
+      "steps": [
+        "Làm sạch da",
+        "Vai - cổ (vùng cổ áo)",
+        "Da đầu",
+        "Chăm sóc độ đàn hồi",
+        "Mặt nạ",
+        "Hoàn thiện"
+      ],
+      "recommendedTargets": [
+        "Người muốn cải thiện độ đàn hồi của da mặt",
+        "Người lo lắng vì lớp trang điểm không bám lâu",
+        "Người muốn trải nghiệm cảm giác da mặt săn chắc",
+        "Người muốn tạo ấn tượng đầu tiên tự nhiên trước lịch trình quan trọng",
+        "Người có sắc mặt xuống sắc vì mệt mỏi và căng thẳng"
+      ]
+    },
+    "face-vline": {
+      "introTitle": "Chăm sóc tạo V-line WeMD",
+      "introBody": "Chương trình cao cấp với kỹ thuật độc quyền của WeMD, xem xét đường viền và sự cân đối của khuôn mặt để hoàn thiện đường V-line rõ nét, tự nhiên hơn.",
+      "steps": [
+        "Làm sạch da",
+        "Vùng cổ áo",
+        "Da đầu",
+        "Chăm sóc đường viền mặt",
+        "Mặt nạ",
+        "Hoàn thiện"
+      ],
+      "recommendedTargets": [
+        "Người muốn làm mềm đường nét khuôn mặt",
+        "Người muốn có đường V-line rõ nét",
+        "Người có khuôn mặt trông to hơn do sưng phù",
+        "Người muốn chỉnh đường nét khuôn mặt trước khi chụp ảnh",
+        "Người muốn có hiệu ứng thon gọn mặt một cách tự nhiên"
+      ]
+    },
+    "face-balance": {
+      "introTitle": "Chăm sóc cân chỉnh khuôn mặt WeMD",
+      "introBody": "Liệu pháp đường viền xương xem xét cả tỷ lệ vàng của khuôn mặt và khung xương chậu, hoàn thiện sự cân bằng hài hòa cho khuôn mặt và vóc dáng.",
+      "steps": [
+        "Làm sạch da",
+        "Liệu pháp đường viền xương",
+        "Chăm sóc cân bằng sự bất đối xứng",
+        "Mặt nạ",
+        "Hoàn thiện"
+      ],
+      "recommendedTargets": [
+        "Người lo lắng về sự bất đối xứng của khuôn mặt",
+        "Người có hàm, gò má, vị trí mắt không đối xứng",
+        "Người muốn chăm sóc thon gọn mặt cùng với chỉnh bất đối xứng",
+        "Người cảm thấy sự bất đối xứng rõ hơn trong ảnh"
+      ]
+    },
+    "wedding": {
+      "introTitle": "Chăm sóc cô dâu WeMD",
+      "introBody": "Chương trình cao cấp dành cho khách hàng sắp cử hành hôn lễ và chụp ảnh cưới, hoàn thiện đường nét khuôn mặt, độ đàn hồi và ấn tượng tổng thể đẹp nhất.",
+      "steps": [
+        "Làm sạch da",
+        "Vùng cổ áo",
+        "Nâng cơ mặt",
+        "Chăm sóc đường viền xương",
+        "Chăm sóc độ đàn hồi",
+        "Da đầu",
+        "Mặt nạ",
+        "Hoàn thiện"
+      ],
+      "recommendedTargets": [
+        "Người sắp cử hành hôn lễ hoặc chụp ảnh cưới",
+        "Người muốn có đường nét khuôn mặt hợp với váy cưới",
+        "Người muốn cải thiện độ đàn hồi và giảm sưng phù trước lễ cưới",
+        "Người đang chuẩn bị cho bộ ảnh quan trọng của đời mình",
+        "Người muốn có tình trạng tốt nhất trước sự kiện quan trọng"
+      ]
+    },
+    "body-upper": {
+      "introTitle": "Chăm sóc phần trên cơ thể WeMD",
+      "introBody": "Chăm sóc tinh tế vùng lưng, vai, cổ và cánh tay giúp làm gọn đường nét phần trên cơ thể một cách tự nhiên mà không cần phẫu thuật, tạo đường nét săn chắc và cân đối.",
+      "steps": [
+        "Kem dưỡng lưng",
+        "Kem dưỡng cánh tay",
+        "Vai - cổ",
+        "Da đầu",
+        "Hoàn thiện"
+      ],
+      "recommendedTargets": [
+        "Người lo lắng về đường nét lưng, vai, cánh tay",
+        "Người có nhiều đường cong ở phần trên cơ thể khiến đường nét không mượt mà",
+        "Người cảm thấy căng cứng, mỏi mệt do cơ lưng, vai bị co cứng",
+        "Người lo lắng vì phần trên cơ thể dễ sưng và giảm độ đàn hồi",
+        "Người muốn cải thiện độ đàn hồi da phần trên cơ thể một cách tự nhiên"
+      ]
+    },
+    "body-lower": {
+      "introTitle": "Chăm sóc phần dưới cơ thể WeMD",
+      "introBody": "Chăm sóc tinh tế đường nét phần dưới cơ thể, tạo nên đường nét đẹp tự nhiên và độ đàn hồi mà không cần phẫu thuật.",
+      "steps": [
+        "Chăm sóc đường nét phần dưới cơ thể",
+        "Chăm sóc cân cơ phần dưới cơ thể",
+        "Chăm sóc tiêu giảm mỡ",
+        "Hoàn thiện"
+      ],
+      "recommendedTargets": [
+        "Người lo lắng về đường nét và độ đàn hồi phần dưới cơ thể",
+        "Người có nhiều đường cong khiến phần dưới cơ thể không mượt mà",
+        "Người thường mỏi mệt và sưng phù do cơ phần dưới cơ thể bị co cứng",
+        "Người lo lắng vì độ đàn hồi da phần dưới cơ thể giảm",
+        "Người có tuần hoàn kém do ngồi hoặc đứng lâu"
+      ]
+    },
+    "body-sline": {
+      "introTitle": "Chăm sóc tạo S-line WeMD",
+      "introBody": "Chăm sóc đồng thời độ đàn hồi và đường nét của phần trên và phần dưới cơ thể, tạo nên đường S-line tự nhiên và cải thiện độ đàn hồi mà không cần phẫu thuật.",
+      "steps": [
+        "Kem dưỡng lưng",
+        "Kem dưỡng cánh tay",
+        "Vai - cổ",
+        "Chăm sóc da đầu",
+        "Chăm sóc đường nét hoặc cân cơ phần dưới cơ thể (tiêu giảm mỡ)",
+        "Hoàn thiện"
+      ],
+      "recommendedTargets": [
+        "Người muốn chăm sóc toàn thân",
+        "Người cảm thấy đường nét phần trên/dưới cơ thể không mượt mà",
+        "Người thường mỏi mệt và sưng phù do cơ bị co cứng",
+        "Người lo lắng về đường nét toàn thân do giảm độ đàn hồi da",
+        "Người thường cảm thấy cơ thể nặng nề do tuần hoàn kém"
+      ]
+    },
+    "round-shoulder": {
+      "introTitle": "Chăm sóc bờ vai tròn WeMD",
+      "introBody": "Chương trình chăm sóc chuyên sâu, chăm sóc tinh tế sự căng cứng quanh vùng vai bị khom, cong về trước để tạo đường nét phần trên cơ thể cân đối, tự nhiên.",
+      "steps": [
+        "Kem dưỡng lưng",
+        "Vai - cổ",
+        "Cân cơ ngực",
+        "Giải phóng cơ thang",
+        "Da đầu",
+        "Hoàn thiện"
+      ],
+      "recommendedTargets": [
+        "Người có vai trông như cong về phía trước",
+        "Người thường cảm thấy căng cứng ở cơ thang và vùng cổ",
+        "Người sử dụng máy tính và điện thoại trong thời gian dài",
+        "Người muốn chăm sóc đồng thời tư thế phần trên cơ thể và đường nét vai",
+        "Người sắp chụp ảnh cưới hoặc có lịch trình quan trọng"
+      ]
+    },
+    "apple-hip": {
+      "introTitle": "Chăm sóc tạo mông apple hip (khung xương chậu) WeMD",
+      "introBody": "Chỉnh lại khung xương chậu giúp cân chỉnh đều đường nét eo, hông, chân, tạo sự cân bằng cho toàn bộ phần dưới cơ thể và đường nét hông săn chắc.",
+      "steps": [
+        "Chăm sóc cân bằng phần dưới cơ thể",
+        "Chăm sóc tập trung vùng chậu",
+        "Chăm sóc cơ dựng sống lưng",
+        "Hoàn thiện (chăm sóc kem dưỡng hông)"
+      ],
+      "recommendedTargets": [
+        "Người có khung xương chậu bị lệch, xòe rộng khiến hông chảy xệ",
+        "Người có phần dưới cơ thể dễ bị sưng",
+        "Người muốn có đường nét phần dưới cơ thể và đường hông cân đối",
+        "Người muốn có mông apple hip hoặc hông săn chắc, nâng cao",
+        "Người muốn có sự cân bằng toàn thân cùng với cân bằng phần dưới cơ thể"
+      ]
+    },
+    "runner-recovery": {
+      "introTitle": "Chăm sóc hồi phục sau chạy bộ WeMD",
+      "introBody": "Chương trình cao cấp xem xét nguyên nhân khiến đường nét khuôn mặt và sự cân bằng toàn thân bị xáo trộn sau khi chạy bộ, chăm sóc đồng thời cả khuôn mặt và cơ thể.",
+      "steps": [
+        "Làm sạch da",
+        "Kem dưỡng lưng",
+        "Chăm sóc mông apple hip",
+        "Chăm sóc bắp chân",
+        "Chăm sóc vai - cổ (vùng cổ áo)",
+        "Da đầu",
+        "Chăm sóc độ đàn hồi",
+        "Hoàn thiện"
+      ],
+      "recommendedTargets": [
+        "Người muốn chăm sóc độ đàn hồi khuôn mặt cùng toàn thân sau khi chạy bộ",
+        "Người lo lắng về độ đàn hồi khuôn mặt sau khi chạy bộ, jogging, tập PT",
+        "Người hồi phục chậm do phần trên cơ thể căng cứng và tuần hoàn phần dưới kém",
+        "Người cảm thấy sưng phù phần dưới cơ thể và cứng bắp chân, đùi",
+        "Người muốn hồi phục trạng thái nhanh chóng ngay sau khi vận động"
+      ]
+    },
+    "golf": {
+      "introTitle": "Chăm sóc dành cho golfer WeMD",
+      "introBody": "Nhẹ nhàng làm dịu sự căng cứng ở phần trên cơ thể, vai, lưng thường sử dụng nhiều trước và sau khi chơi golf, giúp phục hồi tự nhiên sự cân bằng cơ thể bị xáo trộn do chơi golf.",
+      "steps": [
+        "Chăm sóc mông apple hip",
+        "Chăm sóc kem dưỡng lưng",
+        "Vai - cổ (vùng cổ áo)"
+      ],
+      "recommendedTargets": [
+        "Người muốn chỉnh lại đường nét cơ thể bị lệch sau khi chơi golf",
+        "Người muốn giải tỏa căng cứng và mệt mỏi phần trên cơ thể trước/sau khi chơi",
+        "Người bị mỏi vai, lưng, khung chậu sau thời gian chơi dài",
+        "Người cảm thấy nặng nề vì căng cứng ở vùng cụ thể khi swing",
+        "Người muốn chăm sóc cao cấp phù hợp với lịch chơi golf",
+        "Người muốn có trạng thái tốt nhất trước khi ra sân"
+      ]
+    },
+    "moisture": {
+      "introTitle": "Cấp ẩm chuyên sâu WeMD",
+      "introBody": "Chương trình cấp ẩm chuyên sâu, cung cấp độ ẩm sâu cho da khô, thiếu ẩm, tạo nên làn da khỏe mạnh, mọng nước.",
+      "steps": [
+        "Làm sạch da",
+        "Vùng cổ áo",
+        "Chăm sóc giọt nước",
+        "Mặt nạ tùy chỉnh"
+      ],
+      "recommendedTargets": [
+        "Da khô trong nghiêm trọng",
+        "Da căng rít nhiều sau khi rửa mặt",
+        "Da dầu hỗn hợp thiếu ẩm"
+      ]
+    },
+    "trouble": {
+      "introTitle": "Chăm sóc da mụn, viêm WeMD",
+      "introBody": "Chương trình chăm sóc chuyên sâu quản lý dầu nhờn dư thừa, tế bào chết tích tụ và cặn bẩn, mang lại làn da sạch khỏe.",
+      "steps": [
+        "Làm sạch da",
+        "Làm sạch sâu",
+        "Vùng cổ áo",
+        "Chăm sóc mặt bằng tay",
+        "Chăm sóc AC",
+        "Ampoule tùy chỉnh theo da",
+        "Mặt nạ tùy chỉnh"
+      ],
+      "recommendedTargets": [
+        "Da thường xuyên nổi mụn và mụn đầu trắng",
+        "Da dầu, da hỗn hợp tiết nhiều dầu"
+      ]
+    },
+    "glow": {
+      "introTitle": "Tạo rạng rỡ cho da WeMD",
+      "introBody": "Chương trình chăm sóc làm sáng da, loại bỏ tế bào chết tích tụ và cung cấp tuần hoàn, dưỡng chất để tạo nên tông da trong sáng, rạng rỡ.",
+      "steps": [
+        "Làm sạch da",
+        "Làm sạch sâu",
+        "Vùng cổ áo",
+        "Chăm sóc mặt bằng tay",
+        "Chăm sóc giọt nước",
+        "Mặt nạ tùy chỉnh"
+      ],
+      "recommendedTargets": [
+        "Người có da trông xuống sắc",
+        "Người muốn cải thiện tình trạng da trước lịch trình quan trọng",
+        "Người có kết cấu da thô, khó bắt makeup",
+        "Người muốn có làn da rạng rỡ, tràn đầy sức sống"
+      ]
+    },
+    "ampoule": {
+      "introTitle": "Dưỡng ampoule tăng cường WeMD",
+      "introBody": "Chương trình chăm sóc chuyên sâu cao cấp sử dụng MTS để đưa các thành phần hoạt tính thấm sâu vào da, hỗ trợ tái tạo da và cải thiện độ đàn hồi.",
+      "steps": [
+        "Làm sạch da",
+        "Làm sạch sâu",
+        "Vùng cổ áo",
+        "Thẩm thấu ampoule MTS",
+        "Mặt nạ tùy chỉnh"
+      ],
+      "recommendedTargets": [
+        "Da lo lắng về nếp nhăn nhỏ",
+        "Da cần phục hồi",
+        "Người muốn chương trình chăm sóc chống lão hóa chuyên sâu"
+      ]
+    }
   }
 }

@@ -24,10 +24,30 @@
     "wemdAesthetic": "WeMD Aesthetic"
   },
   "Categories": {
-    "face": { "label": "Face Care", "shortLabel": "Face Care", "sectionTitle": "FACE CARE", "desc": "Discover face programs that refine your lines and balance with precision, all in one place." },
-    "body": { "label": "Body Care", "shortLabel": "Body Care", "sectionTitle": "BODY CARE", "desc": "We design clean, sculpted body lines based on your condition and circulation." },
-    "custom": { "label": "Focused Care", "shortLabel": "Focused Care", "sectionTitle": "FOCUSED CARE", "desc": "We focus on the areas you need most, tailored to your goals and body condition." },
-    "skin": { "label": "Skin Care Solution", "shortLabel": "Skin Solution", "sectionTitle": "SKIN CARE SOLUTION", "desc": "Hydration, soothing, glow, and ampoule care tailored to your skin's condition and concerns." }
+    "face": {
+      "label": "Face Care",
+      "shortLabel": "Face Care",
+      "sectionTitle": "FACE CARE",
+      "desc": "Discover face programs that refine your lines and balance with precision, all in one place."
+    },
+    "body": {
+      "label": "Body Care",
+      "shortLabel": "Body Care",
+      "sectionTitle": "BODY CARE",
+      "desc": "We design clean, sculpted body lines based on your condition and circulation."
+    },
+    "custom": {
+      "label": "Focused Care",
+      "shortLabel": "Focused Care",
+      "sectionTitle": "FOCUSED CARE",
+      "desc": "We focus on the areas you need most, tailored to your goals and body condition."
+    },
+    "skin": {
+      "label": "Skin Care Solution",
+      "shortLabel": "Skin Solution",
+      "sectionTitle": "SKIN CARE SOLUTION",
+      "desc": "Hydration, soothing, glow, and ampoule care tailored to your skin's condition and concerns."
+    }
   },
   "Programs": {
     "face-slimming": "Face Slimming Care",
@@ -85,19 +105,43 @@
   },
   "HandStory": {
     "paragraphs": [
-      ["Beauty begins with hands that are not beautiful."],
-      ["A ballerina's feet are covered in calluses and scars.", "Yet those feet create the most beautiful moments on stage."],
-      ["The hands of WeMD's lead director are much the same.", "Hands that have cradled and worked on countless faces over the years", "have grown rougher, their shape changed with time."],
-      ["We do not hide these hands.", "They are proof of the focus and time devoted to every client."]
+      [
+        "Beauty begins with hands that are not beautiful."
+      ],
+      [
+        "A ballerina's feet are covered in calluses and scars.",
+        "Yet those feet create the most beautiful moments on stage."
+      ],
+      [
+        "The hands of WeMD's lead director are much the same.",
+        "Hands that have cradled and worked on countless faces over the years",
+        "have grown rougher, their shape changed with time."
+      ],
+      [
+        "We do not hide these hands.",
+        "They are proof of the focus and time devoted to every client."
+      ]
     ],
-    "emphasis": ["hands that are not beautiful", "proof of the focus and time devoted to every client"],
+    "emphasis": [
+      "hands that are not beautiful",
+      "proof of the focus and time devoted to every client"
+    ],
     "mediaPlaceholder": "Pending: lead director's hand photo/video",
     "mediaAlt": "Lead director's hands"
   },
   "HandWays": [
-    { "title": "We read with our hands first", "body": "Before any treatment, we check the texture, swelling, and tension in the face with our fingertips." },
-    { "title": "We adapt to the face of the day", "body": "Even for the same treatment, we adjust pressure and sequence according to the day's condition." },
-    { "title": "We deliver the same touch, every time", "body": "Our lead director's hand techniques are codified through training, so every WeMD branch provides care to the same standard." }
+    {
+      "title": "We read with our hands first",
+      "body": "Before any treatment, we check the texture, swelling, and tension in the face with our fingertips."
+    },
+    {
+      "title": "We adapt to the face of the day",
+      "body": "Even for the same treatment, we adjust pressure and sequence according to the day's condition."
+    },
+    {
+      "title": "We deliver the same touch, every time",
+      "body": "Our lead director's hand techniques are codified through training, so every WeMD branch provides care to the same standard."
+    }
   ],
   "BrandStory": {
     "missionTitle": "The WeMD Mission",
@@ -144,7 +188,9 @@
     "readMore": "…Read More",
     "prevAriaLabel": "Previous Review",
     "nextAriaLabel": "Next Review",
-    "branchLabels": { "dunchon": "Dunchon Flagship" }
+    "branchLabels": {
+      "dunchon": "Dunchon Flagship"
+    }
   },
   "Contact": {
     "eyebrow": "Contact",
@@ -163,9 +209,27 @@
     "note": "Membership validity periods are calculated from the date of payment. Detailed terms of use will be provided during an in-person consultation.",
     "bookCta": "Book a Membership Consultation",
     "tiers": [
-      { "code": "C-50", "name": "Classic 50 Membership", "price": "₩500,000", "benefit": null, "period": "3 months" },
-      { "code": "P-110", "name": "Premium 110 Membership", "price": "₩1,000,000", "benefit": "Extra 10% credit · Use up to ₩1,100,000 in total", "period": "6 months" },
-      { "code": "R-220", "name": "Royal 220 Membership", "price": "₩2,000,000", "benefit": "Extra 10% credit · Use up to ₩2,200,000 in total · Complimentary premium cosmetics", "period": "12 months" }
+      {
+        "code": "C-50",
+        "name": "Classic 50 Membership",
+        "price": "₩500,000",
+        "benefit": null,
+        "period": "3 months"
+      },
+      {
+        "code": "P-110",
+        "name": "Premium 110 Membership",
+        "price": "₩1,000,000",
+        "benefit": "Extra 10% credit · Use up to ₩1,100,000 in total",
+        "period": "6 months"
+      },
+      {
+        "code": "R-220",
+        "name": "Royal 220 Membership",
+        "price": "₩2,000,000",
+        "benefit": "Extra 10% credit · Use up to ₩2,200,000 in total · Complimentary premium cosmetics",
+        "period": "12 months"
+      }
     ]
   },
   "BranchPicker": {
@@ -173,5 +237,321 @@
     "bookTitle": "Select a branch to book",
     "select": "Select",
     "openingSoon": "Opening Soon"
+  },
+  "ProgramUI": {
+    "tabInfo": "Program Info",
+    "tabComposition": "Program Steps",
+    "tabPrice": "Price",
+    "tabReservation": "Booking",
+    "tabFaq": "FAQ",
+    "compositionDesc": "WeMD care follows the flow below. The order and composition may vary slightly depending on your condition.",
+    "priceTitle": "Care Pricing",
+    "priceBranchNote": "Based on the Dunchon flagship branch",
+    "reservationNow": "Book {title} now",
+    "reservationDesc": "You'll be taken straight to the Naver booking page.",
+    "bookCta": "Book Now",
+    "consultCta": "KakaoTalk Chat",
+    "scrollTopAriaLabel": "Scroll to top",
+    "recommendedTitle": "Recommended For",
+    "infoNote": "Program details may be adjusted depending on the branch and your condition.",
+    "processTitle": "Care Steps",
+    "stepCount": "{count} Steps Total",
+    "priceDurationLabel": "Duration {min} min",
+    "priceVatIncluded": "VAT Included",
+    "priceOnceLabel": "Per session",
+    "memberPrice": "Member Price",
+    "normalPrice": "Regular Price"
+  },
+  "ProgramDetails": {
+    "face-slimming": {
+      "introTitle": "WeMD Face Slimming Care",
+      "introBody": "WeMD's signature bone-line therapy gently refines your facial contours without surgery, creating a more youthful look and a slimmer silhouette.",
+      "steps": [
+        "Cleansing",
+        "Shoulder & Neck (Décolleté)",
+        "Scalp",
+        "Elasticity Care",
+        "Bone-Line Care",
+        "Pack",
+        "Finishing"
+      ],
+      "recommendedTargets": [
+        "Those who want a slimmer face",
+        "Those concerned about a square jaw or prominent cheekbones",
+        "Those who want a softer face shape without surgery",
+        "Those concerned about a long face or nasolabial folds",
+        "Those who want to feel confident in front of the camera"
+      ]
+    },
+    "facial-lifting": {
+      "introTitle": "WeMD Facial Lifting Care",
+      "introBody": "A delicate, surgery-free lifting technique by our specialists creates a refined, polished impression for our clients.",
+      "steps": [
+        "Cleansing",
+        "Shoulder & Neck (Décolleté)",
+        "Scalp",
+        "Elasticity Care",
+        "Pack",
+        "Finishing"
+      ],
+      "recommendedTargets": [
+        "Those who want to improve facial elasticity",
+        "Those concerned about makeup not sitting well",
+        "Those who want to experience a firmer face",
+        "Those who want a natural, polished first impression before an important event",
+        "Those whose complexion looks dull from fatigue and stress"
+      ]
+    },
+    "face-vline": {
+      "introTitle": "WeMD V-Line Face Care",
+      "introBody": "A premium program using WeMD's own technique that considers facial contour and balance to complete a clearer, more natural V-line.",
+      "steps": [
+        "Cleansing",
+        "Décolleté",
+        "Scalp",
+        "Face Line Care",
+        "Pack",
+        "Finishing"
+      ],
+      "recommendedTargets": [
+        "Those who want to soften their facial line",
+        "Those who want a clear V-line",
+        "Those whose face looks larger due to swelling",
+        "Those who want to refine their face line before a photoshoot",
+        "Those who want a natural slimming effect"
+      ]
+    },
+    "face-balance": {
+      "introTitle": "WeMD Facial Balance Care",
+      "introBody": "Bone-line therapy that considers the golden ratio of the face and pelvis to harmoniously complete overall facial and body balance.",
+      "steps": [
+        "Cleansing",
+        "Bone-Line Therapy",
+        "Asymmetry Balance Care",
+        "Pack",
+        "Finishing"
+      ],
+      "recommendedTargets": [
+        "Those concerned about facial asymmetry",
+        "Those with asymmetrical jaw, cheekbone, or eye position",
+        "Those who want both face-slimming and asymmetry care together",
+        "Those who feel their asymmetry looks pronounced in photos"
+      ]
+    },
+    "wedding": {
+      "introTitle": "WeMD Wedding Care",
+      "introBody": "A premium program for clients preparing for their wedding and photoshoots, completing the most beautiful facial line, elasticity, and overall impression.",
+      "steps": [
+        "Cleansing",
+        "Décolleté",
+        "Facial Lifting",
+        "Bone-Line Care",
+        "Elasticity Care",
+        "Scalp",
+        "Pack",
+        "Finishing"
+      ],
+      "recommendedTargets": [
+        "Those preparing for a wedding or wedding photoshoot",
+        "Those who want a face line that suits their dress",
+        "Those who want improved elasticity and reduced swelling before the ceremony",
+        "Those preparing for once-in-a-lifetime photos",
+        "Those who want to be in top condition before an important event"
+      ]
+    },
+    "body-upper": {
+      "introTitle": "WeMD Upper Body Care",
+      "introBody": "Delicate care for the back, shoulders, neck, and arms naturally refines the upper body line without surgery, creating a firm, balanced silhouette.",
+      "steps": [
+        "Back Cream",
+        "Arm Cream",
+        "Shoulder & Neck",
+        "Scalp",
+        "Finishing"
+      ],
+      "recommendedTargets": [
+        "Those concerned about their back, shoulder, and arm lines",
+        "Those whose upper body curves make the line uneven",
+        "Those who feel tension and fatigue from tight back/shoulder muscles",
+        "Those concerned about frequent swelling and reduced elasticity in the upper body",
+        "Those who want to naturally improve upper body skin elasticity"
+      ]
+    },
+    "body-lower": {
+      "introTitle": "WeMD Lower Body Care",
+      "introBody": "Delicate care for the lower body line creates a naturally beautiful shape and elasticity without surgery.",
+      "steps": [
+        "Lower Body Line Care",
+        "Lower Body Fascia Care",
+        "Fat-Reducing Care",
+        "Finishing"
+      ],
+      "recommendedTargets": [
+        "Those concerned about their lower body line and elasticity",
+        "Those whose lower body curves make the line uneven",
+        "Those with frequent fatigue and swelling from tight lower body muscles",
+        "Those concerned about reduced skin elasticity in the lower body",
+        "Those with poor circulation from long periods of sitting or standing"
+      ]
+    },
+    "body-sline": {
+      "introTitle": "WeMD S-Line Body Care",
+      "introBody": "Caring for both upper and lower body elasticity and line together creates a natural S-line and improved elasticity without surgery.",
+      "steps": [
+        "Back Cream",
+        "Arm Cream",
+        "Shoulder & Neck",
+        "Scalp Care",
+        "Lower Body Line or Fascia Care (Fat-Reducing Care)",
+        "Finishing"
+      ],
+      "recommendedTargets": [
+        "Those who want full-body care",
+        "Those who feel their upper/lower body line isn't smooth",
+        "Those with frequent fatigue and swelling from tight muscles",
+        "Those concerned about their overall silhouette due to reduced skin elasticity",
+        "Those who often feel heavy due to poor circulation"
+      ]
+    },
+    "round-shoulder": {
+      "introTitle": "WeMD Round Shoulder Care",
+      "introBody": "An intensive program that delicately cares for tension around rounded, hunched shoulders to create a balanced, natural upper body line.",
+      "steps": [
+        "Back Cream",
+        "Shoulder & Neck",
+        "Chest Fascia",
+        "Trapezius Release",
+        "Scalp",
+        "Finishing"
+      ],
+      "recommendedTargets": [
+        "Those whose shoulders appear to curve forward",
+        "Those who often feel tension in the trapezius and neck area",
+        "Those who spend long hours on computers and smartphones",
+        "Those who want to care for both upper body posture and shoulder line",
+        "Those preparing for a wedding photoshoot or an important event"
+      ]
+    },
+    "apple-hip": {
+      "introTitle": "WeMD Apple Hip (Pelvis) Care",
+      "introBody": "Realigning the pelvis evenly refines the waist, hip, and leg line, creating overall lower body balance and a firm hip line.",
+      "steps": [
+        "Lower Body Balance Care",
+        "Pelvis-Focused Care",
+        "Back Erector Muscle Care",
+        "Finishing (Hip Cream Care)"
+      ],
+      "recommendedTargets": [
+        "Those whose pelvis is tilted or widened, causing the hips to sag",
+        "Those whose lower body swells easily",
+        "Those who want a balanced lower body and hip line",
+        "Those who want an apple hip or a firm hip lift",
+        "Those who want overall body balance along with lower body balance"
+      ]
+    },
+    "runner-recovery": {
+      "introTitle": "WeMD Post-Run Recovery Care",
+      "introBody": "A premium program that cares for both face and body at once, considering the causes behind facial line and whole-body balance disruption after running.",
+      "steps": [
+        "Cleansing",
+        "Back Cream",
+        "Apple Hip Care",
+        "Calf Care",
+        "Shoulder & Neck Care (Décolleté)",
+        "Scalp",
+        "Elasticity Care",
+        "Finishing"
+      ],
+      "recommendedTargets": [
+        "Those who want facial elasticity and full-body care together after running",
+        "Those concerned about facial elasticity after running, jogging, or PT sessions",
+        "Those who recover slowly due to upper body tension and poor lower body circulation",
+        "Those who feel lower body swelling and calf/thigh stiffness",
+        "Those who want quick recovery right after exercise"
+      ]
+    },
+    "golf": {
+      "introTitle": "WeMD Golf Care",
+      "introBody": "Gently eases tension in the upper body, shoulder, and back lines used heavily before and after rounds, naturally restoring body balance disrupted by play.",
+      "steps": [
+        "Apple Hip Care",
+        "Back Cream Care",
+        "Shoulder & Neck (Décolleté)"
+      ],
+      "recommendedTargets": [
+        "Those who want to restore a body line thrown off after golf",
+        "Those who want to relieve upper body tension and fatigue before/after rounds",
+        "Those whose shoulders, back, and pelvis feel stiff after long play sessions",
+        "Those burdened by tension in specific areas used during the swing",
+        "Those who want premium care timed to their rounding schedule",
+        "Those who want to be in top condition before a day on the course"
+      ]
+    },
+    "moisture": {
+      "introTitle": "WeMD Moisture Care",
+      "introBody": "A moisture-intensive program that delivers deep hydration to dry, moisture-depleted skin, creating a dewy, healthy skin condition.",
+      "steps": [
+        "Cleansing",
+        "Décolleté",
+        "Water Drop Care",
+        "Custom Pack"
+      ],
+      "recommendedTargets": [
+        "Severely dehydrated skin",
+        "Skin that feels tight after cleansing",
+        "Dehydrated, oily-combination skin"
+      ]
+    },
+    "trouble": {
+      "introTitle": "WeMD Trouble Care",
+      "introBody": "An intensive trouble-care program that manages excess sebum, built-up dead skin cells, and impurities for clean, healthy skin.",
+      "steps": [
+        "Cleansing",
+        "Deep Cleansing",
+        "Décolleté",
+        "Manual Facial Care",
+        "AC Care",
+        "Custom Ampoule",
+        "Custom Pack"
+      ],
+      "recommendedTargets": [
+        "Skin that frequently breaks out with acne and whiteheads",
+        "Oily-combination skin with heavy sebum production"
+      ]
+    },
+    "glow": {
+      "introTitle": "WeMD Glow Care",
+      "introBody": "A radiance-care program that clears away built-up dead skin and supplies circulation and nutrients to create a clear, vibrant skin tone.",
+      "steps": [
+        "Cleansing",
+        "Deep Cleansing",
+        "Décolleté",
+        "Manual Facial Care",
+        "Water Drop Care",
+        "Custom Pack"
+      ],
+      "recommendedTargets": [
+        "Those whose skin looks dull",
+        "Those who want to boost skin condition before an important event",
+        "Those with rough skin texture where makeup doesn't sit well",
+        "Those who want vibrant, radiant skin"
+      ]
+    },
+    "ampoule": {
+      "introTitle": "WeMD Ampoule Boosting",
+      "introBody": "A premium intensive program using MTS to deliver active ingredients deep into the skin, supporting skin renewal and improved elasticity.",
+      "steps": [
+        "Cleansing",
+        "Deep Cleansing",
+        "Décolleté",
+        "MTS Ampoule Infusion",
+        "Custom Pack"
+      ],
+      "recommendedTargets": [
+        "Skin concerned with fine lines",
+        "Skin in need of recovery",
+        "Those who want an intensive anti-aging program"
+      ]
+    }
   }
 }

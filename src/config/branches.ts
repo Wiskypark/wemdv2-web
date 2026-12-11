@@ -33,6 +33,21 @@ export type BranchSocials = {
   youtube?: string;
 };
 
+// 0-10c: 지점 사업자 표기(푸터)와 개인정보 보호책임자(지점 처리방침 제8조).
+// 새 지점이 생기면 이 두 칸만 그 지점 값으로 채우면 됨(본사 직영이면 생략 가능 — 본사 표기 따름).
+export type BranchBusiness = {
+  name: string; // "위엠디에스테틱 둔촌본점"
+  owner: string; // "신예나"
+  regNo: string; // 사업자등록번호
+};
+
+export type BranchPrivacyOfficer = {
+  name: string;
+  title?: string; // "원장"
+  phone: string;
+  email: string;
+};
+
 export type Branch = {
   slug: string;
   name: string;
@@ -68,6 +83,10 @@ export type Branch = {
 
   // 0-14: 지점별 SNS. 값이 없는 항목은 화면에서 자동으로 숨김.
   socials?: BranchSocials;
+
+  // 0-10c: 지점 처리방침·푸터 사업자 표기용. 본사 직영 지점은 생략하면 본사 표기를 따름.
+  business?: BranchBusiness;
+  privacyOfficer?: BranchPrivacyOfficer;
 };
 
 export const BRANCHES: Branch[] = [
@@ -130,6 +149,18 @@ export const BRANCHES: Branch[] = [
         { label: "부원장", handle: "wemd_goeun", role: "vice" },
       ],
       kakaoChannel: "https://pf.kakao.com/_aLvhX",
+    },
+
+    business: {
+      name: "위엠디에스테틱 둔촌본점",
+      owner: "신예나",
+      regNo: "855-38-00965",
+    },
+    privacyOfficer: {
+      name: "신예나",
+      title: "원장",
+      phone: "010-2115-6959",
+      email: "admin@wemdibs.com",
     },
 
     // mapEmbedUrl: "https://www.google.com/maps?q=...&output=embed",

@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import NextLink from "next/link";
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import InstagramGlyph from "@/components/common/InstagramGlyph";
 import { HQ_INSTAGRAM } from "@/config/site";
 
@@ -34,6 +35,8 @@ export default function Footer() {
                 {t("addressLine")}
                 <br />
                 {t("telLabel")}
+                <br />
+                {t("businessLine")}
               </div>
             </div>
           </div>
@@ -41,7 +44,7 @@ export default function Footer() {
           {/* RIGHT: SNS */}
           <div className="flex items-center gap-2 md:gap-3">
             {/* Instagram — 0-16-3-4: 어두운 배경이라 컬러 glyph를 흰 원 위에 */}
-            <Link
+            <NextLink
               href={`https://www.instagram.com/${HQ_INSTAGRAM}/`}
               target="_blank"
               rel="noreferrer"
@@ -49,7 +52,7 @@ export default function Footer() {
               aria-label="Instagram"
             >
               <InstagramGlyph size={32} />
-            </Link>
+            </NextLink>
 
             {/* YouTube (비활성) */}
             <div
@@ -65,7 +68,7 @@ export default function Footer() {
             </div>
 
             {/* Naver */}
-            <Link
+            <NextLink
               href="https://naver.me/Gal4wfkv"
               target="_blank"
               rel="noreferrer"
@@ -78,7 +81,7 @@ export default function Footer() {
                 width={44}
                 height={44}
               />
-            </Link>
+            </NextLink>
           </div>
         </div>
 
@@ -87,10 +90,10 @@ export default function Footer() {
             {t("copyright")}
           </div>
           <div className="flex gap-6 text-[12px] text-zinc-400">
-            <Link href="#" className="transition hover:text-white">
+            <Link href="/privacy" className="font-semibold transition hover:text-white">
               {t("privacyPolicy")}
             </Link>
-            <Link href="#" className="transition hover:text-white">
+            <Link href="/terms" className="transition hover:text-white">
               {t("termsOfService")}
             </Link>
           </div>

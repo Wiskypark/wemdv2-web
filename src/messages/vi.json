@@ -78,7 +78,8 @@
     "telLabel": "ĐT: 02-6959-8989",
     "copyright": "© 2025 WeMD ibs. Bảo lưu mọi quyền.",
     "privacyPolicy": "Chính sách bảo mật",
-    "termsOfService": "Điều khoản sử dụng"
+    "termsOfService": "Điều khoản sử dụng",
+    "businessLine": "위엠디아이비에스 주식회사 · 대표 박정현 · 사업자등록번호 446-88-03778"
   },
   "Drawer": {
     "ariaLabel": "Menu di động",
@@ -826,5 +827,10 @@
     ],
     "inquiryTitle": "Liên hệ",
     "phoneCtaPrefix": "Gọi"
+  },
+  "Legal": {
+    "noticeLine": "Văn bản gốc bằng tiếng Hàn là phiên bản có giá trị pháp lý của tài liệu này.",
+    "tocLabel": "Mục lục",
+    "effectiveDateLabel": "Ngày hiệu lực"
   }
 }

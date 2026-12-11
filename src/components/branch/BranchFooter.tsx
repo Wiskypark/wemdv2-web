@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import InstagramGlyph from "@/components/common/InstagramGlyph";
 import type { Branch } from "@/config/branches";
 
@@ -20,6 +20,11 @@ export default function BranchFooter({ branch }: Props) {
     <footer className="bg-[#1A1A1A]">
       <div className="mx-auto max-w-6xl px-4 py-12 text-zinc-200">
         <div className="text-[18px] font-semibold tracking-tight">{branch.name}</div>
+        {branch.business ? (
+          <div className="mt-2 text-[12px] text-zinc-400">
+            {branch.business.name} · 대표 {branch.business.owner} · 사업자등록번호 {branch.business.regNo}
+          </div>
+        ) : null}
         <div className="mt-3 text-[13px] leading-relaxed text-zinc-300">
           {branch.address || tc("preparing")}
           <br />
@@ -89,11 +94,10 @@ export default function BranchFooter({ branch }: Props) {
 
         <div className="mt-10 border-t border-white/10 pt-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="flex gap-6 text-[12px] text-zinc-400">
-            {/* 0-10(개인정보처리방침·이용약관 페이지)이 main에 없는 동안은 본사 푸터와 동일하게 "#" */}
-            <Link href="#" className="font-semibold transition hover:text-white">
+            <Link href={`/branches/${branch.slug}/privacy`} className="font-semibold transition hover:text-white">
               {t("privacyPolicy")}
             </Link>
-            <Link href="#" className="transition hover:text-white">
+            <Link href="/terms" className="transition hover:text-white">
               {t("termsOfService")}
             </Link>
           </div>

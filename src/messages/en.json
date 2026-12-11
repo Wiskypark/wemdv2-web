@@ -14,7 +14,7 @@
     "viewMore": "See More",
     "membership": "Membership",
     "branchInfo": "Branch Info",
-    "franchiseInquiry": "Franchise Inquiry",
+    "franchiseInquiry": "Franchise",
     "faq": "FAQ",
     "reviews": "Customer Reviews",
     "brandStory": "Brand Story",
@@ -26,25 +26,25 @@
   "Categories": {
     "face": {
       "label": "Face Care",
-      "shortLabel": "Face Care",
+      "shortLabel": "Face",
       "sectionTitle": "FACE CARE",
       "desc": "Discover face programs that refine your lines and balance with precision, all in one place."
     },
     "body": {
       "label": "Body Care",
-      "shortLabel": "Body Care",
+      "shortLabel": "Body",
       "sectionTitle": "BODY CARE",
       "desc": "We design clean, sculpted body lines based on your condition and circulation."
     },
     "custom": {
       "label": "Focused Care",
-      "shortLabel": "Focused Care",
+      "shortLabel": "Focus",
       "sectionTitle": "FOCUSED CARE",
       "desc": "We focus on the areas you need most, tailored to your goals and body condition."
     },
     "skin": {
       "label": "Skin Care Solution",
-      "shortLabel": "Skin Solution",
+      "shortLabel": "Skin",
       "sectionTitle": "SKIN CARE SOLUTION",
       "desc": "Hydration, soothing, glow, and ampoule care tailored to your skin's condition and concerns."
     }
@@ -69,7 +69,7 @@
   },
   "Header": {
     "homeAriaLabel": "Go to WeMD Home",
-    "brandLink": "WeMD Aesthetic",
+    "brandLink": "WeMD",
     "programDetailNote": "You can find program details on each page."
   },
   "Footer": {

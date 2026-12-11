@@ -21,6 +21,7 @@ import { cn } from "@/lib/cn";
 import MembershipModal from "@/components/membership/MembershipModal";
 import CtaButton from "@/components/booking/CtaButton";
 import LanguageSwitcher from "@/components/common/LanguageSwitcher";
+import MobileDrawer from "@/components/drawer/MobileDrawer";
 
 type CategoryKey = "face" | "body" | "custom" | "skin";
 
@@ -86,6 +87,7 @@ export default function Header() {
   const t = useTranslations("Common");
   const tc = useTranslations("Categories");
   const th = useTranslations("Header");
+  const tms = useTranslations("MobileShell");
   const tProgram = useTranslations("Programs");
 
   const ROUTES = useMemo(
@@ -100,9 +102,13 @@ export default function Header() {
 
   const [activeMega, setActiveMega] = useState<string | null>(null);
   const [membershipOpen, setMembershipOpen] = useState(false);
+  const [compact, setCompact] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
   const headerRef = useRef<HTMLElement | null>(null);
   const megaPanelRef = useRef<HTMLDivElement | null>(null);
+  const measureRef = useRef<HTMLDivElement | null>(null);
+  const rowRef = useRef<HTMLDivElement | null>(null);
 
   const face = getItem("얼굴 관리");
   const body = getItem("바디 관리");
@@ -179,6 +185,36 @@ export default function Header() {
     return () => ro.disconnect();
   }, [activeMega]);
 
+  // 0-19-2: 데스크톱 줄이 실제로 넘치는지(외국어가 길어 옆 요소 위로 겹치기 전에) 계속 잼.
+  // nav가 min-w-0라 공간이 모자라면 박스 자체는 줄어들고(그래서 줄 전체의 scrollWidth는 그대로),
+  // 그 안의 글자(white-space:nowrap)만 박스 밖으로 번져 겹친다 — 그래서 "줄의 scrollWidth"로는
+  // 이 겹침을 못 잡는다. 대신 화면에는 보이지 않는 측정용 사본(measureRef)은 줄어들 수 없게
+  // 자연스러운 폭(inline-flex, 폭 제한 없음)으로 띄워 두고, 그 자연스러운 폭이 실제 줄의 폭(rowRef)보다
+  // 넓으면 넘친다고 보고 로고+예약+언어+햄버거만 남긴다(compact). 다시 들어가면 자동으로 복귀.
+  useEffect(() => {
+    const measure = measureRef.current;
+    const row = rowRef.current;
+    if (!measure || !row) return;
+
+    const check = () => {
+      // 측정용 사본과 실제 줄의 간격 추정치가 완전히 같지는 않아 경계값에서 1~2px 차이가 날 수 있음.
+      // 겹침을 내기보다 compact로 더 일찍 넘어가는 쪽이 안전하므로 여유(8px)를 둠.
+      setCompact(measure.scrollWidth > row.clientWidth - 8);
+    };
+
+    check();
+
+    const ro = new ResizeObserver(check);
+    ro.observe(row);
+    ro.observe(measure);
+    window.addEventListener("resize", check);
+
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", check);
+    };
+  }, []);
+
   const headerIsWhite = true;
 
   const topText = headerIsWhite
@@ -207,134 +243,62 @@ export default function Header() {
         onMouseLeave={() => setActiveMega(null)}
       >
         <div className="mx-auto max-w-6xl px-4">
-          <div className="hidden h-[78px] items-center justify-between md:flex">
-            <div className="flex min-w-0 items-center">
-              <Link
-                href="/"
-                className="flex shrink-0 items-center"
-                aria-label={th("homeAriaLabel")}
-              >
-                <Image
-                  src="/logo-main.png"
-                  alt="WeMD"
-                  width={74}
-                  height={74}
-                  priority
-                />
-              </Link>
-
-              <a
-                href="/#brand"
-                className={cn(
-                  "ml-12 shrink-0 whitespace-nowrap text-[15px] font-semibold transition-colors lg:ml-16 lg:text-[16px]",
-                  topText,
-                  topTextHover
-                )}
-              >
-                {th("brandLink")}
-              </a>
-
-              <Divider
-                className="mx-5 shrink-0 lg:mx-6"
-                colorClass={dividerColor}
+          <div ref={rowRef} className="relative hidden h-[78px] items-center justify-between md:flex">
+            {/* 0-19-2: 화면에는 보이지 않는 측정용 사본 — 폭 제한 없이 자연스러운 너비로 띄워서
+                (inline-flex, 줄어들 수 없음) 실제 줄(rowRef) 폭보다 넓어지는지만 잼.
+                visibility:hidden이라 Tab 순서·클릭에서도 제외됨. */}
+            <div
+              ref={measureRef}
+              aria-hidden="true"
+              className="invisible absolute left-0 top-0 inline-flex h-[78px] items-center gap-6 whitespace-nowrap"
+            >
+              <FullHeaderGroups
+                router={router}
+                ROUTES={ROUTES}
+                displayLabel={displayLabel}
+                activeMega={activeMega}
+                setActiveMega={setActiveMega}
+                headerIsWhite={headerIsWhite}
+                face={face}
+                body={body}
+                custom={custom}
+                skin={skin}
+                topText={topText}
+                topTextHover={topTextHover}
+                dividerColor={dividerColor}
+                th={th}
+                t={t}
+                setMembershipOpen={setMembershipOpen}
               />
-
-              <nav className="hidden min-w-0 items-center gap-5 md:flex lg:gap-7">
-                <MegaTopButton
-                  item={face}
-                  displayLabel={displayLabel}
-                  open={activeMega === face?.label}
-                  headerIsWhite={headerIsWhite}
-                  onOpen={setActiveMega}
-                  onClickDefault={() =>
-                    router.push(ROUTES.face.default)
-                  }
-                />
-
-                <MegaTopButton
-                  item={body}
-                  displayLabel={displayLabel}
-                  open={activeMega === body?.label}
-                  headerIsWhite={headerIsWhite}
-                  onOpen={setActiveMega}
-                  onClickDefault={() =>
-                    router.push(ROUTES.body.default)
-                  }
-                />
-
-                <MegaTopButton
-                  item={custom}
-                  displayLabel={displayLabel}
-                  open={activeMega === custom?.label}
-                  headerIsWhite={headerIsWhite}
-                  onOpen={setActiveMega}
-                  onClickDefault={() =>
-                    router.push(ROUTES.custom.default)
-                  }
-                />
-
-                <MegaTopButton
-                  item={skin}
-                  displayLabel={displayLabel}
-                  open={activeMega === skin?.label}
-                  headerIsWhite={headerIsWhite}
-                  onOpen={setActiveMega}
-                  onClickDefault={() =>
-                    router.push(ROUTES.skin.default)
-                  }
-                />
-              </nav>
-
-              <Divider
-                className="ml-5 hidden shrink-0 md:inline-block lg:ml-6"
-                colorClass={dividerColor}
-              />
-
-              <CtaButton
-                action="book"
-                className="ml-5 hidden h-10 shrink-0 items-center whitespace-nowrap rounded-full bg-[#B71919] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#9c1515] md:inline-flex lg:ml-6 lg:text-[15px]"
-              >
-                {t("bookNow")}
-              </CtaButton>
             </div>
 
-            <div className="ml-6 flex shrink-0 items-center gap-5 lg:gap-7">
-              <button
-                type="button"
-                onClick={() => setMembershipOpen(true)}
-                className={cn(
-                  "whitespace-nowrap text-[14px] font-semibold transition-colors",
-                  topText,
-                  topTextHover
-                )}
-              >
-                {t("membership")}
-              </button>
-
-              <a
-                href="/#branches"
-                className={cn(
-                  "whitespace-nowrap text-[14px] font-semibold transition-colors",
-                  topText,
-                  topTextHover
-                )}
-              >
-                {t("branchInfo")}
-              </a>
-
-              <a
-                href="/franchise"
-                className={cn(
-                  "whitespace-nowrap text-[14px] font-semibold transition-colors",
-                  topText,
-                  topTextHover
-                )}
-              >
-                {t("franchiseInquiry")}
-              </a>
-
-              <LanguageSwitcher className="rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-[13px] font-semibold text-zinc-700 outline-none" />
-            </div>
+            {compact ? (
+              <CompactHeaderGroups
+                th={th}
+                t={t}
+                tms={tms}
+                onMenuOpen={() => setDrawerOpen(true)}
+              />
+            ) : (
+              <FullHeaderGroups
+                router={router}
+                ROUTES={ROUTES}
+                displayLabel={displayLabel}
+                activeMega={activeMega}
+                setActiveMega={setActiveMega}
+                headerIsWhite={headerIsWhite}
+                face={face}
+                body={body}
+                custom={custom}
+                skin={skin}
+                topText={topText}
+                topTextHover={topTextHover}
+                dividerColor={dividerColor}
+                th={th}
+                t={t}
+                setMembershipOpen={setMembershipOpen}
+              />
+            )}
           </div>
         </div>
 
@@ -353,6 +317,195 @@ export default function Header() {
         open={membershipOpen}
         onClose={() => setMembershipOpen(false)}
       />
+
+      {/* 0-19-2: 데스크톱 줄이 넘쳐 compact로 바뀐 화면의 햄버거 — 기존 모바일 드로어를 그대로 재사용 */}
+      <MobileDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
+    </>
+  );
+}
+
+type TFunc = (key: string, params?: Record<string, string | number>) => string;
+
+// 0-19-2: 평소에 보이는 전체 메뉴 줄(로고·브랜드·메가메뉴 4개·예약 버튼 / 회원권·지점안내·가맹문의·언어선택).
+// Header 안에서 두 번 쓰임: ① 화면에 보이지 않는 측정용 사본(넘치는지 재기만) ② 실제로 compact가 아닐 때 보이는 줄.
+function FullHeaderGroups({
+  router,
+  ROUTES,
+  displayLabel,
+  activeMega,
+  setActiveMega,
+  headerIsWhite,
+  face,
+  body,
+  custom,
+  skin,
+  topText,
+  topTextHover,
+  dividerColor,
+  th,
+  t,
+  setMembershipOpen,
+}: {
+  router: ReturnType<typeof useRouter>;
+  ROUTES: Routes;
+  displayLabel: (label: string) => string;
+  activeMega: string | null;
+  setActiveMega: (value: string | null) => void;
+  headerIsWhite: boolean;
+  face?: NavItem;
+  body?: NavItem;
+  custom?: NavItem;
+  skin?: NavItem;
+  topText: string;
+  topTextHover: string;
+  dividerColor: string;
+  th: TFunc;
+  t: TFunc;
+  setMembershipOpen: (value: boolean) => void;
+}) {
+  return (
+    <>
+      <div className="flex min-w-0 items-center">
+        <Link
+          href="/"
+          className="flex shrink-0 items-center"
+          aria-label={th("homeAriaLabel")}
+        >
+          <Image src="/logo-main.png" alt="WeMD" width={74} height={74} priority />
+        </Link>
+
+        <a
+          href="/#brand"
+          className={cn(
+            "ml-12 shrink-0 whitespace-nowrap text-[15px] font-semibold transition-colors lg:ml-16 lg:text-[16px]",
+            topText,
+            topTextHover
+          )}
+        >
+          {th("brandLink")}
+        </a>
+
+        <Divider className="mx-5 shrink-0 lg:mx-6" colorClass={dividerColor} />
+
+        <nav className="hidden min-w-0 items-center gap-5 md:flex lg:gap-7">
+          <MegaTopButton
+            item={face}
+            displayLabel={displayLabel}
+            open={activeMega === face?.label}
+            headerIsWhite={headerIsWhite}
+            onOpen={setActiveMega}
+            onClickDefault={() => router.push(ROUTES.face.default)}
+          />
+
+          <MegaTopButton
+            item={body}
+            displayLabel={displayLabel}
+            open={activeMega === body?.label}
+            headerIsWhite={headerIsWhite}
+            onOpen={setActiveMega}
+            onClickDefault={() => router.push(ROUTES.body.default)}
+          />
+
+          <MegaTopButton
+            item={custom}
+            displayLabel={displayLabel}
+            open={activeMega === custom?.label}
+            headerIsWhite={headerIsWhite}
+            onOpen={setActiveMega}
+            onClickDefault={() => router.push(ROUTES.custom.default)}
+          />
+
+          <MegaTopButton
+            item={skin}
+            displayLabel={displayLabel}
+            open={activeMega === skin?.label}
+            headerIsWhite={headerIsWhite}
+            onOpen={setActiveMega}
+            onClickDefault={() => router.push(ROUTES.skin.default)}
+          />
+        </nav>
+
+        <Divider className="ml-5 hidden shrink-0 md:inline-block lg:ml-6" colorClass={dividerColor} />
+
+        <CtaButton
+          action="book"
+          className="ml-5 hidden h-10 shrink-0 items-center whitespace-nowrap rounded-full bg-[#B71919] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#9c1515] md:inline-flex lg:ml-6 lg:text-[15px]"
+        >
+          {t("bookNow")}
+        </CtaButton>
+      </div>
+
+      <div className="ml-6 flex shrink-0 items-center gap-5 lg:gap-7">
+        <button
+          type="button"
+          onClick={() => setMembershipOpen(true)}
+          className={cn("whitespace-nowrap text-[14px] font-semibold transition-colors", topText, topTextHover)}
+        >
+          {t("membership")}
+        </button>
+
+        <a
+          href="/#branches"
+          className={cn("whitespace-nowrap text-[14px] font-semibold transition-colors", topText, topTextHover)}
+        >
+          {t("branchInfo")}
+        </a>
+
+        <a
+          href="/franchise"
+          className={cn("whitespace-nowrap text-[14px] font-semibold transition-colors", topText, topTextHover)}
+        >
+          {t("franchiseInquiry")}
+        </a>
+
+        <LanguageSwitcher className="shrink-0" />
+      </div>
+    </>
+  );
+}
+
+// 0-19-2: 줄이 넘칠 때만 보이는 압축 줄 — 로고 + 예약 버튼 + 언어 선택 + 햄버거(기존 MobileDrawer 재사용).
+// 폭·언어와 상관없이 절대 겹치지 않는 안전장치.
+function CompactHeaderGroups({
+  th,
+  t,
+  tms,
+  onMenuOpen,
+}: {
+  th: TFunc;
+  t: TFunc;
+  tms: TFunc;
+  onMenuOpen: () => void;
+}) {
+  return (
+    <>
+      <div className="flex min-w-0 items-center">
+        <Link href="/" className="flex shrink-0 items-center" aria-label={th("homeAriaLabel")}>
+          <Image src="/logo-main.png" alt="WeMD" width={74} height={74} priority />
+        </Link>
+      </div>
+
+      <div className="flex shrink-0 items-center gap-3">
+        <CtaButton
+          action="book"
+          className="inline-flex h-10 shrink-0 items-center whitespace-nowrap rounded-full bg-[#B71919] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#9c1515]"
+        >
+          {t("bookNow")}
+        </CtaButton>
+
+        <LanguageSwitcher className="shrink-0" />
+
+        <button
+          type="button"
+          onClick={onMenuOpen}
+          aria-label={tms("menuAriaLabel")}
+          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-zinc-900 hover:bg-zinc-100"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden>
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="#B71919" strokeWidth="2.2" strokeLinecap="round" />
+          </svg>
+        </button>
+      </div>
     </>
   );
 }

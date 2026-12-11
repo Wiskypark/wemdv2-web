@@ -26,25 +26,25 @@
   "Categories": {
     "face": {
       "label": "面部护理",
-      "shortLabel": "面部护理",
+      "shortLabel": "面部",
       "sectionTitle": "FACE CARE",
       "desc": "一次了解精雕轮廓线条与平衡感的面部护理项目。"
     },
     "body": {
       "label": "身体护理",
-      "shortLabel": "身体护理",
+      "shortLabel": "身体",
       "sectionTitle": "BODY CARE",
       "desc": "基于体质与循环状况，精心塑造理想身体线条。"
     },
     "custom": {
       "label": "重点护理",
-      "shortLabel": "重点护理",
+      "shortLabel": "重点",
       "sectionTitle": "FOCUSED CARE",
       "desc": "根据需求与身体状态，针对所需部位进行重点护理。"
     },
     "skin": {
       "label": "肌肤方案管理",
-      "shortLabel": "肌肤方案",
+      "shortLabel": "皮肤",
       "sectionTitle": "SKIN CARE SOLUTION",
       "desc": "根据肌肤状态与困扰，提供补水、镇定、焕亮及安瓶护理。"
     }
@@ -69,7 +69,7 @@
   },
   "Header": {
     "homeAriaLabel": "返回WeMD首页",
-    "brandLink": "WeMD美学馆",
+    "brandLink": "WeMD",
     "programDetailNote": "各项目详情可在对应页面中查看。"
   },
   "Footer": {

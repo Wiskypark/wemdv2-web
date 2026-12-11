@@ -12,9 +12,9 @@
     "consultShort": "相談する",
     "viewAll": "すべて見る",
     "viewMore": "見に行く",
-    "membership": "メンバーシップ",
+    "membership": "会員券",
     "branchInfo": "店舗案内",
-    "franchiseInquiry": "加盟に関するお問い合わせ",
+    "franchiseInquiry": "加盟",
     "faq": "よくある質問",
     "reviews": "お客様の声",
     "brandStory": "ブランドストーリー",
@@ -26,25 +26,25 @@
   "Categories": {
     "face": {
       "label": "フェイスケア",
-      "shortLabel": "フェイスケア",
+      "shortLabel": "フェイス",
       "sectionTitle": "FACE CARE",
       "desc": "ラインとバランスを丁寧に整えるフェイスプログラムを一度にご確認いただけます。"
     },
     "body": {
       "label": "ボディケア",
-      "shortLabel": "ボディケア",
+      "shortLabel": "ボディ",
       "sectionTitle": "BODY CARE",
       "desc": "コンディションと循環を基盤に、ボディラインをすっきりとデザインします。"
     },
     "custom": {
       "label": "集中ケア",
-      "shortLabel": "集中ケア",
+      "shortLabel": "集中",
       "sectionTitle": "FOCUSED CARE",
       "desc": "目的と体の状態に合わせて、必要な部位を集中的にケアします。"
     },
     "skin": {
       "label": "スキンソリューションケア",
-      "shortLabel": "スキンソリューション",
+      "shortLabel": "スキン",
       "sectionTitle": "SKIN CARE SOLUTION",
       "desc": "肌の状態やお悩みに合わせて、保湿・鎮静・輝き・アンプルケアをご提供します。"
     }
@@ -69,7 +69,7 @@
   },
   "Header": {
     "homeAriaLabel": "WeMD ホームへ移動",
-    "brandLink": "WeMD エステティック",
+    "brandLink": "WeMD",
     "programDetailNote": "プログラムの詳細は各ページでご確認いただけます。"
   },
   "Footer": {

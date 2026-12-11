@@ -73,7 +73,9 @@ export default function MobileDrawer({ open, onClose }: Props) {
   return (
     <>
       {open ? (
-        <div className="md:hidden">
+        // 0-19-2: md:hidden을 떼어, 데스크톱 폭에서 메뉴가 겹칠 때(Header.tsx의 오버플로 감지)도
+        // 같은 드로어를 임시 메뉴로 재사용할 수 있게 함. 평소엔 open 자체가 모바일에서만 true.
+        <div>
           <div className="fixed inset-0 z-[20000] bg-black/35" onClick={onClose} aria-hidden />
 
           <aside
@@ -208,7 +210,10 @@ export default function MobileDrawer({ open, onClose }: Props) {
                 </DrawerLink>
 
                 <div className="px-4 py-2">
-                  <LanguageSwitcher className="w-full rounded-2xl border border-zinc-200 px-4 py-3 text-[15px] font-semibold text-zinc-800 outline-none" />
+                  <LanguageSwitcher
+                    fullWidth
+                    className="flex w-full items-center justify-between rounded-2xl border border-zinc-200 px-4 py-3 text-[15px] font-semibold text-zinc-800 outline-none"
+                  />
                 </div>
               </div>
             </div>

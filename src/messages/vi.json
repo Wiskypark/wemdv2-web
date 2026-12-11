@@ -12,9 +12,9 @@
     "consultShort": "Tư vấn",
     "viewAll": "Xem tất cả",
     "viewMore": "Xem thêm",
-    "membership": "Thẻ hội viên",
-    "branchInfo": "Thông tin chi nhánh",
-    "franchiseInquiry": "Liên hệ nhượng quyền",
+    "membership": "Hội viên",
+    "branchInfo": "Chi nhánh",
+    "franchiseInquiry": "Nhượng quyền",
     "faq": "FAQ",
     "reviews": "Đánh giá khách hàng",
     "brandStory": "Câu chuyện thương hiệu",
@@ -26,25 +26,25 @@
   "Categories": {
     "face": {
       "label": "Chăm sóc mặt",
-      "shortLabel": "Chăm sóc mặt",
+      "shortLabel": "Mặt",
       "sectionTitle": "FACE CARE",
       "desc": "Khám phá ngay các chương trình chăm sóc mặt giúp chỉnh chuẩn đường nét và sự cân đối một cách tinh tế."
     },
     "body": {
       "label": "Chăm sóc body",
-      "shortLabel": "Chăm sóc body",
+      "shortLabel": "Cơ thể",
       "sectionTitle": "BODY CARE",
       "desc": "Thiết kế đường nét cơ thể gọn gàng dựa trên nền tảng thể trạng và tuần hoàn."
     },
     "custom": {
       "label": "Chăm sóc tập trung",
-      "shortLabel": "Chăm sóc tập trung",
+      "shortLabel": "Chuyên sâu",
       "sectionTitle": "FOCUSED CARE",
       "desc": "Tập trung chăm sóc vùng cần thiết theo mục tiêu và thể trạng cơ thể của bạn."
     },
     "skin": {
       "label": "Giải pháp chăm sóc da",
-      "shortLabel": "Giải pháp da",
+      "shortLabel": "Da",
       "sectionTitle": "SKIN CARE SOLUTION",
       "desc": "Cung cấp các liệu trình cấp ẩm, làm dịu, tạo rạng rỡ và dưỡng ampoule phù hợp với tình trạng và nhu cầu da của bạn."
     }
@@ -69,7 +69,7 @@
   },
   "Header": {
     "homeAriaLabel": "Về trang chủ WeMD",
-    "brandLink": "WeMD Aesthetic",
+    "brandLink": "WeMD",
     "programDetailNote": "Bạn có thể xem chi tiết từng chương trình tại trang riêng của mỗi chương trình."
   },
   "Footer": {

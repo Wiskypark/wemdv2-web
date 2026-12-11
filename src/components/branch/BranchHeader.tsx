@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import type { Branch } from "@/config/branches";
 import CtaButton from "@/components/booking/CtaButton";
+import LanguageSwitcher from "@/components/common/LanguageSwitcher";
 import { useCameFromHq } from "./useCameFromHq";
 
 const ACCENT = "#B71919";
@@ -110,6 +111,8 @@ export default function BranchHeader({ branch }: Props) {
               {tc("bookNow")}
             </CtaButton>
 
+            <LanguageSwitcher className="hidden shrink-0 lg:inline-flex" />
+
             <button
               type="button"
               onClick={() => setOpen(true)}
@@ -173,6 +176,11 @@ export default function BranchHeader({ branch }: Props) {
               >
                 {tc("bookNow")}
               </CtaButton>
+
+              <LanguageSwitcher
+                fullWidth
+                className="flex w-full items-center justify-between rounded-2xl border border-zinc-200 px-4 py-3 text-[14px] font-semibold text-zinc-800 outline-none"
+              />
             </div>
           </div>
         </div>

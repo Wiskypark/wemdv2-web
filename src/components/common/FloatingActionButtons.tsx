@@ -2,6 +2,7 @@
 
 import { HelpCircle, MessageCircle, CalendarCheck } from "lucide-react";
 import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 import CtaButton from "@/components/booking/CtaButton";
 import InstagramGlyph from "@/components/common/InstagramGlyph";
 import { cn } from "@/lib/cn";
@@ -16,6 +17,7 @@ const ITEM_CLASS =
 
 export default function FloatingActionButtons() {
   const pathname = usePathname();
+  const t = useTranslations("FloatingButtons");
   // 0-11-2-9: 지점 페이지는 그 지점 전용 하단바/플로팅을 따로 두므로 전역 버튼을 숨긴다.
   if (pathname?.match(/^\/branches\/[^/]+/)) return null;
 
@@ -33,17 +35,17 @@ export default function FloatingActionButtons() {
         className={cn(ITEM_CLASS, "bg-white text-zinc-800 ring-1 ring-black/10")}
       >
         <HelpCircle size={18} className="shrink-0" />
-        <ButtonLabel>FAQ</ButtonLabel>
+        <ButtonLabel>{t("faq")}</ButtonLabel>
       </a>
 
       <CtaButton action="consult" className={cn(ITEM_CLASS, "bg-white text-zinc-800 ring-1 ring-black/10")}>
         <MessageCircle size={18} className="shrink-0" />
-        <ButtonLabel>상담하기</ButtonLabel>
+        <ButtonLabel>{t("consult")}</ButtonLabel>
       </CtaButton>
 
       <CtaButton action="book" className={cn(ITEM_CLASS, "bg-[#B71919] text-white")}>
         <CalendarCheck size={18} className="shrink-0" />
-        <ButtonLabel>예약하기</ButtonLabel>
+        <ButtonLabel>{t("book")}</ButtonLabel>
       </CtaButton>
 
       {/* 0-14-3a, 0-16-3-1: 본사는 계정 1개라 목록 없이 바로 이동, 예약하기 아래 아이콘만(Meta 공식 컬러 glyph) */}
@@ -52,7 +54,7 @@ export default function FloatingActionButtons() {
         target="_blank"
         rel="noopener noreferrer"
         title="Instagram"
-        aria-label="Instagram"
+        aria-label={t("instagramAriaLabel")}
         className="flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-[0_10px_30px_rgba(0,0,0,0.18)] outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 md:h-12 md:w-12"
       >
         <InstagramGlyph size={30} />

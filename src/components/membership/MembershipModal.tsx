@@ -2,6 +2,7 @@
 
 import React, { useEffect } from "react";
 import { MessageCircle } from "lucide-react";
+import { useTranslations } from "next-intl";
 import CtaButton from "@/components/booking/CtaButton";
 
 const ACCENT = "#B71919";
@@ -11,34 +12,20 @@ type Props = {
   onClose: () => void;
 };
 
-const memberships = [
-  {
-    code: "C-50",
-    name: "Classic 50 Membership",
-    price: "500,000원",
-    benefit: null,
-    period: "3개월",
-    tone: "standard",
-  },
-  {
-    code: "P-110",
-    name: "Premium 110 Membership",
-    price: "1,000,000원",
-    benefit: "10% 추가 적립 · 총 110만원 사용 가능",
-    period: "6개월",
-    tone: "premium",
-  },
-  {
-    code: "R-220",
-    name: "Royal 220 Membership",
-    price: "2,000,000원",
-    benefit: "10% 추가 적립 · 총 220만원 사용 가능 · 프리미엄 화장품 증정",
-    period: "12개월",
-    tone: "royal",
-  },
-];
+const TONES = ["standard", "premium", "royal"] as const;
 
 export default function MembershipModal({ open, onClose }: Props) {
+  const t = useTranslations("Membership");
+  const tCommon = useTranslations("Common");
+  const tiers = t.raw("tiers") as {
+    code: string;
+    name: string;
+    price: string;
+    benefit: string | null;
+    period: string;
+  }[];
+  const memberships = tiers.map((m, i) => ({ ...m, tone: TONES[i] }));
+
   useEffect(() => {
     if (!open) return;
 
@@ -63,7 +50,7 @@ export default function MembershipModal({ open, onClose }: Props) {
     <div className="fixed inset-0 z-[99999]">
       <button
         type="button"
-        aria-label="회원권 팝업 닫기"
+        aria-label={t("title")}
         className="absolute inset-0 bg-black/70 backdrop-blur-[2px]"
         onClick={onClose}
       />
@@ -73,7 +60,7 @@ export default function MembershipModal({ open, onClose }: Props) {
           <button
             type="button"
             onClick={onClose}
-            aria-label="닫기"
+            aria-label={tCommon("close")}
             className="
               absolute right-4 top-4 z-10
               inline-flex h-10 w-10 items-center justify-center rounded-full
@@ -90,13 +77,13 @@ export default function MembershipModal({ open, onClose }: Props) {
                 className="text-[13px] font-semibold tracking-[0.34em]"
                 style={{ color: ACCENT }}
               >
-                MEMBERSHIP
+                {t("eyebrow")}
               </div>
               <h2 className="mt-3 text-[28px] font-semibold tracking-tight text-zinc-900 md:text-[44px]">
-                회원권 안내
+                {t("title")}
               </h2>
               <p className="mt-3 text-[14px] leading-relaxed text-zinc-500 md:text-[16px]">
-                WeMD 회원권으로 더 합리적인 프리미엄 케어를 경험해보세요.
+                {t("desc")}
               </p>
             </div>
 
@@ -157,7 +144,7 @@ export default function MembershipModal({ open, onClose }: Props) {
                       {m.benefit ? (
                         <div>
                           <div className="text-[12px] font-semibold tracking-[0.18em] text-zinc-400">
-                            BENEFIT
+                            {t("benefitLabel")}
                           </div>
                           <div className="mt-1 font-semibold text-zinc-900">{m.benefit}</div>
                         </div>
@@ -165,10 +152,10 @@ export default function MembershipModal({ open, onClose }: Props) {
 
                       <div>
                         <div className="text-[12px] font-semibold tracking-[0.18em] text-zinc-400">
-                          PERIOD
+                          {t("periodLabel")}
                         </div>
                         <div className="mt-1 font-semibold text-zinc-900">
-                          사용 기한 {m.period}
+                          {t("periodPrefix")} {m.period}
                         </div>
                       </div>
                     </div>
@@ -178,7 +165,7 @@ export default function MembershipModal({ open, onClose }: Props) {
             </div>
 
             <div className="mt-8 rounded-2xl bg-zinc-50 p-5 text-[13px] leading-relaxed text-zinc-500 ring-1 ring-black/5">
-              회원권은 결제일 기준 사용 기한이 적용됩니다. 자세한 사용 조건은 방문 상담 시 안내드립니다.
+              {t("note")}
             </div>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -192,7 +179,7 @@ export default function MembershipModal({ open, onClose }: Props) {
                 "
                 style={{ backgroundColor: ACCENT }}
               >
-                회원권 상담 예약하기
+                {t("bookCta")}
               </CtaButton>
               <CtaButton
                 action="consult"
@@ -204,7 +191,7 @@ export default function MembershipModal({ open, onClose }: Props) {
                 "
               >
                 <MessageCircle size={18} />
-                카카오톡 상담
+                {tCommon("consultChat")}
               </CtaButton>
             </div>
           </div>

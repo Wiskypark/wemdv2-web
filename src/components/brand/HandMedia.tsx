@@ -1,13 +1,19 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+
 type Props = {
   media?: string[]; // 손 사진/영상. 없으면 회색 "자료 대기" 박스
 };
 
 // 0-15-3, 0-13-2: 손 사진/영상 구역(전체 폭).
 export default function HandMedia({ media = [] }: Props) {
+  const t = useTranslations("HandStory");
+
   if (media.length === 0) {
     return (
       <div className="flex h-[180px] w-full items-center justify-center rounded-[20px] bg-zinc-100 text-[14px] text-zinc-500 md:h-[280px]">
-        자료 대기: 대표원장 손 사진/영상
+        {t("mediaPlaceholder")}
       </div>
     );
   }
@@ -19,7 +25,7 @@ export default function HandMedia({ media = [] }: Props) {
         <img
           key={src}
           src={src}
-          alt={`대표원장 손 ${i + 1}`}
+          alt={`${t("mediaAlt")} ${i + 1}`}
           className="aspect-[4/3] w-full rounded-[20px] object-cover grayscale"
         />
       ))}

@@ -1,0 +1,177 @@
+{
+  "Meta": {
+    "title": "Face Slimming, Body & Skin Care | WeMD Aesthetic",
+    "description": "The official website of WeMD Aesthetic, offering everything from face slimming to body and skin care. Our flagship clinic is just 1 minute from Dunchon-dong Station in Gangdong-gu.",
+    "ogSiteName": "WeMD Aesthetic",
+    "heroTitle": "WeMD Aesthetic Official Website",
+    "heroDesc": "Face slimming, body, and skin care aesthetics. Our flagship clinic is 1 minute from Dunchon-dong Station, Gangdong-gu."
+  },
+  "Common": {
+    "bookNow": "Book Now",
+    "consultChat": "KakaoTalk Consultation",
+    "consultShort": "Consult",
+    "viewAll": "View All",
+    "viewMore": "See More",
+    "membership": "Membership",
+    "branchInfo": "Branch Info",
+    "franchiseInquiry": "Franchise Inquiry",
+    "faq": "FAQ",
+    "reviews": "Customer Reviews",
+    "brandStory": "Brand Story",
+    "home": "Home",
+    "close": "Close",
+    "preparing": "Coming Soon",
+    "wemdAesthetic": "WeMD Aesthetic"
+  },
+  "Categories": {
+    "face": { "label": "Face Care", "shortLabel": "Face Care", "sectionTitle": "FACE CARE", "desc": "Discover face programs that refine your lines and balance with precision, all in one place." },
+    "body": { "label": "Body Care", "shortLabel": "Body Care", "sectionTitle": "BODY CARE", "desc": "We design clean, sculpted body lines based on your condition and circulation." },
+    "custom": { "label": "Focused Care", "shortLabel": "Focused Care", "sectionTitle": "FOCUSED CARE", "desc": "We focus on the areas you need most, tailored to your goals and body condition." },
+    "skin": { "label": "Skin Care Solution", "shortLabel": "Skin Solution", "sectionTitle": "SKIN CARE SOLUTION", "desc": "Hydration, soothing, glow, and ampoule care tailored to your skin's condition and concerns." }
+  },
+  "Programs": {
+    "face-slimming": "Face Slimming Care",
+    "facial-lifting": "Facial Lifting Care",
+    "face-vline": "V-Line Face Care",
+    "face-balance": "Facial Balance Care",
+    "wedding": "Wedding Care",
+    "body-upper": "Upper Body Care",
+    "body-lower": "Lower Body Care",
+    "body-sline": "S-Line Body Care",
+    "round-shoulder": "Round Shoulder Care",
+    "apple-hip": "Apple Hip Care",
+    "runner-recovery": "Post-Run Recovery Care",
+    "golf": "Golf Care",
+    "moisture": "Moisture Boost",
+    "trouble": "Trouble Care",
+    "glow": "Radiance Boost",
+    "ampoule": "Ampoule Boosting"
+  },
+  "Header": {
+    "homeAriaLabel": "Go to WeMD Home",
+    "brandLink": "WeMD Aesthetic",
+    "programDetailNote": "You can find program details on each page."
+  },
+  "Footer": {
+    "companyName": "WeMD IBS Co., Ltd.",
+    "addressLine": "HQ: Room 307, Dunchon Building, 1371 Yangjae-daero, Gangdong-gu, Seoul",
+    "telLabel": "TEL: 02-6959-8989",
+    "copyright": "© 2025 WeMD ibs. All rights reserved.",
+    "privacyPolicy": "Privacy Policy",
+    "termsOfService": "Terms of Service"
+  },
+  "Drawer": {
+    "ariaLabel": "Mobile Menu",
+    "closeAriaLabel": "Close Menu",
+    "openAriaLabel": "Open Menu",
+    "program": "PROGRAM",
+    "info": "INFO",
+    "tagline": "WeMD Aesthetic"
+  },
+  "MobileShell": {
+    "homeAriaLabel": "Home",
+    "menuAriaLabel": "Menu",
+    "bookFab": "Book",
+    "scrollTopAriaLabel": "Scroll to Top"
+  },
+  "FloatingButtons": {
+    "faq": "FAQ",
+    "consult": "Consult",
+    "book": "Book Now",
+    "instagramAriaLabel": "Instagram"
+  },
+  "BrandTitle": {
+    "title": "Brand Story"
+  },
+  "HandStory": {
+    "paragraphs": [
+      ["Beauty begins with hands that are not beautiful."],
+      ["A ballerina's feet are covered in calluses and scars.", "Yet those feet create the most beautiful moments on stage."],
+      ["The hands of WeMD's lead director are much the same.", "Hands that have cradled and worked on countless faces over the years", "have grown rougher, their shape changed with time."],
+      ["We do not hide these hands.", "They are proof of the focus and time devoted to every client."]
+    ],
+    "emphasis": ["hands that are not beautiful", "proof of the focus and time devoted to every client"],
+    "mediaPlaceholder": "Pending: lead director's hand photo/video",
+    "mediaAlt": "Lead director's hands"
+  },
+  "HandWays": [
+    { "title": "We read with our hands first", "body": "Before any treatment, we check the texture, swelling, and tension in the face with our fingertips." },
+    { "title": "We adapt to the face of the day", "body": "Even for the same treatment, we adjust pressure and sequence according to the day's condition." },
+    { "title": "We deliver the same touch, every time", "body": "Our lead director's hand techniques are codified through training, so every WeMD branch provides care to the same standard." }
+  ],
+  "BrandStory": {
+    "missionTitle": "The WeMD Mission",
+    "missionDesc": "Discover WeMD's slogan and brand identity.",
+    "sloganBody": "Putting people first, we expand through technology and culture\nto deliver a total aesthetic experience completed through harmony and rest.",
+    "ciCaption": "WeMD's attention to detail begins with \"invisible precision.\"",
+    "more": "MORE",
+    "closeToggle": "CLOSE",
+    "imageMissing": "Could not find the image path."
+  },
+  "CareApproach": {
+    "eyebrow": "APPROACH",
+    "title": "The WeMD Care Approach"
+  },
+  "ProgramCategories": {
+    "eyebrow": "PROGRAM",
+    "title": "WeMD Care Categories"
+  },
+  "Branches": {
+    "eyebrow": "Branches",
+    "title": "Branch Information",
+    "desc": "Select the nearest WeMD branch for detailed information.",
+    "selectLabel": "Select Branch",
+    "flagship": "FLAGSHIP",
+    "branchTag": "BRANCH",
+    "flagshipBadge": "Flagship",
+    "addressLabel": "Address",
+    "phoneLabel": "Phone",
+    "viewBranch": "View Branch",
+    "selectHint": "Select a branch from the dropdown above",
+    "photoPreparing": "Photo Coming Soon",
+    "branchPreparing": "Branch Coming Soon",
+    "dunchonOption": "Flagship Clinic, Gangdong-gu, Seoul",
+    "jamsilOption": "Jamsil Branch, Songpa-gu, Seoul (Opening Soon)",
+    "yongsanOption": "Hannam Branch, Yongsan-gu, Seoul (Opening Soon)"
+  },
+  "Reviews": {
+    "eyebrow": "Review",
+    "title": "Real Reviews from Our Clients",
+    "desc": "See the changes and satisfaction our clients have experienced with WeMD.",
+    "moreOnNaver": "More Reviews on Naver",
+    "blogReview": "Blog Review",
+    "blogReadMore": "Blog Review · Read Original",
+    "readMore": "…Read More",
+    "prevAriaLabel": "Previous Review",
+    "nextAriaLabel": "Next Review",
+    "branchLabels": { "dunchon": "Dunchon Flagship" }
+  },
+  "Contact": {
+    "eyebrow": "Contact",
+    "title": "Contact Us",
+    "phoneCta": "Call 02-6959-8989",
+    "instagram": "Instagram",
+    "franchiseInquiry": "Training & Franchise Inquiry"
+  },
+  "Membership": {
+    "eyebrow": "MEMBERSHIP",
+    "title": "Membership Plans",
+    "desc": "Experience more affordable, premium care with a WeMD membership.",
+    "periodLabel": "PERIOD",
+    "benefitLabel": "BENEFIT",
+    "periodPrefix": "Valid for",
+    "note": "Membership validity periods are calculated from the date of payment. Detailed terms of use will be provided during an in-person consultation.",
+    "bookCta": "Book a Membership Consultation",
+    "tiers": [
+      { "code": "C-50", "name": "Classic 50 Membership", "price": "₩500,000", "benefit": null, "period": "3 months" },
+      { "code": "P-110", "name": "Premium 110 Membership", "price": "₩1,000,000", "benefit": "Extra 10% credit · Use up to ₩1,100,000 in total", "period": "6 months" },
+      { "code": "R-220", "name": "Royal 220 Membership", "price": "₩2,000,000", "benefit": "Extra 10% credit · Use up to ₩2,200,000 in total · Complimentary premium cosmetics", "period": "12 months" }
+    ]
+  },
+  "BranchPicker": {
+    "consultTitle": "Select a branch for your consultation",
+    "bookTitle": "Select a branch to book",
+    "select": "Select",
+    "openingSoon": "Opening Soon"
+  }
+}

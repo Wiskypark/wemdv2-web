@@ -1,0 +1,177 @@
+{
+  "Meta": {
+    "title": "小顔ケア、ボディ、スキンケア | WeMD エステティック",
+    "description": "小顔ケアからボディ、スキンケアまで、WeMD エステティック公式ホームページ。本店は江東区トゥンチョンドン駅から徒歩1分です。",
+    "ogSiteName": "WeMD エステティック",
+    "heroTitle": "WeMD エステティック公式ホームページ",
+    "heroDesc": "小顔ケア、ボディ、スキンケアのエステティック。本店は江東区トゥンチョンドン駅から徒歩1分です。"
+  },
+  "Common": {
+    "bookNow": "予約する",
+    "consultChat": "カカオトークで相談",
+    "consultShort": "相談する",
+    "viewAll": "すべて見る",
+    "viewMore": "見に行く",
+    "membership": "メンバーシップ",
+    "branchInfo": "店舗案内",
+    "franchiseInquiry": "加盟に関するお問い合わせ",
+    "faq": "よくある質問",
+    "reviews": "お客様の声",
+    "brandStory": "ブランドストーリー",
+    "home": "ホームへ",
+    "close": "閉じる",
+    "preparing": "準備中",
+    "wemdAesthetic": "WeMD エステティック"
+  },
+  "Categories": {
+    "face": { "label": "フェイスケア", "shortLabel": "フェイスケア", "sectionTitle": "FACE CARE", "desc": "ラインとバランスを丁寧に整えるフェイスプログラムを一度にご確認いただけます。" },
+    "body": { "label": "ボディケア", "shortLabel": "ボディケア", "sectionTitle": "BODY CARE", "desc": "コンディションと循環を基盤に、ボディラインをすっきりとデザインします。" },
+    "custom": { "label": "集中ケア", "shortLabel": "集中ケア", "sectionTitle": "FOCUSED CARE", "desc": "目的と体の状態に合わせて、必要な部位を集中的にケアします。" },
+    "skin": { "label": "スキンソリューションケア", "shortLabel": "スキンソリューション", "sectionTitle": "SKIN CARE SOLUTION", "desc": "肌の状態やお悩みに合わせて、保湿・鎮静・輝き・アンプルケアをご提供します。" }
+  },
+  "Programs": {
+    "face-slimming": "小顔ケア",
+    "facial-lifting": "フェイスリフティングケア",
+    "face-vline": "フェイスVラインケア",
+    "face-balance": "フェイスバランスケア",
+    "wedding": "ウェディングケア",
+    "body-upper": "上半身ケア",
+    "body-lower": "下半身ケア",
+    "body-sline": "Sラインケア",
+    "round-shoulder": "ラウンドショルダーケア",
+    "apple-hip": "アップルヒップケア",
+    "runner-recovery": "ランニング後のケア",
+    "golf": "ゴルフケア",
+    "moisture": "水分チャージ",
+    "trouble": "トラブルケア",
+    "glow": "輝きチャージ",
+    "ampoule": "アンプルブースティング"
+  },
+  "Header": {
+    "homeAriaLabel": "WeMD ホームへ移動",
+    "brandLink": "WeMD エステティック",
+    "programDetailNote": "プログラムの詳細は各ページでご確認いただけます。"
+  },
+  "Footer": {
+    "companyName": "WeMD ibs 株式会社",
+    "addressLine": "本社 ソウル特別市江東区ヤンジェデロ1371、トゥンチョンビル307号",
+    "telLabel": "TEL: 02-6959-8989",
+    "copyright": "© 2025 WeMD ibs. All rights reserved.",
+    "privacyPolicy": "プライバシーポリシー",
+    "termsOfService": "利用規約"
+  },
+  "Drawer": {
+    "ariaLabel": "モバイルメニュー",
+    "closeAriaLabel": "メニューを閉じる",
+    "openAriaLabel": "メニューを開く",
+    "program": "PROGRAM",
+    "info": "INFO",
+    "tagline": "WeMD Aesthetic"
+  },
+  "MobileShell": {
+    "homeAriaLabel": "ホームへ",
+    "menuAriaLabel": "メニュー",
+    "bookFab": "予約",
+    "scrollTopAriaLabel": "トップへ戻る"
+  },
+  "FloatingButtons": {
+    "faq": "よくある質問",
+    "consult": "相談する",
+    "book": "予約する",
+    "instagramAriaLabel": "Instagram"
+  },
+  "BrandTitle": {
+    "title": "Brand Story"
+  },
+  "HandStory": {
+    "paragraphs": [
+      ["美しさは、美しくない手から始まります。"],
+      ["バレリーナの足は、たこや傷跡でいっぱいです。", "その足が、舞台の上で最も美しい瞬間を生み出すのです。"],
+      ["WeMD代表院長の手も、同じです。", "長い時間、お客様の顔を包み込み、揉みほぐしてきた手は", "節が太くなり、形が変わりました。"],
+      ["私たちは、この手を隠しません。", "お客様のために積み重ねてきた集中と時間の証だからです。"]
+    ],
+    "emphasis": ["美しくない手", "お客様のために積み重ねてきた集中と時間の証"],
+    "mediaPlaceholder": "資料準備中：代表院長の手の写真/映像",
+    "mediaAlt": "代表院長の手"
+  },
+  "HandWays": [
+    { "title": "まず手で読み取ります", "body": "ケアの前に、指先で顔のきめ・むくみ・緊張している部分を確認します。" },
+    { "title": "その日の顔に合わせます", "body": "同じケアでも、その日の状態に応じて圧と順序を変えます。" },
+    { "title": "同じ手技をお届けします", "body": "代表院長の手技を教育として体系化し、WeMDのすべての店舗が同じ基準でケアを行います。" }
+  ],
+  "BrandStory": {
+    "missionTitle": "WeMDのミッション",
+    "missionDesc": "WeMDのスローガン、ブランドアイデンティティについてご紹介します。",
+    "sloganBody": "人を中心に据え、技術と文化で広がりながら\n調和と癒しで完成するトータルエステティック体験をご提供します。",
+    "ciCaption": "WeMDのディテールは「見えない精緻さ」から始まります。",
+    "more": "MORE",
+    "closeToggle": "CLOSE",
+    "imageMissing": "画像のパスが見つかりませんでした。"
+  },
+  "CareApproach": {
+    "eyebrow": "APPROACH",
+    "title": "WeMDのケア方式"
+  },
+  "ProgramCategories": {
+    "eyebrow": "PROGRAM",
+    "title": "WeMDのケアカテゴリー"
+  },
+  "Branches": {
+    "eyebrow": "Branches",
+    "title": "店舗案内",
+    "desc": "お近くのWeMD店舗を選んで、詳しい案内をご確認ください。",
+    "selectLabel": "店舗を選択",
+    "flagship": "FLAGSHIP",
+    "branchTag": "BRANCH",
+    "flagshipBadge": "本店",
+    "addressLabel": "住所",
+    "phoneLabel": "電話",
+    "viewBranch": "店舗を見る",
+    "selectHint": "上のドロップダウンから店舗を選択してください",
+    "photoPreparing": "写真準備中",
+    "branchPreparing": "店舗準備中",
+    "dunchonOption": "ソウル江東区 本店",
+    "jamsilOption": "ソウル松坡区 チャムシル店（準備中）",
+    "yongsanOption": "ソウル龍山区 ハンナム店（準備中）"
+  },
+  "Reviews": {
+    "eyebrow": "Review",
+    "title": "お客様のリアルレビュー",
+    "desc": "WeMDで体験した変化と満足度をご確認ください。",
+    "moreOnNaver": "Naverレビューをもっと見る",
+    "blogReview": "ブログレビュー",
+    "blogReadMore": "ブログレビュー・原文を見る",
+    "readMore": "…続きを見る",
+    "prevAriaLabel": "前のレビュー",
+    "nextAriaLabel": "次のレビュー",
+    "branchLabels": { "dunchon": "トゥンチョン本店" }
+  },
+  "Contact": {
+    "eyebrow": "Contact",
+    "title": "お問い合わせ",
+    "phoneCta": "電話 02-6959-8989",
+    "instagram": "インスタグラム",
+    "franchiseInquiry": "教育・加盟に関するお問い合わせ"
+  },
+  "Membership": {
+    "eyebrow": "MEMBERSHIP",
+    "title": "メンバーシップ案内",
+    "desc": "WeMDメンバーシップで、よりお得なプレミアムケアをご体験ください。",
+    "periodLabel": "PERIOD",
+    "benefitLabel": "BENEFIT",
+    "periodPrefix": "利用期限",
+    "note": "メンバーシップは決済日を基準に利用期限が適用されます。詳しいご利用条件はご来店時のカウンセリングにてご案内いたします。",
+    "bookCta": "メンバーシップ相談を予約する",
+    "tiers": [
+      { "code": "C-50", "name": "Classic 50 Membership", "price": "500,000ウォン", "benefit": null, "period": "3ヶ月" },
+      { "code": "P-110", "name": "Premium 110 Membership", "price": "1,000,000ウォン", "benefit": "10%追加チャージ・合計110万ウォンまでご利用可能", "period": "6ヶ月" },
+      { "code": "R-220", "name": "Royal 220 Membership", "price": "2,000,000ウォン", "benefit": "10%追加チャージ・合計220万ウォンまでご利用可能・プレミアム化粧品プレゼント", "period": "12ヶ月" }
+    ]
+  },
+  "BranchPicker": {
+    "consultTitle": "ご相談される店舗を選択してください",
+    "bookTitle": "ご予約される店舗を選択してください",
+    "select": "選択",
+    "openingSoon": "オープン予定"
+  }
+}

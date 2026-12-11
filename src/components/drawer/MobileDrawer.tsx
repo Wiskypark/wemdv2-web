@@ -3,8 +3,10 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { DRAWER_INFO_LINKS, DRAWER_ROUTES } from "./drawerData";
+import { useTranslations } from "next-intl";
+import { getDrawerInfoLinks, getDrawerRoutes } from "./drawerData";
 import MembershipModal from "@/components/membership/MembershipModal";
+import LanguageSwitcher from "@/components/common/LanguageSwitcher";
 
 const ACCENT = "#B71919";
 
@@ -22,10 +24,14 @@ type SectionKey = "face" | "body" | "custom" | "skin" | null;
 
 export default function MobileDrawer({ open, onClose }: Props) {
   const pathname = usePathname();
-  console.log(DRAWER_ROUTES);
-console.log(DRAWER_ROUTES.skin);
+  const t = useTranslations("Common");
+  const td = useTranslations("Drawer");
+  const tp = useTranslations("Programs");
+  const tc = useTranslations("Categories");
+  const DRAWER_ROUTES = useMemo(() => getDrawerRoutes(tp), [tp]);
+  const DRAWER_INFO_LINKS = useMemo(() => getDrawerInfoLinks(t, tc), [t, tc]);
   const [membershipOpen, setMembershipOpen] = useState(false);
-  
+
 
   const defaultOpenSection: SectionKey = useMemo(() => {
     if (!pathname) return null;
@@ -80,12 +86,12 @@ console.log(DRAWER_ROUTES.skin);
             "
             role="dialog"
             aria-modal="true"
-            aria-label="모바일 메뉴"
+            aria-label={td("ariaLabel")}
           >
             <button
               type="button"
               onClick={onClose}
-              aria-label="메뉴 닫기"
+              aria-label={td("closeAriaLabel")}
               className="absolute z-[10] text-[30px] leading-none hover:opacity-70 active:opacity-60"
               style={{
                 right: "calc(2.25rem + 10px)",
@@ -100,7 +106,7 @@ console.log(DRAWER_ROUTES.skin);
   className="flex-1 overflow-y-auto px-6"
   style={{ paddingTop: "calc(env(safe-area-inset-top) + 90px)" }}
 >
-              <div className="text-[13px] font-medium tracking-[0.18em] text-zinc-500">WeMD Aesthetic</div>
+              <div className="text-[13px] font-medium tracking-[0.18em] text-zinc-500">{td("tagline")}</div>
 
               <div className="mt-3">
                 <DrawerLink href={DRAWER_INFO_LINKS.reviews.href} onClick={onClose}>
@@ -110,10 +116,10 @@ console.log(DRAWER_ROUTES.skin);
 
               <div className="mt-6 h-px w-full bg-zinc-100" />
 
-              <div className="mt-6 text-[13px] font-semibold tracking-[0.22em] text-zinc-400">PROGRAM</div>
+              <div className="mt-6 text-[13px] font-semibold tracking-[0.22em] text-zinc-400">{td("program")}</div>
 
               <div className="mt-3 space-y-2">
-                <DrawerAccordion title="얼굴 관리" open={openSection === "face"} onToggle={() => toggleSection("face")} />
+                <DrawerAccordion title={tc("face.label")} open={openSection === "face"} onToggle={() => toggleSection("face")} />
                 {openSection === "face" ? (
                   <div className="ml-1 space-y-1">
                     {DRAWER_ROUTES.face.items.map((it) => (
@@ -124,7 +130,7 @@ console.log(DRAWER_ROUTES.skin);
                   </div>
                 ) : null}
 
-                <DrawerAccordion title="바디 관리" open={openSection === "body"} onToggle={() => toggleSection("body")} />
+                <DrawerAccordion title={tc("body.label")} open={openSection === "body"} onToggle={() => toggleSection("body")} />
                 {openSection === "body" ? (
                   <div className="ml-1 space-y-1">
                     {DRAWER_ROUTES.body.items.map((it) => (
@@ -135,7 +141,7 @@ console.log(DRAWER_ROUTES.skin);
                   </div>
                 ) : null}
 
-                <DrawerAccordion title="집중 관리" open={openSection === "custom"} onToggle={() => toggleSection("custom")} />
+                <DrawerAccordion title={tc("custom.label")} open={openSection === "custom"} onToggle={() => toggleSection("custom")} />
                 {openSection === "custom" ? (
                   <div className="ml-1 space-y-1">
                     {DRAWER_ROUTES.custom.items.map((it) => (
@@ -147,7 +153,7 @@ console.log(DRAWER_ROUTES.skin);
                 ) : null}
 
                 <DrawerAccordion
-  title="스킨 솔루션 관리"
+  title={tc("skin.label")}
   open={openSection === "skin"}
   onToggle={() => toggleSection("skin")}
 />
@@ -171,7 +177,7 @@ console.log(DRAWER_ROUTES.skin);
 
               <div className="mt-7 h-px w-full bg-zinc-100" />
 
-              <div className="mt-7 text-[13px] font-semibold tracking-[0.22em] text-zinc-400">INFO</div>
+              <div className="mt-7 text-[13px] font-semibold tracking-[0.22em] text-zinc-400">{td("info")}</div>
 
               <div className="mt-3 space-y-2">
                 <button
@@ -188,7 +194,7 @@ console.log(DRAWER_ROUTES.skin);
                     hover:bg-zinc-50 active:bg-zinc-100
                   "
                 >
-                  <span>회원권</span>
+                  <span>{t("membership")}</span>
                   <span className="text-zinc-300" aria-hidden>
                     →
                   </span>
@@ -200,11 +206,15 @@ console.log(DRAWER_ROUTES.skin);
                 <DrawerLink href={DRAWER_INFO_LINKS.franchise.href} onClick={onClose}>
                   {DRAWER_INFO_LINKS.franchise.label}
                 </DrawerLink>
+
+                <div className="px-4 py-2">
+                  <LanguageSwitcher className="w-full rounded-2xl border border-zinc-200 px-4 py-3 text-[15px] font-semibold text-zinc-800 outline-none" />
+                </div>
               </div>
             </div>
 
             <div className="mt-auto px-6 pb-6" style={{ paddingBottom: "calc(env(safe-area-inset-bottom) + 18px)" }}>
-              <div className="text-center text-[12px] text-zinc-400">WeMD Aesthetic</div>
+              <div className="text-center text-[12px] text-zinc-400">{td("tagline")}</div>
             </div>
           </aside>
         </div>

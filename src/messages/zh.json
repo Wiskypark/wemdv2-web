@@ -1,0 +1,177 @@
+{
+  "Meta": {
+    "title": "小颜护理、身体、肌肤管理 | WeMD美学馆",
+    "description": "从小颜护理到身体、肌肤管理，WeMD美学馆官方网站。总店距江东区芚村洞站仅1分钟。",
+    "ogSiteName": "WeMD美学馆",
+    "heroTitle": "WeMD美学馆官方网站",
+    "heroDesc": "小颜护理、身体、肌肤管理美学馆。总店距江东区芚村洞站1分钟。"
+  },
+  "Common": {
+    "bookNow": "立即预约",
+    "consultChat": "KakaoTalk咨询",
+    "consultShort": "咨询",
+    "viewAll": "查看全部",
+    "viewMore": "前往查看",
+    "membership": "会员卡",
+    "branchInfo": "门店介绍",
+    "franchiseInquiry": "加盟咨询",
+    "faq": "常见问题",
+    "reviews": "顾客评价",
+    "brandStory": "品牌故事",
+    "home": "返回首页",
+    "close": "关闭",
+    "preparing": "筹备中",
+    "wemdAesthetic": "WeMD美学馆"
+  },
+  "Categories": {
+    "face": { "label": "面部护理", "shortLabel": "面部护理", "sectionTitle": "FACE CARE", "desc": "一次了解精雕轮廓线条与平衡感的面部护理项目。" },
+    "body": { "label": "身体护理", "shortLabel": "身体护理", "sectionTitle": "BODY CARE", "desc": "基于体质与循环状况，精心塑造理想身体线条。" },
+    "custom": { "label": "重点护理", "shortLabel": "重点护理", "sectionTitle": "FOCUSED CARE", "desc": "根据需求与身体状态，针对所需部位进行重点护理。" },
+    "skin": { "label": "肌肤方案管理", "shortLabel": "肌肤方案", "sectionTitle": "SKIN CARE SOLUTION", "desc": "根据肌肤状态与困扰，提供补水、镇定、焕亮及安瓶护理。" }
+  },
+  "Programs": {
+    "face-slimming": "小颜护理",
+    "facial-lifting": "面部提升护理",
+    "face-vline": "V脸塑形护理",
+    "face-balance": "面部均衡护理",
+    "wedding": "婚礼护理",
+    "body-upper": "上半身护理",
+    "body-lower": "下半身护理",
+    "body-sline": "S曲线护理",
+    "round-shoulder": "圆肩改善护理",
+    "apple-hip": "蜜桃臀护理",
+    "runner-recovery": "跑步后修复护理",
+    "golf": "高尔夫护理",
+    "moisture": "补水护理",
+    "trouble": "问题肌护理",
+    "glow": "焕亮护理",
+    "ampoule": "安瓶强化护理"
+  },
+  "Header": {
+    "homeAriaLabel": "返回WeMD首页",
+    "brandLink": "WeMD美学馆",
+    "programDetailNote": "各项目详情可在对应页面中查看。"
+  },
+  "Footer": {
+    "companyName": "WeMD IBS株式会社",
+    "addressLine": "总部 首尔特别市江东区良才大路1371号，芚村大厦307室",
+    "telLabel": "电话：02-6959-8989",
+    "copyright": "© 2025 WeMD ibs. All rights reserved.",
+    "privacyPolicy": "隐私政策",
+    "termsOfService": "使用条款"
+  },
+  "Drawer": {
+    "ariaLabel": "移动端菜单",
+    "closeAriaLabel": "关闭菜单",
+    "openAriaLabel": "打开菜单",
+    "program": "项目",
+    "info": "信息",
+    "tagline": "WeMD Aesthetic"
+  },
+  "MobileShell": {
+    "homeAriaLabel": "返回首页",
+    "menuAriaLabel": "菜单",
+    "bookFab": "预约",
+    "scrollTopAriaLabel": "回到顶部"
+  },
+  "FloatingButtons": {
+    "faq": "常见问题",
+    "consult": "咨询",
+    "book": "立即预约",
+    "instagramAriaLabel": "Instagram"
+  },
+  "BrandTitle": {
+    "title": "品牌故事"
+  },
+  "HandStory": {
+    "paragraphs": [
+      ["美丽，始于一双并不美丽的手。"],
+      ["芭蕾舞者的双脚布满老茧与伤痕。", "正是这双脚，造就了舞台上最美的瞬间。"],
+      ["WeMD院长的双手亦是如此。", "长年用双手抚触、舒缓顾客的脸庞，", "指节变粗，形态也随之改变。"],
+      ["我们不会隐藏这双手。", "因为它是为顾客倾注专注与时间的证明。"]
+    ],
+    "emphasis": ["并不美丽的手", "为顾客倾注专注与时间的证明"],
+    "mediaPlaceholder": "素材待补充：院长双手照片/视频",
+    "mediaAlt": "院长的手"
+  },
+  "HandWays": [
+    { "title": "先用手感知", "body": "护理之前，先用指尖确认面部的纹理、浮肿与紧绷部位。" },
+    { "title": "因人而异，因日而变", "body": "即便是相同护理，也会根据当天的状态调整力度与顺序。" },
+    { "title": "传递同样的手感", "body": "将院长的手部技术整理为系统培训，让WeMD每一家门店都以同一标准进行护理。" }
+  ],
+  "BrandStory": {
+    "missionTitle": "WeMD的使命",
+    "missionDesc": "讲述WeMD的品牌理念与核心价值。",
+    "sloganBody": "以人为本，以技术与文化不断延伸，\n用和谐与放松，呈现完整的美学体验。",
+    "ciCaption": "WeMD的细节，始于\"看不见的精致\"。",
+    "more": "更多",
+    "closeToggle": "收起",
+    "imageMissing": "未能找到图片路径。"
+  },
+  "CareApproach": {
+    "eyebrow": "APPROACH",
+    "title": "WeMD护理方式"
+  },
+  "ProgramCategories": {
+    "eyebrow": "PROGRAM",
+    "title": "WeMD护理分类"
+  },
+  "Branches": {
+    "eyebrow": "Branches",
+    "title": "门店介绍",
+    "desc": "选择离您最近的WeMD门店，查看详细信息。",
+    "selectLabel": "选择门店",
+    "flagship": "旗舰店",
+    "branchTag": "门店",
+    "flagshipBadge": "总店",
+    "addressLabel": "地址",
+    "phoneLabel": "电话",
+    "viewBranch": "查看门店",
+    "selectHint": "请在上方下拉菜单中选择门店",
+    "photoPreparing": "照片准备中",
+    "branchPreparing": "门店筹备中",
+    "dunchonOption": "首尔江东区总店",
+    "jamsilOption": "首尔松坡区蚕室店（筹备中）",
+    "yongsanOption": "首尔龙山区汉南店（筹备中）"
+  },
+  "Reviews": {
+    "eyebrow": "Review",
+    "title": "顾客真实评价",
+    "desc": "一起来看看在WeMD体验到的变化与满意度。",
+    "moreOnNaver": "查看更多Naver评价",
+    "blogReview": "博客评价",
+    "blogReadMore": "博客评价 · 查看原文",
+    "readMore": "……查看更多",
+    "prevAriaLabel": "上一条评价",
+    "nextAriaLabel": "下一条评价",
+    "branchLabels": { "dunchon": "芚村总店" }
+  },
+  "Contact": {
+    "eyebrow": "Contact",
+    "title": "咨询",
+    "phoneCta": "电话 02-6959-8989",
+    "instagram": "Instagram",
+    "franchiseInquiry": "培训·加盟咨询"
+  },
+  "Membership": {
+    "eyebrow": "MEMBERSHIP",
+    "title": "会员卡介绍",
+    "desc": "通过WeMD会员卡，体验更超值的高端护理。",
+    "periodLabel": "有效期",
+    "benefitLabel": "权益",
+    "periodPrefix": "使用期限",
+    "note": "会员卡的使用期限以付款日为准计算。详细使用条件将于到店咨询时为您说明。",
+    "bookCta": "预约会员卡咨询",
+    "tiers": [
+      { "code": "C-50", "name": "Classic 50 会员卡", "price": "500,000韩元", "benefit": null, "period": "3个月" },
+      { "code": "P-110", "name": "Premium 110 会员卡", "price": "1,000,000韩元", "benefit": "额外赠送10% · 共可使用110万韩元", "period": "6个月" },
+      { "code": "R-220", "name": "Royal 220 会员卡", "price": "2,000,000韩元", "benefit": "额外赠送10% · 共可使用220万韩元 · 赠送高端化妆品", "period": "12个月" }
+    ]
+  },
+  "BranchPicker": {
+    "consultTitle": "请选择要咨询的门店",
+    "bookTitle": "请选择要预约的门店",
+    "select": "选择",
+    "openingSoon": "即将开业"
+  }
+}

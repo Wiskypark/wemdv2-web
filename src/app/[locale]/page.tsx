@@ -2,6 +2,7 @@
 
 import React from "react";
 
+import { useTranslations } from "next-intl";
 import Header from "@/components/header/Header";
 import BrandTitleHeader from "@/components/brand/BrandTitleHeader";
 import HandCopy from "@/components/brand/HandCopy";
@@ -19,6 +20,8 @@ import { BOOKING_URL } from "@/config/nav";
 const HEADER_H = 78;
 
 export default function HomePage() {
+  const t = useTranslations("Meta");
+
   return (
     <>
       {/* Mobile UI (상단바/햄버거/드로어/FAB/TOP) */}
@@ -70,8 +73,8 @@ export default function HomePage() {
               md:pt-[78px]
             "
           >
-            <h1 className="sr-only">위엠디 에스테틱 공식 홈페이지</h1>
-            <p className="sr-only">작은얼굴관리, 바디, 스킨 관리 에스테틱. 본점은 강동구 둔촌동역 1분.</p>
+            <h1 className="sr-only">{t("heroTitle")}</h1>
+            <p className="sr-only">{t("heroDesc")}</p>
           </div>
         </section>
 

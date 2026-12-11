@@ -2,6 +2,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import SectionTitle from "@/components/common/SectionTitle";
 
 const ACCENT = "#AD161B";
@@ -9,6 +10,7 @@ const ACCENT = "#AD161B";
 type Frame = { src: string; alt: string; label: string };
 
 export default function BrandStorySection() {
+  const t = useTranslations("BrandStory");
   const frames: Frame[] = useMemo(
     () => [
       { src: "/brand/bi-step.svg", alt: "WeMD CI Guide", label: "CI GUIDE" },
@@ -105,8 +107,8 @@ export default function BrandStorySection() {
           {/* 새 타이틀 규격 (모바일 left / 데스크탑 center) */}
           <div className="mb-16">
             <SectionTitle
-              ko="위엠디(WeMD)의 미션"
-              desc="WeMD의 슬로건, 브랜드 아이덴티티를 이야기합니다."
+              ko={t("missionTitle")}
+              desc={t("missionDesc")}
               align="center"
               accent={ACCENT}
             />
@@ -128,9 +130,12 @@ export default function BrandStorySection() {
                 </h3>
 
                 <p className="mt-6 max-w-[46ch] text-[15px] leading-relaxed text-zinc-600 md:text-[16px]">
-                  사람을 중심에 두고 기술과 문화로 확장하며
-                  <br />
-                  조화와 쉼으로 완성하는 토탈 에스테틱 경험을 제공합니다.
+                  {t("sloganBody").split("\n").map((line, i) => (
+                    <React.Fragment key={i}>
+                      {i > 0 ? <br /> : null}
+                      {line}
+                    </React.Fragment>
+                  ))}
                 </p>
 
                 <div className="mt-auto pt-10">
@@ -194,7 +199,7 @@ export default function BrandStorySection() {
                           />
                         ) : (
                           <div className="flex h-full w-full items-center justify-center px-6 text-center text-[13px] leading-relaxed text-zinc-400">
-                            이미지 경로를 찾지 못했어요.
+                            {t("imageMissing")}
                             <br />
                             <span className="font-medium text-zinc-500">{f.src}</span>
                           </div>
@@ -218,7 +223,7 @@ export default function BrandStorySection() {
                 </div>
 
                 <div className="relative z-10 mt-4 max-w-[46ch] text-[15px] leading-relaxed text-zinc-600 md:text-[16px]">
-                  위엠디(WeMD)의 디테일은 “보이지 않는 정교함”에서 시작합니다.
+                  {t("ciCaption")}
                 </div>
               </div>
             </div>
@@ -264,6 +269,7 @@ export default function BrandStorySection() {
 }
 
 function MobileBrandStack() {
+  const t = useTranslations("BrandStory");
   const [showCi, setShowCi] = useState(false);
 
   const ciImages = useMemo(() => ["/brand/bi-step.svg", "/brand/logo-signature.svg"], []);
@@ -292,8 +298,8 @@ function MobileBrandStack() {
           <div className="mx-auto max-w-[520px]">
             {/* 새 타이틀 규격 */}
             <SectionTitle
-              ko="위엠디(WeMD)의 미션"
-              desc="WeMD의 슬로건, 브랜드 아이덴티티를 이야기합니다."
+              ko={t("missionTitle")}
+              desc={t("missionDesc")}
               align="left"
               accent={ACCENT}
             />
@@ -312,9 +318,12 @@ function MobileBrandStack() {
               </div>
 
               <p className="mt-4 text-[15px] leading-relaxed text-zinc-600">
-                사람을 중심에 두고 기술과 문화로 확장하며
-                <br />
-                조화와 쉼으로 완성하는 토탈 에스테틱 경험을 제공합니다.
+                {t("sloganBody").split("\n").map((line, i) => (
+                  <React.Fragment key={i}>
+                    {i > 0 ? <br /> : null}
+                    {line}
+                  </React.Fragment>
+                ))}
               </p>
 
               <div className="mt-6 flex flex-wrap gap-2">
@@ -342,7 +351,7 @@ function MobileBrandStack() {
                   active:opacity-70
                 "
               >
-                <span className="relative z-10">{showCi ? "CLOSE" : "MORE"}</span>
+                <span className="relative z-10">{showCi ? t("closeToggle") : t("more")}</span>
                 <span
                   aria-hidden
                   className="

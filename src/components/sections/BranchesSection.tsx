@@ -2,18 +2,22 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { BRANCHES } from "@/config/branches";
 
 const ACCENT = "#B71919";
 
 export default function BranchesSection() {
+  const t = useTranslations("Branches");
+  const tCommon = useTranslations("Common");
+
   const mobileOptions = useMemo(
     () => [
-      { slug: "dunchon", label: "서울 강동구 본점", enabled: true },
-      { slug: "jamsil", label: "서울 송파구 잠실점(준비중)", enabled: false },
-      { slug: "yongsan", label: "서울 용산구 한남점(준비중)", enabled: false },
+      { slug: "dunchon", label: t("dunchonOption"), enabled: true },
+      { slug: "jamsil", label: t("jamsilOption"), enabled: false },
+      { slug: "yongsan", label: t("yongsanOption"), enabled: false },
     ],
-    []
+    [t]
   );
 
   const [selectedSlug, setSelectedSlug] = useState<string>("dunchon");
@@ -41,28 +45,28 @@ export default function BranchesSection() {
                   className="font-['Pretendard'] font-bold text-[30px] leading-[36px]"
                   style={{ color: ACCENT }}
                 >
-                  Branches
+                  {t("eyebrow")}
                 </div>
 
                 <div
                   className="mt-2 font-['Pretendard'] font-light text-[20px] leading-[24px]"
                   style={{ color: "#404040" }}
                 >
-                  지점 안내
+                  {t("title")}
                 </div>
 
                 <div
                   className="mt-2 font-['Pretendard'] font-light text-[18px] leading-[18px]"
                   style={{ color: "#9A9A9A" }}
                 >
-                  가까운 WeMD 지점을 선택해 자세한 안내를 확인하세요.
+                  {t("desc")}
                 </div>
               </div>
 
               {/* 드롭다운 */}
               <div className="mt-6">
                 <label className="sr-only" htmlFor="branchSelect">
-                  지점 선택
+                  {t("selectLabel")}
                 </label>
 
                 <div className="relative">
@@ -119,35 +123,35 @@ export default function BranchesSection() {
                               : "text-[12px] font-semibold tracking-[0.22em] text-zinc-400"
                           }
                         >
-                          {isFlagship ? "FLAGSHIP" : "BRANCH"}
+                          {isFlagship ? t("flagship") : t("branchTag")}
                         </div>
 
                         {isFlagship ? (
                           <span className="rounded-full bg-[#B90E0A]/10 px-3 py-1 text-[12px] font-semibold text-[#B90E0A]">
-                            본점
+                            {t("flagshipBadge")}
                           </span>
                         ) : null}
                       </>
                     ) : (
                       <span className="rounded-full bg-zinc-100 px-3 py-1 text-[12px] font-semibold text-zinc-500">
-                        준비중
+                        {tCommon("preparing")}
                       </span>
                     )}
                   </div>
 
                   <div className="mt-3 text-[20px] font-semibold tracking-tight text-zinc-900">
-                    {selected.branch?.name ?? "지점 준비중"}
+                    {selected.branch?.name ?? t("branchPreparing")}
                   </div>
 
                   <div className="mt-5 space-y-3 text-[14px] leading-relaxed">
                     <InfoRowMobile
-                      label="주소"
-                      value={selected.branch?.address ?? "준비중"}
+                      label={t("addressLabel")}
+                      value={selected.branch?.address ?? tCommon("preparing")}
                       disabled={!isReady}
                     />
                     <InfoRowMobile
-                      label="전화"
-                      value={selected.branch?.phone ?? "준비중"}
+                      label={t("phoneLabel")}
+                      value={selected.branch?.phone ?? tCommon("preparing")}
                       disabled={!isReady}
                     />
                   </div>
@@ -163,7 +167,7 @@ export default function BranchesSection() {
                           transition active:scale-[0.99]
                         "
                       >
-                        지점 보기
+                        {t("viewBranch")}
                       </Link>
                     ) : (
                       <button
@@ -176,14 +180,14 @@ export default function BranchesSection() {
                           cursor-not-allowed
                         "
                       >
-                        준비중
+                        {tCommon("preparing")}
                       </button>
                     )}
                   </div>
                 </div>
 
                 <div className="mt-3 text-center text-[12px] text-zinc-400">
-                  위 드롭다운에서 지점을 선택하세요
+                  {t("selectHint")}
                 </div>
               </div>
             </div>
@@ -207,14 +211,14 @@ export default function BranchesSection() {
               className="mt-2 font-['Pretendard'] font-light text-[30px] leading-[36px]"
               style={{ color: "#404040" }}
             >
-              지점 안내
+              {t("title")}
             </div>
 
             <div
               className="mt-2 font-['Pretendard'] font-light text-[20px] leading-[24px]"
               style={{ color: "#9A9A9A" }}
             >
-              가까운 WeMD 지점을 선택해 자세한 안내를 확인하세요.
+              {t("desc")}
             </div>
           </div>
 
@@ -230,10 +234,10 @@ export default function BranchesSection() {
                   <div className="-mx-7 -mt-7 mb-5 aspect-[16/9] overflow-hidden rounded-t-3xl bg-zinc-100">
                     {thumb ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={thumb} alt={`${b.name} 사진`} className="h-full w-full object-cover" />
+                      <img src={thumb} alt={b.name} className="h-full w-full object-cover" />
                     ) : (
                       <div className="flex h-full w-full items-center justify-center text-[12px] text-zinc-400">
-                        사진 준비중
+                        {t("photoPreparing")}
                       </div>
                     )}
                   </div>
@@ -246,12 +250,12 @@ export default function BranchesSection() {
                           : "text-[12px] font-semibold tracking-[0.22em] text-zinc-400"
                       }
                     >
-                      {isFlagship ? "FLAGSHIP" : "BRANCH"}
+                      {isFlagship ? t("flagship") : t("branchTag")}
                     </div>
 
                     {isFlagship && (
                       <span className="rounded-full border border-[#B90E0A]/20 px-3 py-1 text-[12px] font-semibold text-[#B90E0A]">
-                        본점
+                        {t("flagshipBadge")}
                       </span>
                     )}
                   </div>
@@ -262,12 +266,12 @@ export default function BranchesSection() {
 
                   <div className="mt-6 space-y-2 text-[13px] leading-relaxed text-zinc-600">
                     <div className="line-clamp-2">
-                      <span className="text-zinc-400">주소</span>{" "}
-                      <span className="text-zinc-700">{b.address || "준비중"}</span>
+                      <span className="text-zinc-400">{t("addressLabel")}</span>{" "}
+                      <span className="text-zinc-700">{b.address || tCommon("preparing")}</span>
                     </div>
                     <div>
-                      <span className="text-zinc-400">전화</span>{" "}
-                      <span className="text-zinc-700">{b.phone || "준비중"}</span>
+                      <span className="text-zinc-400">{t("phoneLabel")}</span>{" "}
+                      <span className="text-zinc-700">{b.phone || tCommon("preparing")}</span>
                     </div>
                   </div>
 
@@ -280,13 +284,13 @@ export default function BranchesSection() {
                   >
                     {isReady ? (
                       <>
-                        지점 보기
+                        {t("viewBranch")}
                         <span aria-hidden className="transition group-hover:translate-x-[2px]">
                           →
                         </span>
                       </>
                     ) : (
-                      "준비중"
+                      tCommon("preparing")
                     )}
                   </div>
                 </>

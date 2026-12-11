@@ -2,6 +2,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
 import MobileDrawer from "@/components/drawer/MobileDrawer";
 import CtaButton from "@/components/booking/CtaButton";
 
@@ -24,6 +25,7 @@ export default function MobileShell({
   topAfter = 520,
   showReviewsLink,
 }: Props) {
+  const t = useTranslations("MobileShell");
   // (현재 파일에서는 안 쓰지만, props로 받는 건 의미 있음)
   void showReviewsLink;
   void bookingUrl; // 0-11-3: 예약 버튼은 CtaButton이 지점 선택 시트/지점 링크를 알아서 처리
@@ -72,7 +74,7 @@ export default function MobileShell({
               }}
             >
               {/* logo center */}
-              <a href="/" className="absolute left-1/2 -translate-x-1/2" aria-label="홈으로">
+              <a href="/" className="absolute left-1/2 -translate-x-1/2" aria-label={t("homeAriaLabel")}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/logo-main.png"
@@ -86,7 +88,7 @@ export default function MobileShell({
               <button
                 type="button"
                 onClick={() => setOpen(true)}
-                aria-label="메뉴 열기"
+                aria-label={t("menuAriaLabel")}
                 className={[
                   "inline-flex h-12 w-12 items-center justify-center rounded-full",
                   "transition active:scale-[0.96]",
@@ -114,7 +116,7 @@ export default function MobileShell({
         <div className="md:hidden">
           <a
             href="/"
-            aria-label="홈으로"
+            aria-label={t("homeAriaLabel")}
             className={[
               "fixed left-4 z-[10000] inline-flex h-12 w-12 items-center justify-center rounded-full text-zinc-900",
               glassCircle,
@@ -144,7 +146,7 @@ export default function MobileShell({
           <button
             type="button"
             onClick={() => setOpen(true)}
-            aria-label="메뉴"
+            aria-label={t("menuAriaLabel")}
             className={[
               "fixed right-4 z-[10000] inline-flex h-12 w-12 items-center justify-center rounded-full text-zinc-900",
               glassCircle,
@@ -169,7 +171,7 @@ export default function MobileShell({
       {variant === "home" && !open ? (
         <CtaButton
           action="book"
-          aria-label="예약하기"
+          aria-label={t("bookFab")}
           className="
             md:hidden fixed right-5 z-[9000]
             inline-flex h-14 w-14 items-center justify-center rounded-full
@@ -185,7 +187,7 @@ export default function MobileShell({
           }}
         >
           <span className="fab-pulse" aria-hidden />
-          <span className="relative z-10">예약</span>
+          <span className="relative z-10">{t("bookFab")}</span>
 
           <style jsx>{`
             .fab-pulse {
@@ -216,7 +218,7 @@ export default function MobileShell({
         <button
           type="button"
           onClick={scrollToTop}
-          aria-label="맨 위로"
+          aria-label={t("scrollTopAriaLabel")}
           className="
             md:hidden fixed right-5 z-[9000]
             inline-flex h-14 w-14 items-center justify-center rounded-full

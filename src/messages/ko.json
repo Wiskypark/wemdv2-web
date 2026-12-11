@@ -1,0 +1,177 @@
+{
+  "Meta": {
+    "title": "작은얼굴관리, 바디, 스킨 관리 | 위엠디 에스테틱",
+    "description": "작은얼굴관리부터 바디, 스킨 관리까지 위엠디 에스테틱 공식 홈페이지. 본점은 강동구 둔촌동역에서 1분입니다.",
+    "ogSiteName": "위엠디 에스테틱",
+    "heroTitle": "위엠디 에스테틱 공식 홈페이지",
+    "heroDesc": "작은얼굴관리, 바디, 스킨 관리 에스테틱. 본점은 강동구 둔촌동역 1분."
+  },
+  "Common": {
+    "bookNow": "예약하기",
+    "consultChat": "카카오톡 상담",
+    "consultShort": "상담하기",
+    "viewAll": "전체 보기",
+    "viewMore": "보러 가기",
+    "membership": "회원권",
+    "branchInfo": "지점안내",
+    "franchiseInquiry": "가맹문의",
+    "faq": "FAQ",
+    "reviews": "고객후기",
+    "brandStory": "브랜드 스토리",
+    "home": "홈으로",
+    "close": "닫기",
+    "preparing": "준비중",
+    "wemdAesthetic": "WeMD 에스테틱"
+  },
+  "Categories": {
+    "face": { "label": "얼굴 관리", "shortLabel": "얼굴관리", "sectionTitle": "FACE CARE", "desc": "라인과 밸런스를 정교하게 다듬는 페이스 프로그램을 한 번에 확인하세요." },
+    "body": { "label": "바디 관리", "shortLabel": "바디관리", "sectionTitle": "BODY CARE", "desc": "컨디션과 순환을 기반으로 바디 라인을 깔끔하게 설계합니다." },
+    "custom": { "label": "집중 관리", "shortLabel": "집중관리", "sectionTitle": "FOCUSED CARE", "desc": "목적과 신체 컨디션에 맞춰 필요한 부위를 집중적으로 관리합니다." },
+    "skin": { "label": "스킨 솔루션 관리", "shortLabel": "스킨 솔루션", "sectionTitle": "SKIN CARE SOLUTION", "desc": "피부 상태와 고민에 맞춰 수분, 진정, 광채와 앰플 관리를 제공합니다." }
+  },
+  "Programs": {
+    "face-slimming": "작은 얼굴 관리",
+    "facial-lifting": "얼굴 리프팅 관리",
+    "face-vline": "얼굴 V라인 관리",
+    "face-balance": "얼굴 균형 관리",
+    "wedding": "웨딩 관리",
+    "body-upper": "상체 관리",
+    "body-lower": "하체 관리",
+    "body-sline": "S라인 관리",
+    "round-shoulder": "라운드 숄더 관리",
+    "apple-hip": "애플 힙 관리",
+    "runner-recovery": "러닝 후 관리",
+    "golf": "골프 관리",
+    "moisture": "수분 채움",
+    "trouble": "트러블 케어",
+    "glow": "광채 채움",
+    "ampoule": "앰플 부스팅"
+  },
+  "Header": {
+    "homeAriaLabel": "WeMD 홈으로 이동",
+    "brandLink": "WeMD 에스테틱",
+    "programDetailNote": "프로그램 상세는 각 페이지에서 확인할 수 있어요."
+  },
+  "Footer": {
+    "companyName": "위엠디아이비에스 주식회사",
+    "addressLine": "본사 서울특별시 강동구 양재대로 1371, 둔촌빌딩 307호",
+    "telLabel": "TEL: 02-6959-8989",
+    "copyright": "© 2025 WeMD ibs. All rights reserved.",
+    "privacyPolicy": "개인정보처리방침",
+    "termsOfService": "이용약관"
+  },
+  "Drawer": {
+    "ariaLabel": "모바일 메뉴",
+    "closeAriaLabel": "메뉴 닫기",
+    "openAriaLabel": "메뉴 열기",
+    "program": "PROGRAM",
+    "info": "INFO",
+    "tagline": "WeMD Aesthetic"
+  },
+  "MobileShell": {
+    "homeAriaLabel": "홈으로",
+    "menuAriaLabel": "메뉴",
+    "bookFab": "예약",
+    "scrollTopAriaLabel": "맨 위로"
+  },
+  "FloatingButtons": {
+    "faq": "FAQ",
+    "consult": "상담하기",
+    "book": "예약하기",
+    "instagramAriaLabel": "Instagram"
+  },
+  "BrandTitle": {
+    "title": "Brand Story"
+  },
+  "HandStory": {
+    "paragraphs": [
+      ["아름다움은, 아름답지 않은 손에서 시작됩니다."],
+      ["발레리나의 발은 굳은살과 상처로 가득합니다.", "그 발이 무대 위의 가장 아름다운 순간을 만듭니다."],
+      ["위엠디 대표원장의 손도 그렇습니다.", "오랜 시간 고객의 얼굴을 감싸고 풀어 온 손은", "마디가 굵어지고, 모양이 변했습니다."],
+      ["우리는 이 손을 감추지 않습니다.", "고객을 위해 쌓아 온 집중과 시간의 증거이기 때문입니다."]
+    ],
+    "emphasis": ["아름답지 않은 손", "고객을 위해 쌓아 온 집중과 시간의 증거"],
+    "mediaPlaceholder": "자료 대기: 대표원장 손 사진/영상",
+    "mediaAlt": "대표원장 손"
+  },
+  "HandWays": [
+    { "title": "손으로 먼저 읽습니다", "body": "관리 전, 손끝으로 얼굴의 결·붓기·긴장된 곳을 확인합니다." },
+    { "title": "그날의 얼굴에 맞춥니다", "body": "같은 관리라도 그날의 상태에 따라 압과 순서를 바꿉니다." },
+    { "title": "같은 손길을 전합니다", "body": "대표원장의 손 기술을 교육으로 정리해, 위엠디의 모든 지점이 같은 기준으로 관리합니다." }
+  ],
+  "BrandStory": {
+    "missionTitle": "위엠디(WeMD)의 미션",
+    "missionDesc": "WeMD의 슬로건, 브랜드 아이덴티티를 이야기합니다.",
+    "sloganBody": "사람을 중심에 두고 기술과 문화로 확장하며\n조화와 쉼으로 완성하는 토탈 에스테틱 경험을 제공합니다.",
+    "ciCaption": "위엠디(WeMD)의 디테일은 \"보이지 않는 정교함\"에서 시작합니다.",
+    "more": "MORE",
+    "closeToggle": "CLOSE",
+    "imageMissing": "이미지 경로를 찾지 못했어요."
+  },
+  "CareApproach": {
+    "eyebrow": "APPROACH",
+    "title": "위엠디 관리 방식"
+  },
+  "ProgramCategories": {
+    "eyebrow": "PROGRAM",
+    "title": "위엠디 관리 카테고리"
+  },
+  "Branches": {
+    "eyebrow": "Branches",
+    "title": "지점 안내",
+    "desc": "가까운 WeMD 지점을 선택해 자세한 안내를 확인하세요.",
+    "selectLabel": "지점 선택",
+    "flagship": "FLAGSHIP",
+    "branchTag": "BRANCH",
+    "flagshipBadge": "본점",
+    "addressLabel": "주소",
+    "phoneLabel": "전화",
+    "viewBranch": "지점 보기",
+    "selectHint": "위 드롭다운에서 지점을 선택하세요",
+    "photoPreparing": "사진 준비중",
+    "branchPreparing": "지점 준비중",
+    "dunchonOption": "서울 강동구 본점",
+    "jamsilOption": "서울 송파구 잠실점(준비중)",
+    "yongsanOption": "서울 용산구 한남점(준비중)"
+  },
+  "Reviews": {
+    "eyebrow": "Review",
+    "title": "고객님의 Real 리뷰",
+    "desc": "WeMD에서 경험한 변화와 만족을 확인해보세요.",
+    "moreOnNaver": "네이버 리뷰 더 보기",
+    "blogReview": "블로그 후기",
+    "blogReadMore": "블로그 후기 · 원문 보기",
+    "readMore": "…더보기",
+    "prevAriaLabel": "이전 리뷰",
+    "nextAriaLabel": "다음 리뷰",
+    "branchLabels": { "dunchon": "둔촌본점" }
+  },
+  "Contact": {
+    "eyebrow": "Contact",
+    "title": "문의",
+    "phoneCta": "전화 02-6959-8989",
+    "instagram": "인스타그램",
+    "franchiseInquiry": "교육·가맹 문의"
+  },
+  "Membership": {
+    "eyebrow": "MEMBERSHIP",
+    "title": "회원권 안내",
+    "desc": "WeMD 회원권으로 더 합리적인 프리미엄 케어를 경험해보세요.",
+    "periodLabel": "PERIOD",
+    "benefitLabel": "BENEFIT",
+    "periodPrefix": "사용 기한",
+    "note": "회원권은 결제일 기준 사용 기한이 적용됩니다. 자세한 사용 조건은 방문 상담 시 안내드립니다.",
+    "bookCta": "회원권 상담 예약하기",
+    "tiers": [
+      { "code": "C-50", "name": "Classic 50 Membership", "price": "500,000원", "benefit": null, "period": "3개월" },
+      { "code": "P-110", "name": "Premium 110 Membership", "price": "1,000,000원", "benefit": "10% 추가 적립 · 총 110만원 사용 가능", "period": "6개월" },
+      { "code": "R-220", "name": "Royal 220 Membership", "price": "2,000,000원", "benefit": "10% 추가 적립 · 총 220만원 사용 가능 · 프리미엄 화장품 증정", "period": "12개월" }
+    ]
+  },
+  "BranchPicker": {
+    "consultTitle": "상담할 지점을 선택하세요",
+    "bookTitle": "예약할 지점을 선택하세요",
+    "select": "선택",
+    "openingSoon": "오픈 예정"
+  }
+}

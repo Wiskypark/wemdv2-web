@@ -1,0 +1,177 @@
+{
+  "Meta": {
+    "title": "Chăm sóc thon gọn mặt, Body, Da | WeMD Aesthetic",
+    "description": "Trang chủ chính thức của WeMD Aesthetic - từ chăm sóc thon gọn mặt đến chăm sóc body và da. Cơ sở chính cách ga tàu điện Dunchon-dong, Gangdong-gu chỉ 1 phút đi bộ.",
+    "ogSiteName": "WeMD Aesthetic",
+    "heroTitle": "Trang chủ chính thức WeMD Aesthetic",
+    "heroDesc": "Thẩm mỹ chăm sóc thon gọn mặt, body, da. Cơ sở chính cách ga Dunchon-dong, Gangdong-gu 1 phút đi bộ."
+  },
+  "Common": {
+    "bookNow": "Đặt lịch",
+    "consultChat": "Tư vấn qua KakaoTalk",
+    "consultShort": "Tư vấn",
+    "viewAll": "Xem tất cả",
+    "viewMore": "Xem thêm",
+    "membership": "Thẻ hội viên",
+    "branchInfo": "Thông tin chi nhánh",
+    "franchiseInquiry": "Liên hệ nhượng quyền",
+    "faq": "FAQ",
+    "reviews": "Đánh giá khách hàng",
+    "brandStory": "Câu chuyện thương hiệu",
+    "home": "Về trang chủ",
+    "close": "Đóng",
+    "preparing": "Đang chuẩn bị",
+    "wemdAesthetic": "WeMD Aesthetic"
+  },
+  "Categories": {
+    "face": { "label": "Chăm sóc mặt", "shortLabel": "Chăm sóc mặt", "sectionTitle": "FACE CARE", "desc": "Khám phá ngay các chương trình chăm sóc mặt giúp chỉnh chuẩn đường nét và sự cân đối một cách tinh tế." },
+    "body": { "label": "Chăm sóc body", "shortLabel": "Chăm sóc body", "sectionTitle": "BODY CARE", "desc": "Thiết kế đường nét cơ thể gọn gàng dựa trên nền tảng thể trạng và tuần hoàn." },
+    "custom": { "label": "Chăm sóc tập trung", "shortLabel": "Chăm sóc tập trung", "sectionTitle": "FOCUSED CARE", "desc": "Tập trung chăm sóc vùng cần thiết theo mục tiêu và thể trạng cơ thể của bạn." },
+    "skin": { "label": "Giải pháp chăm sóc da", "shortLabel": "Giải pháp da", "sectionTitle": "SKIN CARE SOLUTION", "desc": "Cung cấp các liệu trình cấp ẩm, làm dịu, tạo rạng rỡ và dưỡng ampoule phù hợp với tình trạng và nhu cầu da của bạn." }
+  },
+  "Programs": {
+    "face-slimming": "Chăm sóc thon gọn mặt",
+    "facial-lifting": "Chăm sóc nâng cơ mặt",
+    "face-vline": "Chăm sóc tạo V-line",
+    "face-balance": "Chăm sóc cân chỉnh khuôn mặt",
+    "wedding": "Chăm sóc cô dâu",
+    "body-upper": "Chăm sóc phần trên cơ thể",
+    "body-lower": "Chăm sóc phần dưới cơ thể",
+    "body-sline": "Chăm sóc tạo S-line",
+    "round-shoulder": "Chăm sóc bờ vai tròn",
+    "apple-hip": "Chăm sóc tạo mông apple hip",
+    "runner-recovery": "Chăm sóc hồi phục sau chạy bộ",
+    "golf": "Chăm sóc dành cho golfer",
+    "moisture": "Cấp ẩm chuyên sâu",
+    "trouble": "Chăm sóc da mụn, viêm",
+    "glow": "Tạo rạng rỡ cho da",
+    "ampoule": "Dưỡng ampoule tăng cường"
+  },
+  "Header": {
+    "homeAriaLabel": "Về trang chủ WeMD",
+    "brandLink": "WeMD Aesthetic",
+    "programDetailNote": "Bạn có thể xem chi tiết từng chương trình tại trang riêng của mỗi chương trình."
+  },
+  "Footer": {
+    "companyName": "Công ty cổ phần WeMD IBS",
+    "addressLine": "Trụ sở chính: 1371 Yangjae-daero, Phòng 307 Tòa nhà Dunchon, Gangdong-gu, Seoul, Hàn Quốc",
+    "telLabel": "ĐT: 02-6959-8989",
+    "copyright": "© 2025 WeMD ibs. Bảo lưu mọi quyền.",
+    "privacyPolicy": "Chính sách bảo mật",
+    "termsOfService": "Điều khoản sử dụng"
+  },
+  "Drawer": {
+    "ariaLabel": "Menu di động",
+    "closeAriaLabel": "Đóng menu",
+    "openAriaLabel": "Mở menu",
+    "program": "PROGRAM",
+    "info": "INFO",
+    "tagline": "WeMD Aesthetic"
+  },
+  "MobileShell": {
+    "homeAriaLabel": "Về trang chủ",
+    "menuAriaLabel": "Menu",
+    "bookFab": "Đặt lịch",
+    "scrollTopAriaLabel": "Lên đầu trang"
+  },
+  "FloatingButtons": {
+    "faq": "FAQ",
+    "consult": "Tư vấn",
+    "book": "Đặt lịch",
+    "instagramAriaLabel": "Instagram"
+  },
+  "BrandTitle": {
+    "title": "Brand Story"
+  },
+  "HandStory": {
+    "paragraphs": [
+      ["Vẻ đẹp bắt đầu từ những đôi tay không hoàn hảo."],
+      ["Đôi chân của vũ công ballet đầy chai sạn và vết thương.", "Chính đôi chân ấy lại tạo nên khoảnh khắc đẹp nhất trên sân khấu."],
+      ["Đôi tay của Giám đốc chuyên môn WeMD cũng vậy.", "Bàn tay đã bao năm nâng niu, nắn chỉnh gương mặt khách hàng", "đã trở nên thô ráp hơn, hình dáng cũng đổi khác."],
+      ["Chúng tôi không che giấu đôi tay ấy.", "Vì đó là bằng chứng cho sự tập trung và thời gian đã dành trọn vì khách hàng."]
+    ],
+    "emphasis": ["đôi tay không hoàn hảo", "bằng chứng cho sự tập trung và thời gian đã dành trọn vì khách hàng"],
+    "mediaPlaceholder": "Đang chờ tài liệu: hình ảnh/video đôi tay Giám đốc chuyên môn",
+    "mediaAlt": "Đôi tay Giám đốc chuyên môn"
+  },
+  "HandWays": [
+    { "title": "Cảm nhận bằng tay trước tiên", "body": "Trước khi chăm sóc, chúng tôi dùng đầu ngón tay kiểm tra kết cấu da, tình trạng sưng và các vùng căng cứng trên mặt." },
+    { "title": "Điều chỉnh theo tình trạng từng ngày", "body": "Dù là liệu trình giống nhau, lực tay và thứ tự thực hiện sẽ được thay đổi tùy theo tình trạng cơ thể hôm đó." },
+    { "title": "Truyền tải cùng một bàn tay chuẩn mực", "body": "Kỹ thuật tay của Giám đốc chuyên môn được hệ thống hóa thành chương trình đào tạo, giúp tất cả chi nhánh WeMD chăm sóc theo cùng một tiêu chuẩn." }
+  ],
+  "BrandStory": {
+    "missionTitle": "Sứ mệnh của WeMD",
+    "missionDesc": "Câu chuyện về slogan và nhận diện thương hiệu của WeMD.",
+    "sloganBody": "Lấy con người làm trung tâm, mở rộng bằng công nghệ và văn hóa,\nmang đến trải nghiệm thẩm mỹ toàn diện được hoàn thiện bởi sự hài hòa và thư thái.",
+    "ciCaption": "Sự tinh tế của WeMD bắt đầu từ \"sự chỉn chu vô hình\".",
+    "more": "MORE",
+    "closeToggle": "CLOSE",
+    "imageMissing": "Không tìm thấy đường dẫn hình ảnh."
+  },
+  "CareApproach": {
+    "eyebrow": "APPROACH",
+    "title": "Phương pháp chăm sóc của WeMD"
+  },
+  "ProgramCategories": {
+    "eyebrow": "PROGRAM",
+    "title": "Danh mục chăm sóc của WeMD"
+  },
+  "Branches": {
+    "eyebrow": "Branches",
+    "title": "Thông tin chi nhánh",
+    "desc": "Chọn chi nhánh WeMD gần bạn nhất để xem thông tin chi tiết.",
+    "selectLabel": "Chọn chi nhánh",
+    "flagship": "FLAGSHIP",
+    "branchTag": "BRANCH",
+    "flagshipBadge": "Cơ sở chính",
+    "addressLabel": "Địa chỉ",
+    "phoneLabel": "Điện thoại",
+    "viewBranch": "Xem chi nhánh",
+    "selectHint": "Vui lòng chọn chi nhánh ở danh sách phía trên",
+    "photoPreparing": "Hình ảnh đang được chuẩn bị",
+    "branchPreparing": "Chi nhánh đang được chuẩn bị",
+    "dunchonOption": "Cơ sở chính - Gangdong-gu, Seoul",
+    "jamsilOption": "Chi nhánh Jamsil, Songpa-gu, Seoul (đang chuẩn bị)",
+    "yongsanOption": "Chi nhánh Hannam, Yongsan-gu, Seoul (đang chuẩn bị)"
+  },
+  "Reviews": {
+    "eyebrow": "Review",
+    "title": "Đánh giá thực tế từ khách hàng",
+    "desc": "Hãy cùng xem những thay đổi và sự hài lòng mà khách hàng đã trải nghiệm tại WeMD.",
+    "moreOnNaver": "Xem thêm đánh giá trên Naver",
+    "blogReview": "Bài viết blog",
+    "blogReadMore": "Bài viết blog · Xem bài gốc",
+    "readMore": "…xem thêm",
+    "prevAriaLabel": "Đánh giá trước",
+    "nextAriaLabel": "Đánh giá sau",
+    "branchLabels": { "dunchon": "Cơ sở chính Dunchon" }
+  },
+  "Contact": {
+    "eyebrow": "Contact",
+    "title": "Liên hệ",
+    "phoneCta": "Gọi điện 02-6959-8989",
+    "instagram": "Instagram",
+    "franchiseInquiry": "Tư vấn đào tạo · nhượng quyền"
+  },
+  "Membership": {
+    "eyebrow": "MEMBERSHIP",
+    "title": "Thông tin thẻ hội viên",
+    "desc": "Trải nghiệm dịch vụ chăm sóc cao cấp với mức giá hợp lý hơn cùng thẻ hội viên WeMD.",
+    "periodLabel": "PERIOD",
+    "benefitLabel": "BENEFIT",
+    "periodPrefix": "Thời hạn sử dụng",
+    "note": "Thời hạn sử dụng của thẻ hội viên được tính từ ngày thanh toán. Điều kiện sử dụng chi tiết sẽ được tư vấn khi bạn đến trực tiếp.",
+    "bookCta": "Đặt lịch tư vấn thẻ hội viên",
+    "tiers": [
+      { "code": "C-50", "name": "Classic 50 Membership", "price": "500.000 KRW", "benefit": null, "period": "3 tháng" },
+      { "code": "P-110", "name": "Premium 110 Membership", "price": "1.000.000 KRW", "benefit": "Tặng thêm 10% · Tổng giá trị sử dụng 1.100.000 KRW", "period": "6 tháng" },
+      { "code": "R-220", "name": "Royal 220 Membership", "price": "2.000.000 KRW", "benefit": "Tặng thêm 10% · Tổng giá trị sử dụng 2.200.000 KRW · Tặng mỹ phẩm cao cấp", "period": "12 tháng" }
+    ]
+  },
+  "BranchPicker": {
+    "consultTitle": "Vui lòng chọn chi nhánh muốn tư vấn",
+    "bookTitle": "Vui lòng chọn chi nhánh muốn đặt lịch",
+    "select": "Chọn",
+    "openingSoon": "Sắp khai trương"
+  }
+}

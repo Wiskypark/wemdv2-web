@@ -11,6 +11,7 @@ import {
 } from "react";
 import { useRouter } from "next/navigation";
 import { MessageCircle } from "lucide-react";
+import { useTranslations } from "next-intl";
 import {
   NAV_ITEMS,
   type NavItem,
@@ -19,96 +20,50 @@ import {
 import { cn } from "@/lib/cn";
 import MembershipModal from "@/components/membership/MembershipModal";
 import CtaButton from "@/components/booking/CtaButton";
+import LanguageSwitcher from "@/components/common/LanguageSwitcher";
 
-const ROUTES = {
-  face: {
-    default: "/face?p=face-slimming",
-    items: [
-      {
-        label: "작은 얼굴 관리",
-        href: "/face?p=face-slimming",
-      },
-      {
-        label: "얼굴 리프팅 관리",
-        href: "/face?p=facial-lifting",
-      },
-      {
-        label: "얼굴 V라인 관리",
-        href: "/face?p=face-vline",
-      },
-      {
-        label: "얼굴 균형 관리",
-        href: "/face?p=face-balance",
-      },
-      {
-        label: "웨딩 관리",
-        href: "/face?p=wedding",
-      },
-    ],
-  },
+type CategoryKey = "face" | "body" | "custom" | "skin";
 
-  body: {
-    default: "/body?p=body-upper",
-    items: [
-      {
-        label: "상체 관리",
-        href: "/body?p=body-upper",
-      },
-      {
-        label: "하체 관리",
-        href: "/body?p=body-lower",
-      },
-      {
-        label: "S라인 관리",
-        href: "/body?p=body-sline",
-      },
-      {
-        label: "라운드 숄더 관리",
-        href: "/body?p=round-shoulder",
-      },
-    ],
-  },
-
-  custom: {
-    default: "/custom?p=apple-hip",
-    items: [
-      {
-        label: "애플 힙 관리",
-        href: "/custom?p=apple-hip",
-      },
-      {
-        label: "러닝 후 관리",
-        href: "/custom?p=runner-recovery",
-      },
-      {
-        label: "골프 관리",
-        href: "/custom?p=golf",
-      },
-    ],
-  },
-
-  skin: {
-    default: "/skin?p=moisture",
-    items: [
-      {
-        label: "수분 채움",
-        href: "/skin?p=moisture",
-      },
-      {
-        label: "트러블 케어",
-        href: "/skin?p=trouble",
-      },
-      {
-        label: "광채 채움",
-        href: "/skin?p=glow",
-      },
-      {
-        label: "앰플 부스팅",
-        href: "/skin?p=ampoule",
-      },
-    ],
-  },
-};
+function buildRoutes(tp: (slug: string) => string) {
+  return {
+    face: {
+      default: "/face?p=face-slimming",
+      items: [
+        { label: tp("face-slimming"), href: "/face?p=face-slimming" },
+        { label: tp("facial-lifting"), href: "/face?p=facial-lifting" },
+        { label: tp("face-vline"), href: "/face?p=face-vline" },
+        { label: tp("face-balance"), href: "/face?p=face-balance" },
+        { label: tp("wedding"), href: "/face?p=wedding" },
+      ],
+    },
+    body: {
+      default: "/body?p=body-upper",
+      items: [
+        { label: tp("body-upper"), href: "/body?p=body-upper" },
+        { label: tp("body-lower"), href: "/body?p=body-lower" },
+        { label: tp("body-sline"), href: "/body?p=body-sline" },
+        { label: tp("round-shoulder"), href: "/body?p=round-shoulder" },
+      ],
+    },
+    custom: {
+      default: "/custom?p=apple-hip",
+      items: [
+        { label: tp("apple-hip"), href: "/custom?p=apple-hip" },
+        { label: tp("runner-recovery"), href: "/custom?p=runner-recovery" },
+        { label: tp("golf"), href: "/custom?p=golf" },
+      ],
+    },
+    skin: {
+      default: "/skin?p=moisture",
+      items: [
+        { label: tp("moisture"), href: "/skin?p=moisture" },
+        { label: tp("trouble"), href: "/skin?p=trouble" },
+        { label: tp("glow"), href: "/skin?p=glow" },
+        { label: tp("ampoule"), href: "/skin?p=ampoule" },
+      ],
+    },
+  };
+}
 
 function isMega(item: NavItem): item is NavMega {
   return item.type === "mega";
@@ -118,18 +73,30 @@ function getItem(label: string) {
   return NAV_ITEMS.find((item) => item.label === label);
 }
 
-function displayLabel(label: string) {
-  if (label === "얼굴 관리") return "얼굴관리";
-  if (label === "바디 관리") return "바디관리";
-  if (label === "맞춤 케어") return "집중관리";
-  if (label === "집중 관리") return "집중관리";
-  if (label === "스킨 솔루션 관리") return "스킨 솔루션";
-
-  return label;
-}
+const CATEGORY_BY_KOREAN_LABEL: Record<string, CategoryKey> = {
+  "얼굴 관리": "face",
+  "바디 관리": "body",
+  "맞춤 케어": "custom",
+  "집중 관리": "custom",
+  "스킨 솔루션 관리": "skin",
+};
 
 export default function Header() {
   const router = useRouter();
+  const t = useTranslations("Common");
+  const tc = useTranslations("Categories");
+  const th = useTranslations("Header");
+  const tProgram = useTranslations("Programs");
+
+  const ROUTES = useMemo(
+    () => buildRoutes((slug) => tProgram(slug)),
+    [tProgram]
+  );
+
+  function displayLabel(label: string) {
+    const key = CATEGORY_BY_KOREAN_LABEL[label];
+    return key ? tc(`${key}.shortLabel`) : label;
+  }
 
   const [activeMega, setActiveMega] = useState<string | null>(null);
   const [membershipOpen, setMembershipOpen] = useState(false);
@@ -245,7 +212,7 @@ export default function Header() {
               <Link
                 href="/"
                 className="flex shrink-0 items-center"
-                aria-label="WeMD 홈으로 이동"
+                aria-label={th("homeAriaLabel")}
               >
                 <Image
                   src="/logo-main.png"
@@ -264,7 +231,7 @@ export default function Header() {
                   topTextHover
                 )}
               >
-                WeMD 에스테틱
+                {th("brandLink")}
               </a>
 
               <Divider
@@ -275,6 +242,7 @@ export default function Header() {
               <nav className="hidden min-w-0 items-center gap-5 md:flex lg:gap-7">
                 <MegaTopButton
                   item={face}
+                  displayLabel={displayLabel}
                   open={activeMega === face?.label}
                   headerIsWhite={headerIsWhite}
                   onOpen={setActiveMega}
@@ -285,6 +253,7 @@ export default function Header() {
 
                 <MegaTopButton
                   item={body}
+                  displayLabel={displayLabel}
                   open={activeMega === body?.label}
                   headerIsWhite={headerIsWhite}
                   onOpen={setActiveMega}
@@ -295,6 +264,7 @@ export default function Header() {
 
                 <MegaTopButton
                   item={custom}
+                  displayLabel={displayLabel}
                   open={activeMega === custom?.label}
                   headerIsWhite={headerIsWhite}
                   onOpen={setActiveMega}
@@ -305,6 +275,7 @@ export default function Header() {
 
                 <MegaTopButton
                   item={skin}
+                  displayLabel={displayLabel}
                   open={activeMega === skin?.label}
                   headerIsWhite={headerIsWhite}
                   onOpen={setActiveMega}
@@ -323,7 +294,7 @@ export default function Header() {
                 action="book"
                 className="ml-5 hidden h-10 shrink-0 items-center whitespace-nowrap rounded-full bg-[#B71919] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#9c1515] md:inline-flex lg:ml-6 lg:text-[15px]"
               >
-                예약하기
+                {t("bookNow")}
               </CtaButton>
             </div>
 
@@ -337,7 +308,7 @@ export default function Header() {
                   topTextHover
                 )}
               >
-                회원권
+                {t("membership")}
               </button>
 
               <a
@@ -348,7 +319,7 @@ export default function Header() {
                   topTextHover
                 )}
               >
-                지점안내
+                {t("branchInfo")}
               </a>
 
               <a
@@ -359,13 +330,23 @@ export default function Header() {
                   topTextHover
                 )}
               >
-                가맹문의
+                {t("franchiseInquiry")}
               </a>
+
+              <LanguageSwitcher className="rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-[13px] font-semibold text-zinc-700 outline-none" />
             </div>
           </div>
         </div>
 
-        <MegaMenuTossLike item={activeItem} panelRef={megaPanelRef} />
+        <MegaMenuTossLike
+          item={activeItem}
+          panelRef={megaPanelRef}
+          routes={ROUTES}
+          displayLabel={displayLabel}
+          t={t}
+          tc={tc}
+          th={th}
+        />
       </header>
 
       <MembershipModal
@@ -397,12 +378,14 @@ function Divider({
 
 function MegaTopButton({
   item,
+  displayLabel,
   open,
   headerIsWhite,
   onOpen,
   onClickDefault,
 }: {
   item?: NavItem;
+  displayLabel: (label: string) => string;
   open: boolean;
   headerIsWhite: boolean;
   onOpen: (value: string | null) => void;
@@ -434,17 +417,29 @@ function MegaTopButton({
   );
 }
 
+type Routes = ReturnType<typeof buildRoutes>;
+
 function MegaMenuTossLike({
   item,
   panelRef,
+  routes,
+  displayLabel,
+  t,
+  tc,
+  th,
 }: {
   item: NavMega | null;
   panelRef: MutableRefObject<HTMLDivElement | null>;
+  routes: Routes;
+  displayLabel: (label: string) => string;
+  t: (key: string) => string;
+  tc: (key: string) => string;
+  th: (key: string) => string;
 }) {
   if (!item) return null;
 
-  const meta = getMegaMeta(item.label);
-  const normalized = normalizeMegaItem(item);
+  const meta = getMegaMeta(item.label, routes, displayLabel, tc);
+  const normalized = normalizeMegaItem(item, routes);
 
   return (
     <div
@@ -467,7 +462,7 @@ function MegaMenuTossLike({
                 href={meta.allHref}
                 className="inline-flex items-center gap-2 text-[13px] font-semibold text-zinc-800 hover:text-[#B90E0A]"
               >
-                전체 보기
+                {t("viewAll")}
                 <span aria-hidden>→</span>
               </Link>
             </div>
@@ -521,7 +516,7 @@ function MegaMenuTossLike({
 
             <div className="mt-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
               <div className="text-[13px] text-zinc-600">
-                프로그램 상세는 각 페이지에서 확인할 수 있어요.
+                {th("programDetailNote")}
               </div>
 
               <div className="flex items-center gap-3">
@@ -530,14 +525,14 @@ function MegaMenuTossLike({
                   className="inline-flex h-[44px] items-center justify-center gap-1.5 rounded-full border border-zinc-300 px-5 text-[14px] font-semibold text-zinc-800 hover:border-zinc-400"
                 >
                   <MessageCircle size={16} />
-                  카카오톡 상담
+                  {t("consultChat")}
                 </CtaButton>
 
                 <CtaButton
                   action="book"
                   className="inline-flex h-[44px] items-center justify-center rounded-full bg-[#B90E0A] px-6 text-[14px] font-semibold text-white hover:bg-[#a40c09]"
                 >
-                  예약하기
+                  {t("bookNow")}
                 </CtaButton>
               </div>
             </div>
@@ -549,7 +544,10 @@ function MegaMenuTossLike({
 }
 
 function getMegaMeta(
-  label: string
+  label: string,
+  routes: Routes,
+  displayLabel: (label: string) => string,
+  tc: (key: string) => string
 ): {
   title: string;
   desc: string;
@@ -557,28 +555,25 @@ function getMegaMeta(
 } {
   if (label === "얼굴 관리") {
     return {
-      title: "얼굴관리",
-      desc:
-        "라인과 밸런스를 정교하게 다듬는 페이스 프로그램을 한 번에 확인하세요.",
-      allHref: ROUTES.face.default,
+      title: tc("face.shortLabel"),
+      desc: tc("face.desc"),
+      allHref: routes.face.default,
     };
   }
 
   if (label === "스킨 솔루션 관리") {
     return {
-      title: "스킨 솔루션 관리",
-      desc:
-        "피부 상태와 고민에 맞춰 수분, 진정, 광채와 앰플 관리를 제공합니다.",
-      allHref: ROUTES.skin.default,
+      title: tc("skin.label"),
+      desc: tc("skin.desc"),
+      allHref: routes.skin.default,
     };
   }
 
   if (label === "바디 관리") {
     return {
-      title: "바디관리",
-      desc:
-        "컨디션과 순환을 기반으로 바디 라인을 깔끔하게 설계합니다.",
-      allHref: ROUTES.body.default,
+      title: tc("body.shortLabel"),
+      desc: tc("body.desc"),
+      allHref: routes.body.default,
     };
   }
 
@@ -587,21 +582,20 @@ function getMegaMeta(
     label === "집중 관리"
   ) {
     return {
-      title: "집중관리",
-      desc:
-        "목적과 신체 컨디션에 맞춰 필요한 부위를 집중적으로 관리합니다.",
-      allHref: ROUTES.custom.default,
+      title: tc("custom.shortLabel"),
+      desc: tc("custom.desc"),
+      allHref: routes.custom.default,
     };
   }
 
   return {
     title: displayLabel(label),
-    desc: "WeMD 프로그램을 확인하세요.",
+    desc: "",
     allHref: "/",
   };
 }
 
-function normalizeMegaItem(item: NavMega): NavMega {
+function normalizeMegaItem(item: NavMega, routes: Routes): NavMega {
   if (item.label === "얼굴 관리") {
     return {
       ...item,
@@ -610,7 +604,7 @@ function normalizeMegaItem(item: NavMega): NavMega {
           title:
             item.sections?.[0]?.title ||
             "FACE",
-          links: ROUTES.face.items,
+          links: routes.face.items,
         },
       ],
     };
@@ -624,7 +618,7 @@ function normalizeMegaItem(item: NavMega): NavMega {
           title:
             item.sections?.[0]?.title ||
             "SKIN CARE SOLUTION",
-          links: ROUTES.skin.items,
+          links: routes.skin.items,
         },
       ],
     };
@@ -638,7 +632,7 @@ function normalizeMegaItem(item: NavMega): NavMega {
           title:
             item.sections?.[0]?.title ||
             "BODY",
-          links: ROUTES.body.items,
+          links: routes.body.items,
         },
       ],
     };
@@ -655,7 +649,7 @@ function normalizeMegaItem(item: NavMega): NavMega {
           title:
             item.sections?.[0]?.title ||
             "FOCUSED CARE",
-          links: ROUTES.custom.items,
+          links: routes.custom.items,
         },
       ],
     };

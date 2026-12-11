@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect } from "react";
+import { useTranslations } from "next-intl";
 import { BRANCHES } from "@/config/branches";
 import type { PickerAction } from "./BranchPickerContext";
 
@@ -13,6 +14,8 @@ type Props = {
 
 // 모바일: 하단 시트 / PC: 작은 중앙 팝업. 운영 지점이 1곳이어도 지점명을 확인시키기 위해 항상 띄움(0-11-3).
 export default function BranchPickerSheet({ action, onClose }: Props) {
+  const t = useTranslations("BranchPicker");
+  const tCommon = useTranslations("Common");
   const open = action !== null;
 
   useEffect(() => {
@@ -31,7 +34,7 @@ export default function BranchPickerSheet({ action, onClose }: Props) {
 
   if (!open) return null;
 
-  const title = action === "consult" ? "상담할 지점을 선택하세요" : "예약할 지점을 선택하세요";
+  const title = action === "consult" ? t("consultTitle") : t("bookTitle");
 
   const pick = (url?: string) => {
     if (!url) return;
@@ -43,7 +46,7 @@ export default function BranchPickerSheet({ action, onClose }: Props) {
     <div className="fixed inset-0 z-[99999]" role="dialog" aria-modal="true" aria-labelledby="branch-picker-title">
       <button
         type="button"
-        aria-label="닫기"
+        aria-label={tCommon("close")}
         className="absolute inset-0 bg-black/55"
         onClick={onClose}
       />
@@ -77,7 +80,7 @@ export default function BranchPickerSheet({ action, onClose }: Props) {
             onClick={onClose}
             className="mt-4 w-full rounded-full border border-zinc-200 py-2.5 text-[13px] font-semibold text-zinc-600 hover:bg-zinc-50"
           >
-            닫기
+            {tCommon("close")}
           </button>
         </div>
       </div>
@@ -94,6 +97,7 @@ function BranchOption({
   action: PickerAction | null;
   onPick: (url?: string) => void;
 }) {
+  const t = useTranslations("BranchPicker");
   const url = action === "consult" ? branch.consultUrl : branch.bookingUrl;
   const enabled = branch.status === "open" && !!url;
 
@@ -116,7 +120,7 @@ function BranchOption({
         className={enabled ? "text-[12px] font-semibold" : "text-[12px] font-semibold text-zinc-400"}
         style={enabled ? { color: ACCENT } : undefined}
       >
-        {enabled ? "선택" : "오픈 예정"}
+        {enabled ? t("select") : t("openingSoon")}
       </span>
     </button>
   );

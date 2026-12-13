@@ -4,15 +4,20 @@
 import { useCallback, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { BRANCHES } from "@/config/branches";
-import { PROGRAM_CATALOG, PROGRAM_CATALOG_LIST, type ProgramCatalogEntry } from "@/config/programCatalog";
+import { PROGRAM_CATALOG, PROGRAM_CATALOG_LIST, WELLNESS_SLUGS, type ProgramCatalogEntry } from "@/config/programCatalog";
 import { yeonwoo } from "@/app/fonts";
 import ReviewsSection from "@/components/sections/ReviewsSection";
 import StoreAmbienceSection from "@/components/sections/StoreAmbienceSection";
 import CtaButton from "@/components/booking/CtaButton";
 import ProgramDetailModal from "@/components/branch/ProgramDetailModal";
+import WellnessModal from "@/components/branch/WellnessModal";
+import DirectorGreeting from "@/components/branch/DirectorGreeting";
 import HandStory from "@/components/brand/HandStory";
+import HandsRealSection from "@/components/brand/HandsRealSection";
 import HandSketchImage from "@/components/brand/HandSketchImage";
 import InstagramGlyph from "@/components/common/InstagramGlyph";
+
+const WELLNESS_GROUP_SLUG = "wellness-group";
 
 const ACCENT = "#B71919";
 
@@ -27,6 +32,7 @@ export default function BranchDetailPage({ params }: Props) {
   const tc = useTranslations("Common");
   const tPrograms = useTranslations("Programs");
   const tDetails = useTranslations("ProgramDetails");
+  const tBranch = useTranslations("BranchDunchon");
   const branch = useMemo(() => BRANCHES.find((b) => b.slug === params.slug) ?? null, [params.slug]);
   const isFlagship = branch?.slug === "dunchon";
 
@@ -58,8 +64,10 @@ export default function BranchDetailPage({ params }: Props) {
     [branch, tPrograms, tDetails]
   );
 
+  const showWellnessCard = (branch?.featuredPrograms ?? []).includes(WELLNESS_GROUP_SLUG);
+
   const featured = useMemo(() => {
-    const slugs = branch?.featuredPrograms ?? [];
+    const slugs = (branch?.featuredPrograms ?? []).filter((s) => s !== WELLNESS_GROUP_SLUG);
     return slugs
       .map((slug) => PROGRAM_CATALOG[slug])
       .filter((p): p is ProgramCatalogEntry => !!p)
@@ -68,8 +76,14 @@ export default function BranchDetailPage({ params }: Props) {
 
   const fullCatalog = useMemo(() => PROGRAM_CATALOG_LIST.map(withOverride), [withOverride]);
 
+  const wellnessItems = useMemo(
+    () => WELLNESS_SLUGS.map((slug) => fullCatalog.find((p) => p.slug === slug)).filter((p): p is ProgramCatalogEntry => !!p),
+    [fullCatalog]
+  );
+
   const [openProgramSlug, setOpenProgramSlug] = useState<string | null>(null);
   const openProgram = openProgramSlug ? fullCatalog.find((p) => p.slug === openProgramSlug) ?? null : null;
+  const [wellnessOpen, setWellnessOpen] = useState(false);
 
   const [showFullPriceTable, setShowFullPriceTable] = useState(false);
 
@@ -170,21 +184,17 @@ export default function BranchDetailPage({ params }: Props) {
         </div>
       </section>
 
-      {/* ===== 2) 손 구간 (0-13-2: 본사 홈과 같은 문안 공유) ===== */}
-      <section className="bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-10 md:py-16">
-          <div className="flex items-center gap-3">
-            <SectionLabel text="HANDS" />
-            <HandSketchImage
-              variant="single"
-              className="h-10 w-10 rounded-full object-cover md:h-12 md:w-12"
-            />
+      {/* ===== 2) 대표원장 한마디 (0-20-2-2) ===== */}
+      {director?.greetingPhoto ? (
+        <section className="bg-white">
+          <div className="mx-auto max-w-6xl px-4 py-10 md:py-16">
+            <SectionLabel text="GREETING" />
+            <div className="mt-5">
+              <DirectorGreeting photo={director.greetingPhoto} directorName={director.name} />
+            </div>
           </div>
-          <div className="mt-5">
-            <HandStory media={branch.hands?.media} />
-          </div>
-        </div>
-      </section>
+        </section>
+      ) : null}
 
       {/* ===== 3) 원장 소개 ===== */}
       {director?.bio && director.bio.length > 0 ? (
@@ -196,19 +206,56 @@ export default function BranchDetailPage({ params }: Props) {
                 {t("sampleBadge")}
               </div>
             ) : null}
-            <ul className="mt-5 space-y-2">
-              {director.bio.map((line) => (
-                <li key={line} className="text-[15px] leading-relaxed text-zinc-800">
-                  · {line}
-                </li>
-              ))}
-            </ul>
+            <div className="mt-5 grid gap-8 md:grid-cols-[280px_1fr] md:items-start">
+              {director.careerPhoto ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={director.careerPhoto}
+                  alt={director.name}
+                  className="aspect-[3/4] w-full max-w-xs rounded-[24px] object-cover"
+                  draggable={false}
+                />
+              ) : null}
+              <ul className="space-y-2">
+                {(branch?.i18nKey === "BranchDunchon" ? tBranch.raw("bio") : director.bio).map((line: string) => (
+                  <li key={line} className="text-[15px] leading-relaxed text-zinc-800">
+                    · {line}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
       ) : null}
 
+      {/* ===== 2.5) 손 구간 (0-13-2: 본사 홈과 같은 문안 공유) ===== */}
+      <section className="bg-white">
+        <div className="mx-auto max-w-6xl px-4 py-10 md:py-16">
+          <div className="flex items-center gap-3">
+            <SectionLabel text="HANDS" />
+            <HandSketchImage
+              variant="single"
+              className="h-10 w-10 rounded-full object-cover md:h-12 md:w-12"
+            />
+          </div>
+          <div className="mt-5">
+            {branch.hands?.main ? (
+              <HandsRealSection
+                bridge={branch.hands.bridge!}
+                main={branch.hands.main}
+                mainSquare={branch.hands.mainSquare}
+                pinky={branch.hands.pinky!}
+                texture={branch.hands.texture}
+              />
+            ) : (
+              <HandStory media={branch.hands?.media} />
+            )}
+          </div>
+        </div>
+      </section>
+
       {/* ===== 4) 대표 관리 (누르면 지점 안 모달) ===== */}
-      {featured.length > 0 ? (
+      {featured.length > 0 || showWellnessCard ? (
         <section id="care" className="scroll-mt-[64px] bg-white">
           <div className="mx-auto max-w-6xl px-4 py-10 md:py-16">
             <SectionLabel text="SIGNATURE CARE" />
@@ -231,6 +278,16 @@ export default function BranchDetailPage({ params }: Props) {
                   <div className="mt-3 text-[12px] font-semibold text-zinc-400 group-hover:text-[#B71919]">{t("viewDetailArrow")}</div>
                 </button>
               ))}
+              {showWellnessCard ? (
+                <button
+                  type="button"
+                  onClick={() => setWellnessOpen(true)}
+                  className="group rounded-3xl bg-white p-6 text-left ring-1 ring-black/10 shadow-[0_18px_70px_rgba(15,23,42,0.08)] transition-transform hover:-translate-y-[2px]"
+                >
+                  <div className="text-[16px] font-semibold text-zinc-900">{t("wellnessTitle")}</div>
+                  <div className="mt-3 text-[12px] font-semibold text-zinc-400 group-hover:text-[#B71919]">{t("viewDetailArrow")}</div>
+                </button>
+              ) : null}
             </div>
           </div>
         </section>
@@ -337,7 +394,7 @@ export default function BranchDetailPage({ params }: Props) {
           <div className="mt-5 space-y-2 text-[15px] text-zinc-800">
             <div>{branch.address || tc("preparing")}</div>
             <div>{branch.phone || tc("preparing")}</div>
-            {branch.parking ? <div className="text-zinc-600">{branch.parking}</div> : null}
+            {branch.parking ? <div className="text-zinc-600">{t("parkingSupport")}</div> : null}
           </div>
 
           <div className="mt-5 flex flex-wrap gap-3">
@@ -374,6 +431,7 @@ export default function BranchDetailPage({ params }: Props) {
       </section>
 
       <ProgramDetailModal program={openProgram} onClose={() => setOpenProgramSlug(null)} />
+      <WellnessModal open={wellnessOpen} items={wellnessItems} onClose={() => setWellnessOpen(false)} />
     </main>
   );
 }

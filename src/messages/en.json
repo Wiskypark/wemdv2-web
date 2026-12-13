@@ -65,7 +65,11 @@
     "moisture": "Moisture Boost",
     "trouble": "Trouble Care",
     "glow": "Radiance Boost",
-    "ampoule": "Ampoule Boosting"
+    "ampoule": "Ampoule Boosting",
+    "wellness-part": "Wellness Targeted Care",
+    "wellness-upper": "Wellness Upper Body Care",
+    "wellness-lower": "Wellness Lower Body Care",
+    "wellness-full": "Wellness Full Body Care"
   },
   "Header": {
     "homeAriaLabel": "Go to WeMD Home",
@@ -128,7 +132,8 @@
       "proof of the focus and time devoted to every client"
     ],
     "mediaPlaceholder": "Pending: lead director's hand photo/video",
-    "mediaAlt": "Lead director's hands"
+    "mediaAlt": "Lead director's hands",
+    "pinkyCaption": "15 years of hands that have held every client's face, every day. The bent little finger is the record of that time."
   },
   "HandSketch": {
     "alt": "Pencil sketch of WeMD's lead director's hands",
@@ -559,6 +564,68 @@
         "Skin in need of recovery",
         "Those who want an intensive anti-aging program"
       ]
+    },
+    "wellness-part": {
+      "introTitle": "WeMD Wellness Targeted Care",
+      "introBody": "A wellness program that intensively releases tension in your back, arms, or abdomen using hand techniques and devices.",
+      "steps": [
+        "Back, arm, or abdomen cream care (by hand)",
+        "Device care",
+        "Shoulder & neck care (décolletage)",
+        "Finish"
+      ],
+      "recommendedTargets": [
+        "Those who often feel tightness in the back, arms, or abdomen",
+        "Those who want focused care on a specific area",
+        "Those who want a quick, light release"
+      ]
+    },
+    "wellness-upper": {
+      "introTitle": "WeMD Wellness Upper Body Care",
+      "introBody": "A wellness program that uses device care on the back, arms, and abdomen along with shoulder & neck care (décolletage) to support circulation and relaxation.",
+      "steps": [
+        "Back device care",
+        "Arm device care",
+        "Abdomen device care",
+        "Shoulder & neck care (décolletage)",
+        "Finish"
+      ],
+      "recommendedTargets": [
+        "Those whose upper body often feels stiff and heavy",
+        "Those who feel their circulation is sluggish",
+        "Those who want the back, arms, and abdomen cared for together"
+      ]
+    },
+    "wellness-lower": {
+      "introTitle": "WeMD Wellness Lower Body Care",
+      "introBody": "A wellness program that combines lower body cream care with front and back device care to ease heavy, swollen legs.",
+      "steps": [
+        "Lower body cream care",
+        "Front & back device care",
+        "Finish"
+      ],
+      "recommendedTargets": [
+        "Those whose legs often feel swollen and heavy",
+        "Those who stand or sit for long periods",
+        "Those who want lower body line and circulation cared for together"
+      ]
+    },
+    "wellness-full": {
+      "introTitle": "WeMD Wellness Full Body Care",
+      "introBody": "A wellness program that relaxes the entire body at once with device care for the back, arms, lower body, and abdomen, plus shoulder & neck care (décolletage).",
+      "steps": [
+        "Back device care",
+        "Arm device care",
+        "Lower body device care",
+        "Abdomen device care",
+        "Shoulder & neck care (décolletage)",
+        "Finish"
+      ],
+      "recommendedTargets": [
+        "Those whose whole body feels stiff and tired",
+        "Those who want full-body care in one session",
+        "Those who need regular circulation and relaxation care"
+      ]
     }
   },
   "BranchDetail": {
@@ -595,7 +662,9 @@
     "kakaoChannelLabel": "Kakao Channel",
     "blogLabel": "Blog",
     "youtubeLabel": "YouTube",
-    "hqLinkLabel": "Go to WeMD Aesthetic Headquarters"
+    "hqLinkLabel": "Go to WeMD Aesthetic Headquarters",
+    "parkingSupport": "Parking available",
+    "wellnessTitle": "Wellness Care"
   },
   "Faq": {
     "categories": {
@@ -836,5 +905,23 @@
     "noticeLine": "The Korean original is the authoritative version of this document.",
     "tocLabel": "Table of Contents",
     "effectiveDateLabel": "Effective date"
+  },
+  "BranchDunchon": {
+    "greetingBody": [
+      "Hello, I'm the Lead Director of WeMD Aesthetic.",
+      "Drawing on 15 years of experience and expertise, I look at each client's face and body with my own refined sense of balance.",
+      "Beyond managing individual areas, I carefully consider facial proportion, body balance, and overall harmony to find the beauty that suits each person best.",
+      "Bringing out each client's natural beauty in a more harmonious way, built on delicate hand techniques and a distinctive approach to care — this is the value WeMD Aesthetic pursues.",
+      "Through continuous study and sincere care, I will keep creating beautiful changes just for you.",
+      "A place to find your own beautiful balance and worth — this is WeMD Aesthetic. Thank you."
+    ],
+    "bio": [
+      "Graduated in Beauty Design",
+      "Former Director, 약손명가",
+      "Former Director, 결이고은",
+      "Ran an independent studio for 4 years",
+      "Current Lead Director, WeMD Aesthetic"
+    ],
+    "readMore": "Read more"
   }
 }

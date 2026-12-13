@@ -4,7 +4,7 @@
 export type ProgramCatalogEntry = {
   slug: string;
   titleKo: string;
-  category: "face" | "body" | "custom" | "skin";
+  category: "face" | "body" | "custom" | "skin" | "wellness";
   durationMin: number;
   priceOnce: number;
   priceTen: number;
@@ -167,7 +167,47 @@ export const PROGRAM_CATALOG: Record<string, ProgramCatalogEntry> = Object.fromE
       steps: ["클렌징", "딥 클렌징", "데콜테", "MTS 앰플 침투", "맞춤 팩"],
       introBody: "MTS를 이용해 유효 성분을 피부 깊숙이 전달하여 피부 재생과 탄력 개선을 돕는 프리미엄 집중 관리 프로그램입니다.",
     }),
+    // 0-20-2-5: 둔촌점 "웰니스 관리" 모달용. 메뉴북(자료/본메뉴북_20261126.pdf) 값 그대로.
+    // 상세 페이지(href)는 없음 — 대표 관리 카드에서 바로 표로 보여주고 끝.
+    entry("wellness", {
+      slug: "wellness-part",
+      titleKo: "웰니스 부분 집중관리",
+      durationMin: 60,
+      priceOnce: 150000,
+      priceTen: 130000,
+      steps: ["등 or 팔 or 복부 크림관리(수기)", "기기관리", "어깨 목 관리(데콜테)", "마무리"],
+      introBody: "등·팔·복부 중 원하는 부위를 수기와 기기 관리로 집중적으로 풀어주는 웰니스 프로그램입니다.",
+    }),
+    entry("wellness", {
+      slug: "wellness-upper",
+      titleKo: "웰니스 상체 관리",
+      durationMin: 70,
+      priceOnce: 160000,
+      priceTen: 140000,
+      steps: ["등 기기관리", "팔 기기관리", "복부 기기관리", "어깨 목 관리(데콜테)", "마무리"],
+      introBody: "등·팔·복부 기기관리와 어깨 목 관리(데콜테)로 상체 전체의 순환과 이완을 돕는 웰니스 프로그램입니다.",
+    }),
+    entry("wellness", {
+      slug: "wellness-lower",
+      titleKo: "웰니스 하체 관리",
+      durationMin: 70,
+      priceOnce: 160000,
+      priceTen: 140000,
+      steps: ["하체 크림관리", "전면·후면 기기관리", "마무리"],
+      introBody: "하체 크림관리와 전면·후면 기기관리로 다리의 무겁고 붓는 느낌을 가볍게 풀어주는 웰니스 프로그램입니다.",
+    }),
+    entry("wellness", {
+      slug: "wellness-full",
+      titleKo: "웰니스 전신 관리",
+      durationMin: 120,
+      priceOnce: 280000,
+      priceTen: 250000,
+      steps: ["등 기기관리", "팔 기기관리", "하체 기기관리", "복부 기기관리", "어깨 목 관리(데콜테)", "마무리"],
+      introBody: "등·팔·하체·복부 기기관리와 어깨 목 관리(데콜테)까지, 몸 전체를 한 번에 이완하는 웰니스 프로그램입니다.",
+    }),
   ].map((e) => [e.slug, e])
 );
+
+export const WELLNESS_SLUGS = ["wellness-part", "wellness-upper", "wellness-lower", "wellness-full"];
 
 export const PROGRAM_CATALOG_LIST = Object.values(PROGRAM_CATALOG);

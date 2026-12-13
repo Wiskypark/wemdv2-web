@@ -65,7 +65,11 @@
     "moisture": "Cấp ẩm chuyên sâu",
     "trouble": "Chăm sóc da mụn, viêm",
     "glow": "Tạo rạng rỡ cho da",
-    "ampoule": "Dưỡng ampoule tăng cường"
+    "ampoule": "Dưỡng ampoule tăng cường",
+    "wellness-part": "Chăm sóc tập trung từng phần Wellness",
+    "wellness-upper": "Chăm sóc thân trên Wellness",
+    "wellness-lower": "Chăm sóc thân dưới Wellness",
+    "wellness-full": "Chăm sóc toàn thân Wellness"
   },
   "Header": {
     "homeAriaLabel": "Về trang chủ WeMD",
@@ -128,7 +132,8 @@
       "bằng chứng cho sự tập trung và thời gian đã dành trọn vì khách hàng"
     ],
     "mediaPlaceholder": "Đang chờ tài liệu: hình ảnh/video đôi tay Giám đốc chuyên môn",
-    "mediaAlt": "Đôi tay Giám đốc chuyên môn"
+    "mediaAlt": "Đôi tay Giám đốc chuyên môn",
+    "pinkyCaption": "15 năm, đôi bàn tay mỗi ngày ôm trọn gương mặt khách hàng. Ngón út cong là dấu ấn của khoảng thời gian ấy."
   },
   "HandSketch": {
     "alt": "Phác thảo bút chì đôi tay của Giám đốc chuyên môn WeMD",
@@ -559,6 +564,68 @@
         "Da cần phục hồi",
         "Người muốn chương trình chăm sóc chống lão hóa chuyên sâu"
       ]
+    },
+    "wellness-part": {
+      "introTitle": "WeMD Chăm sóc tập trung từng phần Wellness",
+      "introBody": "Chương trình wellness giúp giải phóng tập trung vùng lưng, tay hoặc bụng bằng kỹ thuật tay và máy.",
+      "steps": [
+        "Chăm sóc kem lưng hoặc tay hoặc bụng (bằng tay)",
+        "Chăm sóc bằng máy",
+        "Chăm sóc vai cổ (decollete)",
+        "Hoàn thiện"
+      ],
+      "recommendedTargets": [
+        "Người thường xuyên căng cứng lưng, tay, bụng",
+        "Người muốn chăm sóc tập trung một vùng cụ thể",
+        "Người muốn thư giãn nhẹ nhàng trong thời gian ngắn"
+      ]
+    },
+    "wellness-upper": {
+      "introTitle": "WeMD Chăm sóc thân trên Wellness",
+      "introBody": "Chương trình wellness dùng máy chăm sóc lưng, tay, bụng cùng chăm sóc vai cổ (decollete) giúp tuần hoàn và thư giãn toàn bộ thân trên.",
+      "steps": [
+        "Chăm sóc lưng bằng máy",
+        "Chăm sóc tay bằng máy",
+        "Chăm sóc bụng bằng máy",
+        "Chăm sóc vai cổ (decollete)",
+        "Hoàn thiện"
+      ],
+      "recommendedTargets": [
+        "Người thường xuyên thấy thân trên cứng và nặng nề",
+        "Người cảm thấy tuần hoàn kém",
+        "Người muốn chăm sóc lưng, tay, bụng cùng lúc"
+      ]
+    },
+    "wellness-lower": {
+      "introTitle": "WeMD Chăm sóc thân dưới Wellness",
+      "introBody": "Chương trình wellness kết hợp chăm sóc kem thân dưới với chăm sóc máy mặt trước và sau, giúp đôi chân bớt nặng nề và sưng phù.",
+      "steps": [
+        "Chăm sóc kem thân dưới",
+        "Chăm sóc máy mặt trước và sau",
+        "Hoàn thiện"
+      ],
+      "recommendedTargets": [
+        "Người thường xuyên sưng phù và nặng chân",
+        "Người đứng hoặc ngồi lâu",
+        "Người muốn chăm sóc đường nét và tuần hoàn thân dưới cùng lúc"
+      ]
+    },
+    "wellness-full": {
+      "introTitle": "WeMD Chăm sóc toàn thân Wellness",
+      "introBody": "Chương trình wellness thư giãn toàn thân cùng lúc với chăm sóc máy cho lưng, tay, thân dưới, bụng và chăm sóc vai cổ (decollete).",
+      "steps": [
+        "Chăm sóc lưng bằng máy",
+        "Chăm sóc tay bằng máy",
+        "Chăm sóc thân dưới bằng máy",
+        "Chăm sóc bụng bằng máy",
+        "Chăm sóc vai cổ (decollete)",
+        "Hoàn thiện"
+      ],
+      "recommendedTargets": [
+        "Người thấy toàn thân căng cứng và mệt mỏi",
+        "Người muốn chăm sóc toàn thân trong một lần",
+        "Người cần chăm sóc tuần hoàn và thư giãn thường xuyên"
+      ]
     }
   },
   "BranchDetail": {
@@ -595,7 +662,9 @@
     "kakaoChannelLabel": "Kênh Kakao",
     "blogLabel": "Blog",
     "youtubeLabel": "YouTube",
-    "hqLinkLabel": "Về trang chủ WeMD Aesthetic"
+    "hqLinkLabel": "Về trang chủ WeMD Aesthetic",
+    "parkingSupport": "Hỗ trợ chỗ đậu xe",
+    "wellnessTitle": "Chăm sóc Wellness"
   },
   "Faq": {
     "categories": {
@@ -836,5 +905,23 @@
     "noticeLine": "Văn bản gốc bằng tiếng Hàn là phiên bản có giá trị pháp lý của tài liệu này.",
     "tocLabel": "Mục lục",
     "effectiveDateLabel": "Ngày hiệu lực"
+  },
+  "BranchDunchon": {
+    "greetingBody": [
+      "Xin chào. Tôi là Giám đốc chuyên môn của WeMD Aesthetic.",
+      "Dựa trên 15 năm kinh nghiệm và chuyên môn tích lũy, tôi nhìn nhận gương mặt và cơ thể của từng khách hàng bằng 'gu thẩm mỹ' tinh tế riêng của một giám đốc chuyên môn.",
+      "Không chỉ đơn thuần chăm sóc từng vùng riêng lẻ, tôi còn xem xét kỹ lưỡng tỷ lệ khuôn mặt, sự cân đối cơ thể và sự hài hòa tổng thể để tìm ra vẻ đẹp phù hợp nhất với từng người.",
+      "Dựa trên kỹ thuật tay nghề tinh tế và bí quyết chăm sóc khác biệt, khơi dậy vẻ đẹp vốn có một cách hài hòa hơn — đó chính là giá trị chăm sóc mà WeMD Aesthetic theo đuổi.",
+      "Bằng sự nghiên cứu không ngừng và sự chăm sóc chân thành, tôi sẽ tiếp tục tạo nên những thay đổi tươi đẹp dành riêng cho bạn.",
+      "Nơi tìm kiếm sự cân bằng và giá trị vẻ đẹp của riêng bạn, đó chính là WeMD Aesthetic. Xin cảm ơn."
+    ],
+    "bio": [
+      "Tốt nghiệp ngành Thiết kế làm đẹp",
+      "Nguyên Giám đốc 약손명가",
+      "Nguyên Giám đốc 결이고은",
+      "Điều hành spa cá nhân 4 năm",
+      "Hiện là Giám đốc chuyên môn WeMD Aesthetic"
+    ],
+    "readMore": "Xem thêm"
   }
 }

@@ -11,13 +11,22 @@ export type BranchDirector = {
   photo?: string; // "/branches/dunchon/director.jpg" (대표 1장, 하위 호환용)
   photos?: string[]; // 자료 추가되면 이 배열에 더 넣으면 됨(0-11-7-1)
   quote?: string; // 대표원장 한마디
-  bio?: string[]; // 이력·자격 목록
+  bio?: string[]; // 이력·자격 목록(한국어 원문, 번역 키가 없는 지점의 기본값으로 사용)
   bioIsSample?: boolean; // true면 bio가 실제 확인 전 샘플 문구 — main 머지 금지(0-11-7-4)
+  greetingPhoto?: string; // 0-20-2-2: 대표원장 한마디 섹션 사진. 헤드라인·본문은 i18nKey 네임스페이스(messages)에서 가져옴
+  careerPhoto?: string; // 0-20-2-3: 이력·자격 섹션 사진
 };
 
 export type BranchHands = {
-  media: string[]; // 손 사진/영상 경로. 비어 있으면 "자료 대기" 박스로 표시
+  media: string[]; // 손 사진/영상 경로. 비어 있으면 브랜드 손 스케치를 기본값으로 표시(0-21-1)
   caption?: string;
+  // 0-20-2-4: 둔촌점처럼 실사가 준비된 지점의 손 섹션 배치(손 문안 A안 아래 bridge→main→pinky 순서).
+  // 이 필드들이 있으면 위 media/caption 대신 이 레이아웃을 쓴다.
+  bridge?: string; // 얼굴→손 연결 컷
+  main?: string; // 두 손 메인(새끼손가락 보이는 컷), 세로 원본
+  mainSquare?: string; // PC용 정사각 크롭(같은 사진)
+  pinky?: string; // 새끼손가락 확대(스크롤 줌인), 설명은 HandStory.pinkyCaption
+  texture?: string; // 보조 컷(질감)
 };
 
 export type BranchInstagram = {
@@ -68,13 +77,16 @@ export type Branch = {
   // 영업시간(요일별) — 화면 표용. 없으면 hours 문자열만 사용.
   businessHours?: BranchHours[];
   holidayNote?: string;
-  parking?: string;
+  parking?: boolean; // true면 BranchDetail.parkingSupport(번역됨) 노출(0-20-2-6)
 
   // 추가 필드
   photos?: string[];
   director?: BranchDirector;
   hands?: BranchHands;
   mapEmbedUrl?: string; // iframe용 embed URL (있으면 최우선 사용)
+  // 0-20-2-2: 대표원장 한마디 섹션 헤드라인·본문, 이력(bio)을 messages의 이 네임스페이스에서 가져옴.
+  // 없으면 director.bio(한국어 원문)만 쓰고 한마디 섹션은 숨김.
+  i18nKey?: string;
 
   // 이 지점의 대표 관리 4개(programs 데이터의 slug를 재사용, 새 문구 작성 금지)
   featuredPrograms?: string[];
@@ -112,7 +124,7 @@ export const BRANCHES: Branch[] = [
       { day: "일", open: "-", close: "-" },
     ],
     holidayNote: "공휴일은 별도 공지",
-    parking: "20분 주차 지원",
+    parking: true,
 
     photos: [
       "/branches/dunchon/01.jpg",
@@ -121,26 +133,36 @@ export const BRANCHES: Branch[] = [
       "/branches/dunchon/04.jpg",
     ],
 
+    i18nKey: "BranchDunchon",
+
     director: {
       name: "신 예 나",
       title: "대표원장",
-      photo: "/branches/dunchon/director.jpg",
-      photos: ["/branches/dunchon/director.jpg"],
+      photo: "/branches/dunchon/director-hero.jpg",
+      photos: ["/branches/dunchon/director-hero.jpg"],
       quote: "15년 경력으로 고객님만의 황금비율을 찾아드립니다.",
+      greetingPhoto: "/branches/dunchon/director-greeting.jpg",
+      careerPhoto: "/branches/dunchon/director-career.jpg",
       bio: [
-        "피부관리 경력 15년 (샘플)",
-        "피부미용사 국가자격 보유 (샘플)",
-        "얼굴 윤곽·경락 관리 전문 (샘플)",
-        "위엠디에스테틱 둔촌본점 대표원장 (샘플)",
+        "뷰티디자인과 졸업",
+        "약손명가 전 원장",
+        "결이고은 전 원장",
+        "개인샵 4년 운영",
+        "현 위엠디 에스테틱 대표원장",
       ],
-      bioIsSample: true,
+      bioIsSample: false,
     },
 
     hands: {
-      media: [], // 자료 오기 전 — 비워두면 "자료 대기" 박스로 표시(0-11-7-2)
+      media: [],
+      bridge: "/branches/dunchon/director-hands-bridge.jpg",
+      main: "/branches/dunchon/hands-main.jpg",
+      mainSquare: "/branches/dunchon/hands-main-square.jpg",
+      pinky: "/branches/dunchon/hands-pinky.jpg",
+      texture: "/branches/dunchon/hands-texture.jpg",
     },
 
-    featuredPrograms: ["face-slimming", "face-vline", "runner-recovery", "golf"],
+    featuredPrograms: ["face-vline", "face-slimming", "face-balance", "wedding", "wellness-group"],
     priceOverrides: {},
 
     socials: {

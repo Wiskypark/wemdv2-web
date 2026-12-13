@@ -13,9 +13,7 @@ export default function HandMedia({ media = [] }: Props) {
 
   if (media.length === 0) {
     return (
-      <div className="mx-auto w-full max-w-2xl">
-        <HandSketchImage variant="main" className="w-full rounded-[20px] object-contain" />
-      </div>
+      <HandSketchImage variant="main" className="mx-auto aspect-[1199/1312] w-full max-w-2xl rounded-[20px]" />
     );
   }
 

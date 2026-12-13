@@ -102,7 +102,7 @@ export default function HomePage() {
             <div className="mx-auto max-w-6xl px-4 pb-16 md:pb-24 text-center">
               <HandSketchImage
                 variant="main"
-                className="mx-auto w-full max-w-2xl object-contain"
+                className="mx-auto aspect-[1199/1312] w-full max-w-2xl rounded-[20px]"
               />
               {hqHandLineApproved ? (
                 <p className="mt-6 text-[16px] leading-relaxed text-zinc-700 md:text-[18px]">

@@ -92,23 +92,23 @@ export default function HomePage() {
             </div>
           </section>
 
+          {/* 0-23-1: Brand Story 손 구간 — PC는 왼쪽 글/오른쪽 스케치(좌우), 모바일은 위아래 */}
           <section className="bg-white">
-            <div className="mx-auto max-w-6xl px-4 py-10">
-              <HandCopy leadLarge />
-            </div>
-          </section>
-
-          <section className="bg-white">
-            <div className="mx-auto max-w-6xl px-4 pb-16 md:pb-24 text-center">
-              <HandSketchImage
-                variant="main"
-                className="mx-auto aspect-[1199/1312] w-full max-w-2xl rounded-[20px]"
-              />
-              {hqHandLineApproved ? (
-                <p className="mt-6 text-[16px] leading-relaxed text-zinc-700 md:text-[18px]">
-                  {tHand("hqLine")}
-                </p>
-              ) : null}
+            <div className="mx-auto max-w-6xl px-4 py-10 md:py-16">
+              <div className="grid gap-10 md:grid-cols-2 md:items-center md:gap-12">
+                <HandCopy leadLarge />
+                <div className="text-center">
+                  <HandSketchImage
+                    variant="main"
+                    className="mx-auto aspect-[1199/1312] w-full max-w-md rounded-[20px] md:max-w-none"
+                  />
+                  {hqHandLineApproved ? (
+                    <p className="mt-6 text-[16px] leading-relaxed text-zinc-700 md:text-[18px]">
+                      {tHand("hqLine")}
+                    </p>
+                  ) : null}
+                </div>
+              </div>
             </div>
           </section>
 

@@ -10,23 +10,21 @@ export type BranchDirector = {
   title?: string; // "대표원장"
   photo?: string; // "/branches/dunchon/director.jpg" (대표 1장, 하위 호환용)
   photos?: string[]; // 자료 추가되면 이 배열에 더 넣으면 됨(0-11-7-1)
-  quote?: string; // 대표원장 한마디
   bio?: string[]; // 이력·자격 목록(한국어 원문, 번역 키가 없는 지점의 기본값으로 사용)
   bioIsSample?: boolean; // true면 bio가 실제 확인 전 샘플 문구 — main 머지 금지(0-11-7-4)
-  greetingPhoto?: string; // 0-20-2-2: 대표원장 한마디 섹션 사진. 헤드라인·본문은 i18nKey 네임스페이스(messages)에서 가져옴
   careerPhoto?: string; // 0-20-2-3: 이력·자격 섹션 사진
 };
 
 export type BranchHands = {
   media: string[]; // 손 사진/영상 경로. 비어 있으면 브랜드 손 스케치를 기본값으로 표시(0-21-1)
   caption?: string;
-  // 0-20-2-4: 둔촌점처럼 실사가 준비된 지점의 손 섹션 배치(손 문안 A안 아래 bridge→main→pinky 순서).
+  // 0-23-4: 둔촌점처럼 실사가 준비된 지점의 손 섹션 배치(왼쪽 손 문안 A안, 오른쪽 사진 묶음).
   // 이 필드들이 있으면 위 media/caption 대신 이 레이아웃을 쓴다.
-  bridge?: string; // 얼굴→손 연결 컷
-  main?: string; // 두 손 메인(새끼손가락 보이는 컷), 세로 원본
+  bridge?: string; // 얼굴→손 연결 컷(사진 묶음의 앞쪽, 가장 크게)
+  main?: string; // 두 손 메인(새끼손가락 보이는 컷), 세로 원본. 캡션은 HandStory.pinkyCaption
   mainSquare?: string; // PC용 정사각 크롭(같은 사진)
-  pinky?: string; // 새끼손가락 확대(스크롤 줌인), 설명은 HandStory.pinkyCaption
-  texture?: string; // 보조 컷(질감)
+  pinky?: string; // 새끼손가락 확대 — 0-23-3로 페이지에서 뺌(파일은 보존)
+  texture?: string; // 겹친 손 질감 컷(사진 묶음의 뒤쪽)
 };
 
 export type BranchInstagram = {
@@ -140,8 +138,6 @@ export const BRANCHES: Branch[] = [
       title: "대표원장",
       photo: "/branches/dunchon/director-hero.jpg",
       photos: ["/branches/dunchon/director-hero.jpg"],
-      quote: "15년 경력으로 고객님만의 황금비율을 찾아드립니다.",
-      greetingPhoto: "/branches/dunchon/director-greeting.jpg",
       careerPhoto: "/branches/dunchon/director-career.jpg",
       bio: [
         "뷰티디자인과 졸업",

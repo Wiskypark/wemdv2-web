@@ -5,13 +5,11 @@ import { useCallback, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { BRANCHES } from "@/config/branches";
 import { PROGRAM_CATALOG, PROGRAM_CATALOG_LIST, WELLNESS_SLUGS, type ProgramCatalogEntry } from "@/config/programCatalog";
-import { yeonwoo } from "@/app/fonts";
 import ReviewsSection from "@/components/sections/ReviewsSection";
 import StoreAmbienceSection from "@/components/sections/StoreAmbienceSection";
 import CtaButton from "@/components/booking/CtaButton";
 import ProgramDetailModal from "@/components/branch/ProgramDetailModal";
 import WellnessModal from "@/components/branch/WellnessModal";
-import DirectorGreeting from "@/components/branch/DirectorGreeting";
 import HandStory from "@/components/brand/HandStory";
 import HandsRealSection from "@/components/brand/HandsRealSection";
 import HandSketchImage from "@/components/brand/HandSketchImage";
@@ -47,6 +45,9 @@ export default function BranchDetailPage({ params }: Props) {
     () => (branch?.photos ?? []).map((src, i) => ({ src, alt: `${branch?.name ?? ""} ${i + 1}` })),
     [branch]
   );
+
+  // 0-23-2: 대표원장 한마디 본문(히어로에 합침). i18nKey 네임스페이스가 있는 지점만 노출.
+  const greetingBody = branch?.i18nKey === "BranchDunchon" ? (tBranch.raw("greetingBody") as string[]) : [];
 
   const directorInstagram = useMemo(
     () => branch?.socials?.instagram?.find((a) => a.role === "director"),
@@ -110,10 +111,10 @@ export default function BranchDetailPage({ params }: Props) {
 
   return (
     <main className="bg-white">
-      {/* ===== 1) 대표원장 히어로 ===== */}
+      {/* ===== 1) 대표원장 히어로 + 한마디 (0-23-2: 합침) ===== */}
       <section id="hero" className="relative overflow-hidden bg-zinc-900">
-        <div className="mx-auto grid max-w-6xl gap-0 md:grid-cols-2 md:gap-8 md:px-4">
-          <div className="relative aspect-[4/5] w-full md:aspect-auto md:h-[520px] md:rounded-[28px]">
+        <div className="mx-auto grid max-w-6xl gap-0 md:grid-cols-2 md:items-start md:gap-8 md:px-4">
+          <div className="relative aspect-[4/5] w-full md:aspect-auto md:h-[520px] md:self-start md:rounded-[28px]">
             {directorPhotos.length > 0 ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -127,43 +128,29 @@ export default function BranchDetailPage({ params }: Props) {
                 {t("directorPhotoPreparing")}
               </div>
             )}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent md:hidden" />
-
-            {/* 모바일: 사진 위 글 겹침 */}
-            <div className="absolute inset-x-0 bottom-0 p-6 text-white md:hidden">
-              <div className="text-[12px] font-semibold tracking-[0.22em] text-white/70">
-                {isFlagship ? "FLAGSHIP" : "BRANCH"}
-              </div>
-              <h1 className="mt-2 text-[26px] font-semibold tracking-tight">{branch.name}</h1>
-              {director?.quote ? (
-                <p className={`mt-3 text-[16px] leading-relaxed ${yeonwoo.className}`}>“{director.quote}”</p>
-              ) : null}
-              <div className="mt-3 flex items-center gap-2 text-[13px] text-white/80">
-                {director?.title ?? t("defaultDirectorTitle")} {director?.name ?? ""}
-                {directorInstagram ? (
-                  <a
-                    href={`https://www.instagram.com/${directorInstagram.handle}/`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${director?.name ?? t("defaultDirectorTitle")} Instagram`}
-                  >
-                    <InstagramGlyph size={29} />
-                  </a>
-                ) : null}
-              </div>
-            </div>
           </div>
 
-          {/* PC: 우측 글 */}
-          <div className="hidden flex-col justify-center py-10 text-white md:flex">
+          {/* 글: 모바일·PC 공통(사진 아래 → 오른쪽) */}
+          <div className="flex flex-col px-6 py-8 text-white md:max-w-[460px] md:px-0 md:py-10">
             <div className="text-[12px] font-semibold tracking-[0.22em] text-white/60">
               {isFlagship ? "FLAGSHIP" : "BRANCH"}
             </div>
-            <h1 className="mt-3 text-[40px] font-semibold tracking-tight">{branch.name}</h1>
-            {branch.short ? <p className="mt-2 text-[15px] text-white/70">{branch.short}</p> : null}
+            <h1 className="mt-3 text-[28px] font-semibold tracking-tight md:text-[40px]">{branch.name}</h1>
+            {branch.short ? <p className="mt-2 text-[14px] text-white/70 md:text-[15px]">{branch.short}</p> : null}
 
-            {director?.quote ? (
-              <p className={`mt-8 max-w-md text-[26px] leading-relaxed ${yeonwoo.className}`}>“{director.quote}”</p>
+            {greetingBody.length > 0 ? (
+              <div className="mt-8 space-y-4">
+                <p className="text-[20px] font-semibold leading-snug md:text-[26px]">
+                  We Make Difference.
+                  <br />
+                  우리는 차이를 만듭니다.
+                </p>
+                {greetingBody.map((line, i) => (
+                  <p key={i} className="text-[14px] leading-relaxed text-white/85 md:text-[15px]">
+                    {line}
+                  </p>
+                ))}
+              </div>
             ) : null}
 
             <div className="mt-8 flex items-center gap-2 text-[14px] text-white/80">
@@ -184,19 +171,7 @@ export default function BranchDetailPage({ params }: Props) {
         </div>
       </section>
 
-      {/* ===== 2) 대표원장 한마디 (0-20-2-2) ===== */}
-      {director?.greetingPhoto ? (
-        <section className="bg-white">
-          <div className="mx-auto max-w-6xl px-4 py-10 md:py-16">
-            <SectionLabel text="GREETING" />
-            <div className="mt-5">
-              <DirectorGreeting photo={director.greetingPhoto} directorName={director.name} />
-            </div>
-          </div>
-        </section>
-      ) : null}
-
-      {/* ===== 3) 원장 소개 ===== */}
+      {/* ===== 2) 원장 소개 ===== */}
       {director?.bio && director.bio.length > 0 ? (
         <section id="director" className="scroll-mt-[64px] bg-zinc-50">
           <div className="mx-auto max-w-6xl px-4 py-10 md:py-16">
@@ -239,13 +214,13 @@ export default function BranchDetailPage({ params }: Props) {
             />
           </div>
           <div className="mt-5">
-            {branch.hands?.main ? (
+            {branch.hands?.main && branch.hands.texture ? (
               <HandsRealSection
                 bridge={branch.hands.bridge!}
+                career={director?.careerPhoto ?? branch.hands.bridge!}
+                texture={branch.hands.texture}
                 main={branch.hands.main}
                 mainSquare={branch.hands.mainSquare}
-                pinky={branch.hands.pinky!}
-                texture={branch.hands.texture}
               />
             ) : (
               <HandStory media={branch.hands?.media} />

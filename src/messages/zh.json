@@ -133,7 +133,12 @@
     ],
     "mediaPlaceholder": "素材待补充：院长双手照片/视频",
     "mediaAlt": "院长的手",
-    "pinkyCaption": "15年来，每天包裹顾客脸庞的双手。弯曲的小拇指，是那段岁月的记录。"
+    "pinkyCaption": "15年来，每天包裹顾客脸庞的双手。弯曲的小拇指，是那段岁月的记录。",
+    "collageAlt": {
+      "director": "WeMD屯村店代表院长",
+      "hands": "代表院长的手",
+      "space": "WeMD屯村店内部"
+    }
   },
   "HandSketch": {
     "alt": "描绘WeMD代表院长双手的铅笔素描",

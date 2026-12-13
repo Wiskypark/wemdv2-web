@@ -18,13 +18,6 @@ export type BranchDirector = {
 export type BranchHands = {
   media: string[]; // 손 사진/영상 경로. 비어 있으면 브랜드 손 스케치를 기본값으로 표시(0-21-1)
   caption?: string;
-  // 0-23-4: 둔촌점처럼 실사가 준비된 지점의 손 섹션 배치(왼쪽 손 문안 A안, 오른쪽 사진 묶음).
-  // 이 필드들이 있으면 위 media/caption 대신 이 레이아웃을 쓴다.
-  bridge?: string; // 얼굴→손 연결 컷(사진 묶음의 앞쪽, 가장 크게)
-  main?: string; // 두 손 메인(새끼손가락 보이는 컷), 세로 원본. 캡션은 HandStory.pinkyCaption
-  mainSquare?: string; // PC용 정사각 크롭(같은 사진)
-  pinky?: string; // 새끼손가락 확대 — 0-23-3로 페이지에서 뺌(파일은 보존)
-  texture?: string; // 겹친 손 질감 컷(사진 묶음의 뒤쪽)
 };
 
 export type BranchInstagram = {
@@ -150,12 +143,7 @@ export const BRANCHES: Branch[] = [
     },
 
     hands: {
-      media: [],
-      bridge: "/branches/dunchon/director-hands-bridge.jpg",
-      main: "/branches/dunchon/hands-main.jpg",
-      mainSquare: "/branches/dunchon/hands-main-square.jpg",
-      pinky: "/branches/dunchon/hands-pinky.jpg",
-      texture: "/branches/dunchon/hands-texture.jpg",
+      media: [], // 0-24-3: 실제 손 섹션은 HandsRealSection(사진 콜라주, public/branches/dunchon/collage/)이 전담
     },
 
     featuredPrograms: ["face-vline", "face-slimming", "face-balance", "wedding", "wellness-group"],

@@ -113,14 +113,14 @@ export default function BranchDetailPage({ params }: Props) {
     <main className="bg-white">
       {/* ===== 1) 대표원장 히어로 + 한마디 (0-23-2: 합침) ===== */}
       <section id="hero" className="relative overflow-hidden bg-zinc-900">
-        <div className="mx-auto grid max-w-6xl gap-0 md:grid-cols-2 md:items-start md:gap-8 md:px-4">
-          <div className="relative aspect-[4/5] w-full md:aspect-auto md:h-[520px] md:self-start md:rounded-[28px]">
+        <div className="mx-auto grid max-w-6xl gap-0 md:grid-cols-2 md:items-stretch md:gap-8 md:px-4">
+          <div className="relative aspect-[4/5] w-full md:aspect-auto md:h-full md:rounded-[28px]">
             {directorPhotos.length > 0 ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={directorPhotos[0]}
                 alt={`${director?.name ?? branch.name} ${t("defaultDirectorTitle")}`}
-                className="h-full w-full object-cover md:rounded-[28px]"
+                className="h-full w-full object-cover object-[50%_25%] md:rounded-[28px]"
                 draggable={false}
               />
             ) : (
@@ -131,7 +131,7 @@ export default function BranchDetailPage({ params }: Props) {
           </div>
 
           {/* 글: 모바일·PC 공통(사진 아래 → 오른쪽) */}
-          <div className="flex flex-col px-6 py-8 text-white md:max-w-[460px] md:px-0 md:py-10">
+          <div className="flex flex-col px-6 py-8 text-white md:max-w-[min(460px,calc(100vw-620px))] md:px-0 md:py-10">
             <div className="text-[12px] font-semibold tracking-[0.22em] text-white/60">
               {isFlagship ? "FLAGSHIP" : "BRANCH"}
             </div>
@@ -214,14 +214,8 @@ export default function BranchDetailPage({ params }: Props) {
             />
           </div>
           <div className="mt-5">
-            {branch.hands?.main && branch.hands.texture ? (
-              <HandsRealSection
-                bridge={branch.hands.bridge!}
-                career={director?.careerPhoto ?? branch.hands.bridge!}
-                texture={branch.hands.texture}
-                main={branch.hands.main}
-                mainSquare={branch.hands.mainSquare}
-              />
+            {branch?.i18nKey === "BranchDunchon" ? (
+              <HandsRealSection />
             ) : (
               <HandStory media={branch.hands?.media} />
             )}

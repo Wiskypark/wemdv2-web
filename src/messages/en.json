@@ -133,7 +133,12 @@
     ],
     "mediaPlaceholder": "Pending: lead director's hand photo/video",
     "mediaAlt": "Lead director's hands",
-    "pinkyCaption": "15 years of hands that have held every client's face, every day. The bent little finger is the record of that time."
+    "pinkyCaption": "15 years of hands that have held every client's face, every day. The bent little finger is the record of that time.",
+    "collageAlt": {
+      "director": "WeMD Dunchon Lead Director",
+      "hands": "The Lead Director's hands",
+      "space": "Inside WeMD Dunchon"
+    }
   },
   "HandSketch": {
     "alt": "Pencil sketch of WeMD's lead director's hands",

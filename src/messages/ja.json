@@ -133,7 +133,12 @@
     ],
     "mediaPlaceholder": "資料準備中：代表院長の手の写真/映像",
     "mediaAlt": "代表院長の手",
-    "pinkyCaption": "15年間、毎日お客様の顔を包んできた手。曲がった小指は、その時間の記録です。"
+    "pinkyCaption": "15年間、毎日お客様の顔を包んできた手。曲がった小指は、その時間の記録です。",
+    "collageAlt": {
+      "director": "WeMD屯村店代表院長",
+      "hands": "代表院長の手",
+      "space": "WeMD屯村店内部"
+    }
   },
   "HandSketch": {
     "alt": "WeMD代表院長の手を描いた鉛筆スケッチ",

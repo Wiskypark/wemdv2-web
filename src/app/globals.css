@@ -19,4 +19,6 @@ html, body {
 
 body {
   -webkit-overflow-scrolling: touch;
+  /* 0-24: 한국어(등 CJK) 문단이 단어 중간에서 줄바꿈되지 않게. 공백 기반 언어에는 영향 없음 */
+  word-break: keep-all;
 }

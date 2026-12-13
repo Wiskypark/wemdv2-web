@@ -133,7 +133,12 @@
     ],
     "mediaPlaceholder": "Đang chờ tài liệu: hình ảnh/video đôi tay Giám đốc chuyên môn",
     "mediaAlt": "Đôi tay Giám đốc chuyên môn",
-    "pinkyCaption": "15 năm, đôi bàn tay mỗi ngày ôm trọn gương mặt khách hàng. Ngón út cong là dấu ấn của khoảng thời gian ấy."
+    "pinkyCaption": "15 năm, đôi bàn tay mỗi ngày ôm trọn gương mặt khách hàng. Ngón út cong là dấu ấn của khoảng thời gian ấy.",
+    "collageAlt": {
+      "director": "Giám đốc chuyên môn WeMD Dunchon",
+      "hands": "Đôi tay của Giám đốc chuyên môn",
+      "space": "Không gian bên trong WeMD Dunchon"
+    }
   },
   "HandSketch": {
     "alt": "Phác thảo bút chì đôi tay của Giám đốc chuyên môn WeMD",

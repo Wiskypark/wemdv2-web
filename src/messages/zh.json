@@ -130,6 +130,10 @@
     "mediaPlaceholder": "素材待补充：院长双手照片/视频",
     "mediaAlt": "院长的手"
   },
+  "HandSketch": {
+    "alt": "描绘WeMD代表院长双手的铅笔素描",
+    "hqLine": "WeMD的手，始于代表院长本人的双手。"
+  },
   "HandWays": [
     {
       "title": "先用手感知",

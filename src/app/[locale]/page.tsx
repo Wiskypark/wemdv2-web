@@ -6,7 +6,8 @@ import { useTranslations } from "next-intl";
 import Header from "@/components/header/Header";
 import BrandTitleHeader from "@/components/brand/BrandTitleHeader";
 import HandCopy from "@/components/brand/HandCopy";
-import HandMedia from "@/components/brand/HandMedia";
+import HandSketchImage from "@/components/brand/HandSketchImage";
+import { hqHandLineApproved } from "@/config/brand";
 import BrandStorySection from "@/components/brand/BrandStorySection";
 import ProgramCategoriesSection from "@/components/sections/ProgramCategoriesSection";
 import CareApproachSection from "@/components/sections/CareApproachSection";
@@ -21,6 +22,7 @@ const HEADER_H = 78;
 
 export default function HomePage() {
   const t = useTranslations("Meta");
+  const tHand = useTranslations("HandSketch");
 
   return (
     <>
@@ -97,8 +99,16 @@ export default function HomePage() {
           </section>
 
           <section className="bg-white">
-            <div className="mx-auto max-w-6xl px-4 pb-16 md:pb-24">
-              <HandMedia />
+            <div className="mx-auto max-w-6xl px-4 pb-16 md:pb-24 text-center">
+              <HandSketchImage
+                variant="main"
+                className="mx-auto w-full max-w-2xl object-contain"
+              />
+              {hqHandLineApproved ? (
+                <p className="mt-6 text-[16px] leading-relaxed text-zinc-700 md:text-[18px]">
+                  {tHand("hqLine")}
+                </p>
+              ) : null}
             </div>
           </section>
 

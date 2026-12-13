@@ -1,9 +1,10 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import HandSketchImage from "./HandSketchImage";
 
 type Props = {
-  media?: string[]; // 손 사진/영상. 없으면 회색 "자료 대기" 박스
+  media?: string[]; // 손 사진/영상. 없으면 브랜드 손 스케치를 기본값으로 표시(0-21-1)
 };
 
 // 0-15-3, 0-13-2: 손 사진/영상 구역(전체 폭).
@@ -12,8 +13,8 @@ export default function HandMedia({ media = [] }: Props) {
 
   if (media.length === 0) {
     return (
-      <div className="flex h-[180px] w-full items-center justify-center rounded-[20px] bg-zinc-100 text-[14px] text-zinc-500 md:h-[280px]">
-        {t("mediaPlaceholder")}
+      <div className="mx-auto w-full max-w-2xl">
+        <HandSketchImage variant="main" className="w-full rounded-[20px] object-contain" />
       </div>
     );
   }

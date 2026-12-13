@@ -11,6 +11,7 @@ import StoreAmbienceSection from "@/components/sections/StoreAmbienceSection";
 import CtaButton from "@/components/booking/CtaButton";
 import ProgramDetailModal from "@/components/branch/ProgramDetailModal";
 import HandStory from "@/components/brand/HandStory";
+import HandSketchImage from "@/components/brand/HandSketchImage";
 import InstagramGlyph from "@/components/common/InstagramGlyph";
 
 const ACCENT = "#B71919";
@@ -172,7 +173,13 @@ export default function BranchDetailPage({ params }: Props) {
       {/* ===== 2) 손 구간 (0-13-2: 본사 홈과 같은 문안 공유) ===== */}
       <section className="bg-white">
         <div className="mx-auto max-w-6xl px-4 py-10 md:py-16">
-          <SectionLabel text="HANDS" />
+          <div className="flex items-center gap-3">
+            <SectionLabel text="HANDS" />
+            <HandSketchImage
+              variant="single"
+              className="h-10 w-10 rounded-full object-cover md:h-12 md:w-12"
+            />
+          </div>
           <div className="mt-5">
             <HandStory media={branch.hands?.media} />
           </div>

@@ -130,6 +130,10 @@
     "mediaPlaceholder": "Pending: lead director's hand photo/video",
     "mediaAlt": "Lead director's hands"
   },
+  "HandSketch": {
+    "alt": "Pencil sketch of WeMD's lead director's hands",
+    "hqLine": "WeMD's hands began with our lead director's own hands."
+  },
   "HandWays": [
     {
       "title": "We read with our hands first",

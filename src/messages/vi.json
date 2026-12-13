@@ -130,6 +130,10 @@
     "mediaPlaceholder": "Đang chờ tài liệu: hình ảnh/video đôi tay Giám đốc chuyên môn",
     "mediaAlt": "Đôi tay Giám đốc chuyên môn"
   },
+  "HandSketch": {
+    "alt": "Phác thảo bút chì đôi tay của Giám đốc chuyên môn WeMD",
+    "hqLine": "Đôi tay của WeMD bắt đầu từ chính đôi tay của Giám đốc chuyên môn."
+  },
   "HandWays": [
     {
       "title": "Cảm nhận bằng tay trước tiên",

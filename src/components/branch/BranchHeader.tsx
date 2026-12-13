@@ -26,7 +26,7 @@ export default function BranchHeader({ branch }: Props) {
     { id: "reviews", label: t("anchorReviews") },
     { id: "store", label: t("anchorStore") },
     { id: "location", label: t("anchorLocation") },
-  ] as const;
+  ].filter((a) => a.id !== "director" || branch.showDirectorBio);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string>(BRANCH_ANCHOR_IDS[0]);
   const cameFromHq = useCameFromHq();

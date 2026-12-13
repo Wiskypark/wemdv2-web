@@ -78,6 +78,8 @@ export type Branch = {
   // 0-20-2-2: 대표원장 한마디 섹션 헤드라인·본문, 이력(bio)을 messages의 이 네임스페이스에서 가져옴.
   // 없으면 director.bio(한국어 원문)만 쓰고 한마디 섹션은 숨김.
   i18nKey?: string;
+  // 0-25: DIRECTOR(이력) 구간 노출 여부. 기본 false(숨김) — 데이터(bio, careerPhoto)는 그대로 두고 화면만 숨김.
+  showDirectorBio?: boolean;
 
   // 이 지점의 대표 관리 4개(programs 데이터의 slug를 재사용, 새 문구 작성 금지)
   featuredPrograms?: string[];
@@ -125,6 +127,7 @@ export const BRANCHES: Branch[] = [
     ],
 
     i18nKey: "BranchDunchon",
+    showDirectorBio: false, // 0-25: 이력 5줄·복도 사진 구간 내용 부실 — 지우지 말고 숨김
 
     director: {
       name: "신 예 나",

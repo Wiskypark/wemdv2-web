@@ -171,8 +171,8 @@ export default function BranchDetailPage({ params }: Props) {
         </div>
       </section>
 
-      {/* ===== 2) 원장 소개 ===== */}
-      {director?.bio && director.bio.length > 0 ? (
+      {/* ===== 2) 원장 소개 (0-25: showDirectorBio가 true일 때만) ===== */}
+      {branch.showDirectorBio && director?.bio && director.bio.length > 0 ? (
         <section id="director" className="scroll-mt-[64px] bg-zinc-50">
           <div className="mx-auto max-w-6xl px-4 py-10 md:py-16">
             <SectionLabel text="DIRECTOR" />

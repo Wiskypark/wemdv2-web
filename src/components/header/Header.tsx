@@ -17,6 +17,7 @@ import {
   type NavItem,
   type NavMega,
 } from "@/config/nav";
+import { FRANCHISE_ENABLED } from "@/config/franchise";
 import { cn } from "@/lib/cn";
 import MembershipModal from "@/components/membership/MembershipModal";
 import CtaButton from "@/components/booking/CtaButton";
@@ -451,12 +452,14 @@ function FullHeaderGroups({
           {t("branchInfo")}
         </a>
 
-        <a
-          href="/franchise"
-          className={cn("whitespace-nowrap text-[14px] font-semibold transition-colors", topText, topTextHover)}
-        >
-          {t("franchiseInquiry")}
-        </a>
+        {FRANCHISE_ENABLED ? (
+          <a
+            href="/franchise"
+            className={cn("whitespace-nowrap text-[14px] font-semibold transition-colors", topText, topTextHover)}
+          >
+            {t("franchiseInquiry")}
+          </a>
+        ) : null}
 
         <LanguageSwitcher className="shrink-0" />
       </div>

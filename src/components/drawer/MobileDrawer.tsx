@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { getDrawerInfoLinks, getDrawerRoutes } from "./drawerData";
 import MembershipModal from "@/components/membership/MembershipModal";
 import LanguageSwitcher from "@/components/common/LanguageSwitcher";
+import { FRANCHISE_ENABLED } from "@/config/franchise";
 
 const ACCENT = "#B71919";
 
@@ -205,9 +206,11 @@ export default function MobileDrawer({ open, onClose }: Props) {
                 <DrawerLink href={DRAWER_INFO_LINKS.branches.href} onClick={onClose}>
                   {DRAWER_INFO_LINKS.branches.label}
                 </DrawerLink>
-                <DrawerLink href={DRAWER_INFO_LINKS.franchise.href} onClick={onClose}>
-                  {DRAWER_INFO_LINKS.franchise.label}
-                </DrawerLink>
+                {FRANCHISE_ENABLED ? (
+                  <DrawerLink href={DRAWER_INFO_LINKS.franchise.href} onClick={onClose}>
+                    {DRAWER_INFO_LINKS.franchise.label}
+                  </DrawerLink>
+                ) : null}
 
                 <div className="px-4 py-2">
                   <LanguageSwitcher

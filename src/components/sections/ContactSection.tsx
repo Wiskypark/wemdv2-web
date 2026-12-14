@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import CtaButton from "@/components/booking/CtaButton";
 import InstagramGlyph from "@/components/common/InstagramGlyph";
 import { HQ_INSTAGRAM } from "@/config/site";
+import { FRANCHISE_ENABLED } from "@/config/franchise";
 
 const ACCENT = "#B71919";
 
@@ -52,12 +53,21 @@ export default function ContactSection() {
             <InstagramGlyph size={30} decorative />
             {t("instagram")}
           </a>
-          <Link
-            href="/franchise"
-            className="inline-flex h-12 items-center justify-center rounded-full border border-zinc-300 px-6 text-[14px] font-semibold text-zinc-800 hover:border-zinc-400"
-          >
-            {t("franchiseInquiry")}
-          </Link>
+          {FRANCHISE_ENABLED ? (
+            <Link
+              href="/franchise"
+              className="inline-flex h-12 items-center justify-center rounded-full border border-zinc-300 px-6 text-[14px] font-semibold text-zinc-800 hover:border-zinc-400"
+            >
+              {t("franchiseInquiry")}
+            </Link>
+          ) : (
+            <span
+              aria-disabled="true"
+              className="inline-flex h-12 cursor-not-allowed items-center justify-center rounded-full border border-zinc-200 px-6 text-[14px] font-semibold text-zinc-400"
+            >
+              {t("franchiseInquiry")} · {t("franchiseComingSoon")}
+            </span>
+          )}
         </div>
       </div>
     </section>

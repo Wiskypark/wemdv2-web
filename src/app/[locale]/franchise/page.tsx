@@ -1,20 +1,28 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import Header from "@/components/header/Header";
 import Footer from "@/components/footer/Footer";
 import MobileShell from "@/components/_legacy/MobileShell";
 import { CONSULT_CHAT_URL } from "@/config/nav";
-import { FRANCHISE_IS_SAMPLE } from "@/config/franchise";
+import { FRANCHISE_IS_SAMPLE, FRANCHISE_ENABLED, isFranchisePreviewVisible } from "@/config/franchise";
 
 const ACCENT = "#B71919";
 
+// 0-26-1: 검토 전까지 실서비스에서는 noindex(미리보기에서는 계속 보임)
 export const metadata: Metadata = {
   title: "교육·가맹 문의 | 위엠디에스테틱",
   description: "위엠디에스테틱 교육·가맹 문의. 상담을 통해 안내드립니다.",
   alternates: { canonical: "/franchise" },
+  robots: FRANCHISE_ENABLED ? undefined : { index: false, follow: false },
 };
 
 export default async function FranchisePage() {
+  // 0-26-1: FRANCHISE_ENABLED=false면 실서비스에서는 404, 미리보기에서는 계속 보여서 검토 가능하게
+  if (!FRANCHISE_ENABLED && !isFranchisePreviewVisible()) {
+    notFound();
+  }
+
   const t = await getTranslations("Franchise");
   const tCommon = await getTranslations("Common");
   const WHY_CARDS = t.raw("whyCards") as { title: string; body: string }[];

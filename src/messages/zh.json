@@ -1,0 +1,932 @@
+{
+  "Meta": {
+    "title": "小颜护理、身体、肌肤管理 | WeMD美学馆",
+    "description": "从小颜护理到身体、肌肤管理，WeMD美学馆官方网站。总店距江东区芚村洞站仅1分钟。",
+    "ogSiteName": "WeMD美学馆",
+    "heroTitle": "WeMD美学馆官方网站",
+    "heroDesc": "小颜护理、身体、肌肤管理美学馆。总店距江东区芚村洞站1分钟。"
+  },
+  "Common": {
+    "bookNow": "立即预约",
+    "consultChat": "KakaoTalk咨询",
+    "consultShort": "咨询",
+    "viewAll": "查看全部",
+    "viewMore": "前往查看",
+    "membership": "会员卡",
+    "branchInfo": "门店介绍",
+    "franchiseInquiry": "加盟咨询",
+    "faq": "常见问题",
+    "reviews": "顾客评价",
+    "brandStory": "品牌故事",
+    "home": "返回首页",
+    "close": "关闭",
+    "preparing": "筹备中",
+    "wemdAesthetic": "WeMD美学馆"
+  },
+  "Categories": {
+    "face": {
+      "label": "面部护理",
+      "shortLabel": "面部",
+      "sectionTitle": "FACE CARE",
+      "desc": "一次了解精雕轮廓线条与平衡感的面部护理项目。"
+    },
+    "body": {
+      "label": "身体护理",
+      "shortLabel": "身体",
+      "sectionTitle": "BODY CARE",
+      "desc": "基于体质与循环状况，精心塑造理想身体线条。"
+    },
+    "custom": {
+      "label": "重点护理",
+      "shortLabel": "重点",
+      "sectionTitle": "FOCUSED CARE",
+      "desc": "根据需求与身体状态，针对所需部位进行重点护理。"
+    },
+    "skin": {
+      "label": "肌肤方案管理",
+      "shortLabel": "皮肤",
+      "sectionTitle": "SKIN CARE SOLUTION",
+      "desc": "根据肌肤状态与困扰，提供补水、镇定、焕亮及安瓶护理。"
+    }
+  },
+  "Programs": {
+    "face-slimming": "小颜护理",
+    "facial-lifting": "面部提升护理",
+    "face-vline": "V脸塑形护理",
+    "face-balance": "面部均衡护理",
+    "wedding": "婚礼护理",
+    "body-upper": "上半身护理",
+    "body-lower": "下半身护理",
+    "body-sline": "S曲线护理",
+    "round-shoulder": "圆肩改善护理",
+    "apple-hip": "蜜桃臀护理",
+    "runner-recovery": "跑步后修复护理",
+    "golf": "高尔夫护理",
+    "moisture": "补水护理",
+    "trouble": "问题肌护理",
+    "glow": "焕亮护理",
+    "ampoule": "安瓶强化护理",
+    "wellness-part": "养生局部集中护理",
+    "wellness-upper": "养生上半身护理",
+    "wellness-lower": "养生下半身护理",
+    "wellness-full": "养生全身护理"
+  },
+  "Header": {
+    "homeAriaLabel": "返回WeMD首页",
+    "brandLink": "WeMD",
+    "programDetailNote": "各项目详情可在对应页面中查看。"
+  },
+  "Footer": {
+    "companyName": "WeMD IBS株式会社",
+    "addressLine": "总部 首尔特别市江东区良才大路1371号，芚村大厦307室",
+    "telLabel": "电话：02-6959-8989",
+    "copyright": "© 2025 WeMD ibs. All rights reserved.",
+    "privacyPolicy": "隐私政策",
+    "termsOfService": "使用条款",
+    "businessLine": "위엠디아이비에스 주식회사 · 대표 박정현 · 사업자등록번호 446-88-03778"
+  },
+  "Drawer": {
+    "ariaLabel": "移动端菜单",
+    "closeAriaLabel": "关闭菜单",
+    "openAriaLabel": "打开菜单",
+    "program": "项目",
+    "info": "信息",
+    "tagline": "WeMD Aesthetic"
+  },
+  "MobileShell": {
+    "homeAriaLabel": "返回首页",
+    "menuAriaLabel": "菜单",
+    "bookFab": "预约",
+    "scrollTopAriaLabel": "回到顶部"
+  },
+  "FloatingButtons": {
+    "faq": "常见问题",
+    "consult": "咨询",
+    "book": "立即预约",
+    "instagramAriaLabel": "Instagram"
+  },
+  "BrandTitle": {
+    "title": "品牌故事"
+  },
+  "HandStory": {
+    "paragraphs": [
+      [
+        "美丽，始于一双并不美丽的手。"
+      ],
+      [
+        "芭蕾舞者的双脚布满老茧与伤痕。",
+        "正是这双脚，造就了舞台上最美的瞬间。"
+      ],
+      [
+        "WeMD院长的双手亦是如此。",
+        "长年用双手抚触、舒缓顾客的脸庞，",
+        "指节变粗，形态也随之改变。"
+      ],
+      [
+        "我们不会隐藏这双手。",
+        "因为它是为顾客倾注专注与时间的证明。"
+      ]
+    ],
+    "emphasis": [
+      "并不美丽的手",
+      "为顾客倾注专注与时间的证明"
+    ],
+    "mediaPlaceholder": "素材待补充：院长双手照片/视频",
+    "mediaAlt": "院长的手",
+    "pinkyCaption": "15年来，每天包裹顾客脸庞的双手。弯曲的小拇指，是那段岁月的记录。",
+    "collageAlt": {
+      "director": "WeMD屯村店代表院长",
+      "hands": "代表院长的手",
+      "space": "WeMD屯村店内部"
+    }
+  },
+  "HandSketch": {
+    "alt": "描绘WeMD代表院长双手的铅笔素描",
+    "hqLine": "WeMD的手，始于代表院长本人的双手。"
+  },
+  "HandWays": [
+    {
+      "title": "先用手感知",
+      "body": "护理之前，先用指尖确认面部的纹理、浮肿与紧绷部位。"
+    },
+    {
+      "title": "因人而异，因日而变",
+      "body": "即便是相同护理，也会根据当天的状态调整力度与顺序。"
+    },
+    {
+      "title": "传递同样的手感",
+      "body": "将院长的手部技术整理为系统培训，让WeMD每一家门店都以同一标准进行护理。"
+    }
+  ],
+  "BrandStory": {
+    "missionTitle": "WeMD的使命",
+    "missionDesc": "讲述WeMD的品牌理念与核心价值。",
+    "sloganBody": "以人为本，以技术与文化不断延伸，\n用和谐与放松，呈现完整的美学体验。",
+    "ciCaption": "WeMD的细节，始于\"看不见的精致\"。",
+    "more": "更多",
+    "closeToggle": "收起",
+    "imageMissing": "未能找到图片路径。"
+  },
+  "CareApproach": {
+    "eyebrow": "APPROACH",
+    "title": "WeMD护理方式"
+  },
+  "ProgramCategories": {
+    "eyebrow": "PROGRAM",
+    "title": "WeMD护理分类"
+  },
+  "Branches": {
+    "eyebrow": "Branches",
+    "title": "门店介绍",
+    "desc": "选择离您最近的WeMD门店，查看详细信息。",
+    "selectLabel": "选择门店",
+    "flagship": "旗舰店",
+    "branchTag": "门店",
+    "flagshipBadge": "总店",
+    "addressLabel": "地址",
+    "phoneLabel": "电话",
+    "viewBranch": "查看门店",
+    "selectHint": "请在上方下拉菜单中选择门店",
+    "photoPreparing": "照片准备中",
+    "branchPreparing": "门店筹备中",
+    "dunchonOption": "首尔江东区总店",
+    "jamsilOption": "首尔松坡区蚕室店（筹备中）",
+    "yongsanOption": "首尔龙山区汉南店（筹备中）",
+    "listDesc": "请查看WeMD Aesthetic的门店信息。",
+    "hoursLabel": "营业时间"
+  },
+  "Reviews": {
+    "eyebrow": "Review",
+    "title": "顾客真实评价",
+    "desc": "一起来看看在WeMD体验到的变化与满意度。",
+    "moreOnNaver": "查看更多Naver评价",
+    "blogReview": "博客评价",
+    "blogReadMore": "博客评价 · 查看原文",
+    "readMore": "……查看更多",
+    "prevAriaLabel": "上一条评价",
+    "nextAriaLabel": "下一条评价",
+    "branchLabels": {
+      "dunchon": "芚村总店"
+    }
+  },
+  "Contact": {
+    "eyebrow": "Contact",
+    "title": "咨询",
+    "phoneCta": "电话 02-6959-8989",
+    "instagram": "Instagram",
+    "franchiseInquiry": "培训·加盟咨询",
+    "franchiseComingSoon": "敬请期待"
+  },
+  "Membership": {
+    "eyebrow": "MEMBERSHIP",
+    "title": "会员卡介绍",
+    "desc": "通过WeMD会员卡，体验更超值的高端护理。",
+    "periodLabel": "有效期",
+    "benefitLabel": "权益",
+    "periodPrefix": "使用期限",
+    "note": "会员卡的使用期限以付款日为准计算。详细使用条件将于到店咨询时为您说明。",
+    "bookCta": "预约会员卡咨询",
+    "tiers": [
+      {
+        "code": "C-50",
+        "name": "Classic 50 会员卡",
+        "price": "500,000韩元",
+        "benefit": null,
+        "period": "3个月"
+      },
+      {
+        "code": "P-110",
+        "name": "Premium 110 会员卡",
+        "price": "1,000,000韩元",
+        "benefit": "额外赠送10% · 共可使用110万韩元",
+        "period": "6个月"
+      },
+      {
+        "code": "R-220",
+        "name": "Royal 220 会员卡",
+        "price": "2,000,000韩元",
+        "benefit": "额外赠送10% · 共可使用220万韩元 · 赠送高端化妆品",
+        "period": "12个月"
+      }
+    ]
+  },
+  "BranchPicker": {
+    "consultTitle": "请选择要咨询的门店",
+    "bookTitle": "请选择要预约的门店",
+    "select": "选择",
+    "openingSoon": "即将开业"
+  },
+  "ProgramUI": {
+    "tabInfo": "项目介绍",
+    "tabComposition": "护理流程",
+    "tabPrice": "价格",
+    "tabReservation": "预约",
+    "tabFaq": "常见问题",
+    "compositionDesc": "WeMD的护理按照以下流程进行。顺序/构成可能根据个人状态略有调整。",
+    "priceTitle": "护理价格说明",
+    "priceBranchNote": "以屯村本店为准",
+    "reservationNow": "立即预约{title}",
+    "reservationDesc": "将直接跳转至Naver预约页面。",
+    "bookCta": "立即预约",
+    "consultCta": "KakaoTalk咨询",
+    "scrollTopAriaLabel": "回到顶部",
+    "recommendedTitle": "推荐对象",
+    "infoNote": "项目细节可能根据门店/个人状态有所调整。",
+    "processTitle": "护理流程",
+    "stepCount": "共{count}个步骤",
+    "priceDurationLabel": "护理时间{min}分钟",
+    "priceVatIncluded": "含增值税",
+    "priceOnceLabel": "单次价格",
+    "memberPrice": "会员价",
+    "normalPrice": "正常价"
+  },
+  "ProgramDetails": {
+    "face-slimming": {
+      "introTitle": "WeMD 小颜护理",
+      "introBody": "WeMD独创的骨线理疗，无需手术即可自然修饰脸型轮廓，呈现年轻感与小脸效果。",
+      "steps": [
+        "清洁",
+        "肩颈（锁骨）",
+        "头皮",
+        "紧致护理",
+        "骨线护理",
+        "面膜",
+        "收尾"
+      ],
+      "recommendedTargets": [
+        "希望脸部显小的人",
+        "为方脸或颧骨突出而烦恼的人",
+        "希望在不手术的情况下拥有柔和脸型的人",
+        "为脸型偏长或鼻唇沟而烦恼的人",
+        "希望在镜头前更自信的人"
+      ]
+    },
+    "facial-lifting": {
+      "introTitle": "WeMD 面部提升护理",
+      "introBody": "专家细腻的提升手法，无需手术即可打造精致、干净的气质印象。",
+      "steps": [
+        "清洁",
+        "肩颈（锁骨）",
+        "头皮",
+        "紧致护理",
+        "面膜",
+        "收尾"
+      ],
+      "recommendedTargets": [
+        "希望改善脸部松弛感的人",
+        "为妆容不持久而烦恼的人",
+        "希望体验紧致脸部的人",
+        "重要行程前想自然提升第一印象的人",
+        "因疲劳压力导致肤色暗沉的人"
+      ]
+    },
+    "face-vline": {
+      "introTitle": "WeMD V脸塑形护理",
+      "introBody": "WeMD独有的手法兼顾脸部轮廓与平衡，打造更清晰自然的V脸曲线，高端项目。",
+      "steps": [
+        "清洁",
+        "锁骨",
+        "头皮",
+        "脸部线条护理",
+        "面膜",
+        "收尾"
+      ],
+      "recommendedTargets": [
+        "希望脸部线条更柔和的人",
+        "希望拥有清晰V脸线条的人",
+        "因水肿导致脸看起来大的人",
+        "拍照前想整理脸部线条的人",
+        "希望自然拥有小脸效果的人"
+      ]
+    },
+    "face-balance": {
+      "introTitle": "WeMD 面部均衡护理",
+      "introBody": "骨线理疗兼顾脸部与骨盆的黄金比例，和谐完成整体脸型与体态的平衡。",
+      "steps": [
+        "清洁",
+        "骨线理疗",
+        "不对称平衡护理",
+        "面膜",
+        "收尾"
+      ],
+      "recommendedTargets": [
+        "为脸部不对称而烦恼的人",
+        "下巴、颧骨、眼睛位置不对称的人",
+        "希望同时进行小脸与不对称护理的人",
+        "觉得照片中不对称感明显的人"
+      ]
+    },
+    "wedding": {
+      "introTitle": "WeMD 婚礼护理",
+      "introBody": "专为即将举行婚礼及拍摄的客户打造的高端项目，完美呈现最美的脸部线条、紧致感与整体气质。",
+      "steps": [
+        "清洁",
+        "锁骨",
+        "面部提升",
+        "骨线护理",
+        "紧致护理",
+        "头皮",
+        "面膜",
+        "收尾"
+      ],
+      "recommendedTargets": [
+        "即将举行婚礼或婚纱摄影的人",
+        "希望脸部线条更适合婚纱的人",
+        "婚礼前希望改善紧致度和水肿的人",
+        "正在准备人生照片的人",
+        "重要活动前希望达到最佳状态的人"
+      ]
+    },
+    "body-upper": {
+      "introTitle": "WeMD 上半身护理",
+      "introBody": "细致护理背部、肩部、颈部与手臂，无需手术即可自然修饰上半身线条，打造紧致匀称的身形。",
+      "steps": [
+        "背部乳霜",
+        "手臂乳霜",
+        "肩颈",
+        "头皮",
+        "收尾"
+      ],
+      "recommendedTargets": [
+        "为背部、肩部、手臂线条而烦恼的人",
+        "上半身曲线较多导致线条不流畅的人",
+        "背部、肩部肌肉紧绷、感到疲劳紧张的人",
+        "上半身容易浮肿、紧致度下降而烦恼的人",
+        "希望自然改善上半身皮肤紧致度的人"
+      ]
+    },
+    "body-lower": {
+      "introTitle": "WeMD 下半身护理",
+      "introBody": "细致护理下半身线条，无需手术即可自然打造美丽的下半身曲线与紧致感。",
+      "steps": [
+        "下半身线条护理",
+        "下半身筋膜护理",
+        "脂肪分解护理",
+        "收尾"
+      ],
+      "recommendedTargets": [
+        "为下半身线条和紧致度而烦恼的人",
+        "下半身曲线较多或线条不流畅的人",
+        "下半身肌肉紧绷，常感疲劳浮肿的人",
+        "为下半身皮肤紧致度下降而烦恼的人",
+        "久坐或久站导致循环不畅的人"
+      ]
+    },
+    "body-sline": {
+      "introTitle": "WeMD S曲线护理",
+      "introBody": "同时护理上半身与下半身的紧致度与线条，无需手术即可自然打造S曲线并改善紧致感。",
+      "steps": [
+        "背部乳霜",
+        "手臂乳霜",
+        "肩颈",
+        "头皮护理",
+        "下半身线条或筋膜护理（脂肪分解护理）",
+        "收尾"
+      ],
+      "recommendedTargets": [
+        "希望进行全身护理的人",
+        "觉得上下半身线条不流畅的人",
+        "肌肉紧绷，常感疲劳浮肿的人",
+        "因皮肤紧致度下降为全身曲线烦恼的人",
+        "因循环不畅常感身体沉重的人"
+      ]
+    },
+    "round-shoulder": {
+      "introTitle": "WeMD 圆肩改善护理",
+      "introBody": "细致护理因肩部内卷、驼背而紧绷的部位，打造均衡自然的上半身线条，是一项集中护理项目。",
+      "steps": [
+        "背部乳霜",
+        "肩颈",
+        "胸部筋膜",
+        "斜方肌放松",
+        "头皮",
+        "收尾"
+      ],
+      "recommendedTargets": [
+        "肩膀看起来向前内卷的人",
+        "斜方肌与颈部周围经常感到紧绷的人",
+        "长时间使用电脑和手机的人",
+        "希望同时护理上半身姿态与肩部线条的人",
+        "即将进行婚纱摄影或重要行程的人"
+      ]
+    },
+    "apple-hip": {
+      "introTitle": "WeMD 蜜桃臀（骨盆）护理",
+      "introBody": "矫正骨盆，使腰、臀、腿线条更均匀，打造下半身整体平衡与紧致的臀部线条。",
+      "steps": [
+        "下半身平衡护理",
+        "骨盆集中护理",
+        "背部竖脊肌护理",
+        "收尾（臀部乳霜护理）"
+      ],
+      "recommendedTargets": [
+        "骨盆歪斜、外扩导致臀部下垂的人",
+        "下半身容易浮肿的人",
+        "希望拥有均衡下半身线条和臀部线条的人",
+        "希望拥有蜜桃臀或紧致提臀效果的人",
+        "希望同时拥有全身平衡与下半身平衡的人"
+      ]
+    },
+    "runner-recovery": {
+      "introTitle": "WeMD 跑步后修复护理",
+      "introBody": "考虑跑步后脸部线条与全身平衡被打乱的原因，同时护理脸部与身体的高端项目。",
+      "steps": [
+        "清洁",
+        "背部乳霜",
+        "蜜桃臀护理",
+        "小腿护理",
+        "肩颈护理（锁骨）",
+        "头皮",
+        "紧致护理",
+        "收尾"
+      ],
+      "recommendedTargets": [
+        "希望跑步后同时进行脸部紧致与全身护理的人",
+        "为跑步、慢跑、私教课后脸部紧致度而烦恼的人",
+        "因上半身紧绷和下半身循环不畅导致恢复缓慢的人",
+        "感觉下半身浮肿、小腿和大腿僵硬的人",
+        "希望运动后迅速恢复状态的人"
+      ]
+    },
+    "golf": {
+      "introTitle": "WeMD 高尔夫护理",
+      "introBody": "轻柔舒缓挥杆前后频繁使用的上半身、肩部、背部线条的紧张感，自然恢复因打球而紊乱的身体平衡。",
+      "steps": [
+        "蜜桃臀护理",
+        "背部乳霜护理",
+        "肩颈（锁骨）"
+      ],
+      "recommendedTargets": [
+        "希望整理打完高尔夫后身体线条紊乱的人",
+        "希望在挥杆前后缓解上半身紧张与疲劳的人",
+        "长时间打球后肩、背、骨盆感到酸痛的人",
+        "因挥杆时特定部位紧张而感到负担的人",
+        "希望配合打球行程进行高端护理的人",
+        "希望在上场前达到最佳状态的人"
+      ]
+    },
+    "moisture": {
+      "introTitle": "WeMD 补水护理",
+      "introBody": "为干燥缺水的肌肤提供深层保湿，打造水润健康的肌肤状态，是一项补水集中护理项目。",
+      "steps": [
+        "清洁",
+        "锁骨",
+        "水滴护理",
+        "定制面膜"
+      ],
+      "recommendedTargets": [
+        "内干严重的肌肤",
+        "洁面后紧绷感明显的肌肤",
+        "缺水型油性肌肤"
+      ]
+    },
+    "trouble": {
+      "introTitle": "WeMD 问题肌护理",
+      "introBody": "管理多余油脂、老废角质与废物，打造干净健康肌肤的集中问题肌护理项目。",
+      "steps": [
+        "清洁",
+        "深层清洁",
+        "锁骨",
+        "面部手法护理",
+        "AC护理",
+        "定制安瓶",
+        "定制面膜"
+      ],
+      "recommendedTargets": [
+        "经常长痘痘和粉刺的肌肤",
+        "油脂分泌较多的油性、混合性肌肤"
+      ]
+    },
+    "glow": {
+      "introTitle": "WeMD 焕亮护理",
+      "introBody": "清理老废角质，供给肌肤循环与营养，打造清澈有光泽肤色的焕亮护理项目。",
+      "steps": [
+        "清洁",
+        "深层清洁",
+        "锁骨",
+        "面部手法护理",
+        "水滴护理",
+        "定制面膜"
+      ],
+      "recommendedTargets": [
+        "肤色暗沉的人",
+        "重要行程前想提升肌肤状态的人",
+        "肌肤纹理粗糙、妆容不易贴合的人",
+        "希望拥有有光泽肌肤的人"
+      ]
+    },
+    "ampoule": {
+      "introTitle": "WeMD 安瓶强化护理",
+      "introBody": "利用MTS将有效成分深层导入肌肤，帮助肌肤再生与紧致改善的高端集中护理项目。",
+      "steps": [
+        "清洁",
+        "深层清洁",
+        "锁骨",
+        "MTS安瓶导入",
+        "定制面膜"
+      ],
+      "recommendedTargets": [
+        "为细纹烦恼的肌肤",
+        "需要修复的肌肤",
+        "希望进行集中抗衰老护理的人"
+      ]
+    },
+    "wellness-part": {
+      "introTitle": "WeMD 养生局部集中护理",
+      "introBody": "针对背部、手臂、腹部中希望加强的部位，以手法与仪器管理集中放松的养生项目。",
+      "steps": [
+        "背部或手臂或腹部乳霜护理（手法）",
+        "仪器管理",
+        "肩颈护理（领口）",
+        "收尾"
+      ],
+      "recommendedTargets": [
+        "平时在意背部·手臂·腹部僵硬的顾客",
+        "希望针对局部进行集中护理的顾客",
+        "想在短时间内轻松放松身体的顾客"
+      ]
+    },
+    "wellness-upper": {
+      "introTitle": "WeMD 养生上半身护理",
+      "introBody": "通过背部·手臂·腹部仪器管理与肩颈护理（领口），帮助上半身整体循环与放松的养生项目。",
+      "steps": [
+        "背部仪器管理",
+        "手臂仪器管理",
+        "腹部仪器管理",
+        "肩颈护理（领口）",
+        "收尾"
+      ],
+      "recommendedTargets": [
+        "上半身经常酸痛沉重的顾客",
+        "感觉循环不畅的顾客",
+        "希望背部·手臂·腹部一次性护理的顾客"
+      ]
+    },
+    "wellness-lower": {
+      "introTitle": "WeMD 养生下半身护理",
+      "introBody": "以下半身乳霜护理和前后仪器管理，轻松舒缓双腿的沉重与浮肿感的养生项目。",
+      "steps": [
+        "下半身乳霜护理",
+        "前后仪器管理",
+        "收尾"
+      ],
+      "recommendedTargets": [
+        "双腿经常浮肿沉重的顾客",
+        "久站或久坐较多的顾客",
+        "希望同时管理下半身线条与循环的顾客"
+      ]
+    },
+    "wellness-full": {
+      "introTitle": "WeMD 养生全身护理",
+      "introBody": "涵盖背部·手臂·下半身·腹部仪器管理以及肩颈护理（领口），一次性放松全身的养生项目。",
+      "steps": [
+        "背部仪器管理",
+        "手臂仪器管理",
+        "下半身仪器管理",
+        "腹部仪器管理",
+        "肩颈护理（领口）",
+        "收尾"
+      ],
+      "recommendedTargets": [
+        "全身酸痛疲劳累积的顾客",
+        "希望一次性管理全身的顾客",
+        "平时需要循环与放松管理的顾客"
+      ]
+    }
+  },
+  "BranchDetail": {
+    "anchorDirector": "院长介绍",
+    "anchorCare": "代表护理",
+    "anchorPriceHours": "价格·营业时间",
+    "anchorReviews": "顾客评价",
+    "anchorStore": "店内环境",
+    "anchorLocation": "交通指南",
+    "scrollTopAriaLabel": "回到页面顶部",
+    "menuOpenAriaLabel": "打开菜单",
+    "backToHq": "前往WeMD本社",
+    "directorPhotoPreparing": "院长照片准备中",
+    "defaultDirectorTitle": "院长",
+    "sampleBadge": "示例 — 将替换为实际履历",
+    "notFound": "该门店不存在。",
+    "flagshipPriceNote": "显示价格以屯村本店为准。",
+    "minutesSuffix": "{min}分钟",
+    "viewDetailArrow": "查看详情 →",
+    "liveBookingCta": "查看实时可预约时间",
+    "fullPriceExpand": "展开全部价格表",
+    "fullPriceCollapse": "收起全部价格表",
+    "closedLabel": "休息",
+    "storeTitleTemplate": "{name}，就是这样的空间",
+    "mapPreparing": "地图准备中",
+    "naverMapLink": "Naver地图",
+    "kakaoMapLink": "Kakao地图",
+    "callCta": "电话咨询",
+    "instagramLabel": "Instagram",
+    "dayMonSat": "周一至周六",
+    "daySun": "周日",
+    "programCompositionLabel": "护理流程",
+    "bookHereCta": "在该门店预约",
+    "kakaoChannelLabel": "Kakao频道",
+    "blogLabel": "博客",
+    "youtubeLabel": "YouTube",
+    "hqLinkLabel": "前往WeMD Aesthetic本社",
+    "parkingSupport": "提供停车",
+    "wellnessTitle": "养生护理"
+  },
+  "Faq": {
+    "categories": {
+      "face": "面部护理",
+      "body": "身体护理",
+      "custom": "重点护理",
+      "skin": "肌肤方案"
+    },
+    "generalLabel": "使用指南",
+    "pageDesc": "从项目构成、时间、价格到营业时间、预约、会员权益，按分类整理了常见问题。",
+    "viewProgramDetail": "查看该项目详情",
+    "common": {
+      "q2Question": "护理按什么顺序进行？",
+      "q2AnswerTemplate": "按{steps}的顺序进行。顺序和构成可能根据个人状态略有调整。",
+      "q3Question": "时间和价格是多少？",
+      "q3AnswerTemplate": "护理时间为{min}分钟，正常价{once} · 会员价{ten}（单次价格）。均含增值税。",
+      "q4": {
+        "q": "如何预约和咨询？",
+        "a": "可通过Naver预约申请您想要的时间，有任何疑问也可通过Kakao频道轻松咨询。营业时间为周一至周六10:00-22:00，周日休息（公休日另行公告）。"
+      },
+      "q5": {
+        "q": "在哪里可以接受这项护理？",
+        "a": "在首尔江东区良才大路1371号屯村大厦307号WeMD Aesthetic本店即可接受护理，靠近屯村洞站4号出口。"
+      },
+      "listSeparator": "、"
+    },
+    "general": [
+      {
+        "q": "营业时间是怎样的？",
+        "a": "周一至周六 10:00 - 22:00，周日休息。公休日营业时间另行公告。"
+      },
+      {
+        "q": "本店在哪里？",
+        "a": "首尔特别市江东区良才大路1371号屯村大厦307号 WeMD Aesthetic本店。电话 02-6959-8989。"
+      },
+      {
+        "q": "如何预约？",
+        "a": "通过Naver预约受理。点击各项目页面的「立即预约」按钮即可直接跳转至Naver预约页面。"
+      },
+      {
+        "q": "有哪些会员权益？",
+        "a": "共有3种会员权益：Classic 50 Membership（500,000韩元，有效期3个月）、Premium 110 Membership（1,000,000韩元，额外赠10%共可使用110万韩元，有效期6个月）、Royal 220 Membership（2,000,000韩元，额外赠10%共可使用220万韩元并赠送高端化妆品，有效期12个月）。有效期自付款日起计算，详细使用条件将在到店咨询时说明。"
+      }
+    ]
+  },
+  "FaqPrograms": {
+    "face-slimming": [
+      {
+        "q": "小颜护理是怎样的护理？",
+        "a": "不仅护理脸部，还一起放松肩颈（锁骨）与头皮，并通过紧致护理和骨线护理整理脸部线条的80分钟护理。"
+      },
+      {
+        "q": "护理按什么顺序进行？",
+        "a": "按清洁、肩颈（锁骨）、头皮、紧致护理、骨线护理、面膜、收尾的顺序进行。顺序和构成可能根据个人状态略有调整。"
+      },
+      {
+        "q": "适合什么样的人？",
+        "a": "适合为方脸或颧骨突出而烦恼的人，以及希望在不手术的情况下拥有柔和脸型的人。"
+      },
+      {
+        "q": "时间和价格是多少？",
+        "a": "护理时间为80分钟，正常价150,000韩元 · 会员价120,000韩元（含增值税）。"
+      },
+      {
+        "q": "在哪里可以接受这项护理？",
+        "a": "在距离江东区屯村洞站1分钟步程的WeMD Aesthetic本店即可接受护理。"
+      },
+      {
+        "q": "如何预约和咨询？",
+        "a": "可通过Naver预约申请您想要的时间，有任何疑问也可通过Kakao频道轻松咨询。营业时间为周一至周六10:00-22:00，周日休息（公休日另行公告）。"
+      }
+    ],
+    "facial-lifting": {
+      "q1": {
+        "q": "面部提升护理是怎样的护理？",
+        "a": "清洁后先放松肩颈（锁骨）与头皮，再通过面部紧致护理和面膜收尾的60分钟面部护理。"
+      }
+    },
+    "face-vline": {
+      "q1": {
+        "q": "V脸塑形护理是怎样的护理？",
+        "a": "一起放松锁骨与头皮，并花更多时间进行脸部线条护理的70分钟面部护理。"
+      }
+    },
+    "face-balance": {
+      "q1": {
+        "q": "面部均衡护理是怎样的护理？",
+        "a": "花更多时间进行骨线理疗和脸部左右平衡护理的120分钟面部护理。"
+      }
+    },
+    "wedding": {
+      "q1": {
+        "q": "婚礼护理是怎样的护理？",
+        "a": "为即将举行婚礼或拍摄婚纱照的客户准备的110分钟护理，一次性接受锁骨、面部提升、骨线护理、紧致护理、头皮护理。"
+      }
+    },
+    "body-upper": {
+      "q1": {
+        "q": "上半身护理是怎样的护理？",
+        "a": "用乳霜护理背部和手臂，同时放松肩颈与头皮的50分钟上半身护理。"
+      }
+    },
+    "body-lower": {
+      "q1": {
+        "q": "下半身护理是怎样的护理？",
+        "a": "由下半身线条护理、下半身筋膜护理、脂肪分解护理组成的50分钟下半身护理。"
+      }
+    },
+    "body-sline": {
+      "q1": {
+        "q": "S曲线护理是怎样的护理？",
+        "a": "同时进行背部·手臂·肩颈·头皮的上半身护理与下半身护理的100分钟全身护理。"
+      }
+    },
+    "round-shoulder": {
+      "q1": {
+        "q": "圆肩改善护理是怎样的护理？",
+        "a": "依次放松背部、肩颈、胸部筋膜、斜方肌周围，并以头皮护理收尾的70分钟上半身集中护理。"
+      }
+    },
+    "apple-hip": {
+      "q1": {
+        "q": "蜜桃臀护理是怎样的护理？",
+        "a": "护理下半身平衡、骨盆周围与背部竖脊肌，并以臀部乳霜护理收尾的60分钟护理。"
+      }
+    },
+    "runner-recovery": {
+      "q1": {
+        "q": "跑步后修复护理是怎样的护理？",
+        "a": "跑步、慢跑等运动后同时护理脸部与身体的120分钟项目，包括背部、臀部、小腿、肩颈（锁骨）、头皮及脸部紧致护理。"
+      }
+    },
+    "golf": {
+      "q1": {
+        "q": "高尔夫护理是怎样的护理？",
+        "a": "适合在打球前后接受的60分钟护理，以臀部、背部、肩颈（锁骨）为重点进行护理。"
+      }
+    },
+    "moisture": {
+      "q1": {
+        "q": "补水护理是怎样的护理？",
+        "a": "针对干燥肌肤的60分钟补水护理，按清洁后锁骨、水滴护理、定制面膜的顺序进行。"
+      }
+    },
+    "trouble": {
+      "q1": {
+        "q": "问题肌护理是怎样的护理？",
+        "a": "针对油脂和老废角质困扰肌肤的70分钟护理，由深层清洁、面部手法护理、AC护理、定制安瓶、定制面膜组成。"
+      }
+    },
+    "glow": {
+      "q1": {
+        "q": "焕亮护理是怎样的护理？",
+        "a": "改善肌肤纹理与肤色的70分钟护理，由深层清洁、面部手法护理、水滴护理、定制面膜组成。"
+      }
+    },
+    "ampoule": {
+      "q1": {
+        "q": "安瓶强化护理是怎样的护理？",
+        "a": "通过MTS将安瓶的有效成分导入肌肤的80分钟集中护理。深层清洁和锁骨护理后，以MTS安瓶导入、定制面膜收尾。"
+      }
+    }
+  },
+  "Franchise": {
+    "sectionLabel": "教育·加盟咨询",
+    "heroTitle": "将WeMD的手法，带到您的店铺",
+    "heroBody": "将院长的手法整理成培训课程，传递同一标准的护理。",
+    "viewGuideCta": "查看教育·加盟指南",
+    "sampleBanner": "示例方案 — 待总部院长确认后替换为正式内容",
+    "whyTitle": "为什么选择WeMD",
+    "whyCards": [
+      {
+        "title": "以手法为核心的护理",
+        "body": "以娴熟的手法而非设备实现差异化。"
+      },
+      {
+        "title": "专注小颜·轮廓护理",
+        "body": "专注于顾客主动寻求的护理项目。"
+      },
+      {
+        "title": "1:1定制咨询",
+        "body": "将根据当天脸部状态定制的护理流程标准化。"
+      }
+    ],
+    "coursesTitle": "培训课程（示例）",
+    "courses": [
+      {
+        "title": "基础课程",
+        "body": "WeMD护理原则与基本手法"
+      },
+      {
+        "title": "进阶课程",
+        "body": "小颜·轮廓·锁骨"
+      },
+      {
+        "title": "院长课程",
+        "body": "咨询·顾客管理·门店运营"
+      }
+    ],
+    "durationNote": "期间·人数 {{확인 필요}}",
+    "supportTitle": "加盟支持（示例）",
+    "supports": [
+      "选址·商圈咨询",
+      "室内装修·空间指导",
+      "开店前培训与现场实习",
+      "门店运营手册",
+      "门店专属网站·Naver Place设置支持"
+    ],
+    "stepsTitle": "办理流程",
+    "steps": [
+      "咨询",
+      "面谈",
+      "本店参观·护理体验",
+      "培训",
+      "签约",
+      "开店准备",
+      "开业"
+    ],
+    "faqTitle": "常见问题（示例）",
+    "faqs": [
+      {
+        "q": "没有美容相关经验也可以吗？",
+        "a": "培训课程与支持范围将根据您的经验在咨询时说明。"
+      },
+      {
+        "q": "可以只单独接受培训吗？",
+        "a": "培训课程的运营方式将在咨询时说明。"
+      },
+      {
+        "q": "在哪里可以确认加盟条件？",
+        "a": "加盟条件将在咨询时连同相关资料一起说明。"
+      }
+    ],
+    "inquiryTitle": "咨询",
+    "phoneCtaPrefix": "电话"
+  },
+  "Legal": {
+    "noticeLine": "本文件以韩文原文为准。",
+    "tocLabel": "目录",
+    "effectiveDateLabel": "生效日期"
+  },
+  "BranchDunchon": {
+    "greetingBody": [
+      "您好，我是WeMD美容本店的代表院长。",
+      "我以15年积累的经验与专业素养，用属于代表院长的细腻'美感'审视每一位顾客的脸部与身体。",
+      "不仅仅是管理个别部位，我会仔细考量脸部比例、身体均衡与整体协调，为每个人研究最适合的美丽。",
+      "以细腻的手法技术和与众不同的管理诀窍，更和谐地唤醒顾客本身的美丽——这正是WeMD美容所追求的管理价值。",
+      "我将以不懈的研究和真诚的管理，为您创造专属的美丽变化。",
+      "这里是寻找属于您自己的美丽均衡与价值的地方，WeMD美容。谢谢。"
+    ],
+    "bio": [
+      "美容设计系毕业",
+      "약손명가 前院长",
+      "결이고은 前院长",
+      "个人工作室运营4年",
+      "现任WeMD美容本店代表院长"
+    ]
+  }
+}

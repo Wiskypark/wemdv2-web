@@ -1,0 +1,932 @@
+{
+  "Meta": {
+    "title": "Face Slimming, Body & Skin Care | WeMD Aesthetic",
+    "description": "The official website of WeMD Aesthetic, offering everything from face slimming to body and skin care. Our flagship clinic is just 1 minute from Dunchon-dong Station in Gangdong-gu.",
+    "ogSiteName": "WeMD Aesthetic",
+    "heroTitle": "WeMD Aesthetic Official Website",
+    "heroDesc": "Face slimming, body, and skin care aesthetics. Our flagship clinic is 1 minute from Dunchon-dong Station, Gangdong-gu."
+  },
+  "Common": {
+    "bookNow": "Book Now",
+    "consultChat": "KakaoTalk Consultation",
+    "consultShort": "Consult",
+    "viewAll": "View All",
+    "viewMore": "See More",
+    "membership": "Membership",
+    "branchInfo": "Branch Info",
+    "franchiseInquiry": "Franchise",
+    "faq": "FAQ",
+    "reviews": "Customer Reviews",
+    "brandStory": "Brand Story",
+    "home": "Home",
+    "close": "Close",
+    "preparing": "Coming Soon",
+    "wemdAesthetic": "WeMD Aesthetic"
+  },
+  "Categories": {
+    "face": {
+      "label": "Face Care",
+      "shortLabel": "Face",
+      "sectionTitle": "FACE CARE",
+      "desc": "Discover face programs that refine your lines and balance with precision, all in one place."
+    },
+    "body": {
+      "label": "Body Care",
+      "shortLabel": "Body",
+      "sectionTitle": "BODY CARE",
+      "desc": "We design clean, sculpted body lines based on your condition and circulation."
+    },
+    "custom": {
+      "label": "Focused Care",
+      "shortLabel": "Focus",
+      "sectionTitle": "FOCUSED CARE",
+      "desc": "We focus on the areas you need most, tailored to your goals and body condition."
+    },
+    "skin": {
+      "label": "Skin Care Solution",
+      "shortLabel": "Skin",
+      "sectionTitle": "SKIN CARE SOLUTION",
+      "desc": "Hydration, soothing, glow, and ampoule care tailored to your skin's condition and concerns."
+    }
+  },
+  "Programs": {
+    "face-slimming": "Face Slimming Care",
+    "facial-lifting": "Facial Lifting Care",
+    "face-vline": "V-Line Face Care",
+    "face-balance": "Facial Balance Care",
+    "wedding": "Wedding Care",
+    "body-upper": "Upper Body Care",
+    "body-lower": "Lower Body Care",
+    "body-sline": "S-Line Body Care",
+    "round-shoulder": "Round Shoulder Care",
+    "apple-hip": "Apple Hip Care",
+    "runner-recovery": "Post-Run Recovery Care",
+    "golf": "Golf Care",
+    "moisture": "Moisture Boost",
+    "trouble": "Trouble Care",
+    "glow": "Radiance Boost",
+    "ampoule": "Ampoule Boosting",
+    "wellness-part": "Wellness Targeted Care",
+    "wellness-upper": "Wellness Upper Body Care",
+    "wellness-lower": "Wellness Lower Body Care",
+    "wellness-full": "Wellness Full Body Care"
+  },
+  "Header": {
+    "homeAriaLabel": "Go to WeMD Home",
+    "brandLink": "WeMD",
+    "programDetailNote": "You can find program details on each page."
+  },
+  "Footer": {
+    "companyName": "WeMD IBS Co., Ltd.",
+    "addressLine": "HQ: Room 307, Dunchon Building, 1371 Yangjae-daero, Gangdong-gu, Seoul",
+    "telLabel": "TEL: 02-6959-8989",
+    "copyright": "© 2025 WeMD ibs. All rights reserved.",
+    "privacyPolicy": "Privacy Policy",
+    "termsOfService": "Terms of Service",
+    "businessLine": "위엠디아이비에스 주식회사 · 대표 박정현 · 사업자등록번호 446-88-03778"
+  },
+  "Drawer": {
+    "ariaLabel": "Mobile Menu",
+    "closeAriaLabel": "Close Menu",
+    "openAriaLabel": "Open Menu",
+    "program": "PROGRAM",
+    "info": "INFO",
+    "tagline": "WeMD Aesthetic"
+  },
+  "MobileShell": {
+    "homeAriaLabel": "Home",
+    "menuAriaLabel": "Menu",
+    "bookFab": "Book",
+    "scrollTopAriaLabel": "Scroll to Top"
+  },
+  "FloatingButtons": {
+    "faq": "FAQ",
+    "consult": "Consult",
+    "book": "Book Now",
+    "instagramAriaLabel": "Instagram"
+  },
+  "BrandTitle": {
+    "title": "Brand Story"
+  },
+  "HandStory": {
+    "paragraphs": [
+      [
+        "Beauty begins with hands that are not beautiful."
+      ],
+      [
+        "A ballerina's feet are covered in calluses and scars.",
+        "Yet those feet create the most beautiful moments on stage."
+      ],
+      [
+        "The hands of WeMD's lead director are much the same.",
+        "Hands that have cradled and worked on countless faces over the years",
+        "have grown rougher, their shape changed with time."
+      ],
+      [
+        "We do not hide these hands.",
+        "They are proof of the focus and time devoted to every client."
+      ]
+    ],
+    "emphasis": [
+      "hands that are not beautiful",
+      "proof of the focus and time devoted to every client"
+    ],
+    "mediaPlaceholder": "Pending: lead director's hand photo/video",
+    "mediaAlt": "Lead director's hands",
+    "pinkyCaption": "15 years of hands that have held every client's face, every day. The bent little finger is the record of that time.",
+    "collageAlt": {
+      "director": "WeMD Dunchon Lead Director",
+      "hands": "The Lead Director's hands",
+      "space": "Inside WeMD Dunchon"
+    }
+  },
+  "HandSketch": {
+    "alt": "Pencil sketch of WeMD's lead director's hands",
+    "hqLine": "WeMD's hands began with our lead director's own hands."
+  },
+  "HandWays": [
+    {
+      "title": "We read with our hands first",
+      "body": "Before any treatment, we check the texture, swelling, and tension in the face with our fingertips."
+    },
+    {
+      "title": "We adapt to the face of the day",
+      "body": "Even for the same treatment, we adjust pressure and sequence according to the day's condition."
+    },
+    {
+      "title": "We deliver the same touch, every time",
+      "body": "Our lead director's hand techniques are codified through training, so every WeMD branch provides care to the same standard."
+    }
+  ],
+  "BrandStory": {
+    "missionTitle": "The WeMD Mission",
+    "missionDesc": "Discover WeMD's slogan and brand identity.",
+    "sloganBody": "Putting people first, we expand through technology and culture\nto deliver a total aesthetic experience completed through harmony and rest.",
+    "ciCaption": "WeMD's attention to detail begins with \"invisible precision.\"",
+    "more": "MORE",
+    "closeToggle": "CLOSE",
+    "imageMissing": "Could not find the image path."
+  },
+  "CareApproach": {
+    "eyebrow": "APPROACH",
+    "title": "The WeMD Care Approach"
+  },
+  "ProgramCategories": {
+    "eyebrow": "PROGRAM",
+    "title": "WeMD Care Categories"
+  },
+  "Branches": {
+    "eyebrow": "Branches",
+    "title": "Branch Information",
+    "desc": "Select the nearest WeMD branch for detailed information.",
+    "selectLabel": "Select Branch",
+    "flagship": "FLAGSHIP",
+    "branchTag": "BRANCH",
+    "flagshipBadge": "Flagship",
+    "addressLabel": "Address",
+    "phoneLabel": "Phone",
+    "viewBranch": "View Branch",
+    "selectHint": "Select a branch from the dropdown above",
+    "photoPreparing": "Photo Coming Soon",
+    "branchPreparing": "Branch Coming Soon",
+    "dunchonOption": "Flagship Clinic, Gangdong-gu, Seoul",
+    "jamsilOption": "Jamsil Branch, Songpa-gu, Seoul (Opening Soon)",
+    "yongsanOption": "Hannam Branch, Yongsan-gu, Seoul (Opening Soon)",
+    "listDesc": "Check WeMD Aesthetic's branch information.",
+    "hoursLabel": "Hours"
+  },
+  "Reviews": {
+    "eyebrow": "Review",
+    "title": "Real Reviews from Our Clients",
+    "desc": "See the changes and satisfaction our clients have experienced with WeMD.",
+    "moreOnNaver": "More Reviews on Naver",
+    "blogReview": "Blog Review",
+    "blogReadMore": "Blog Review · Read Original",
+    "readMore": "…Read More",
+    "prevAriaLabel": "Previous Review",
+    "nextAriaLabel": "Next Review",
+    "branchLabels": {
+      "dunchon": "Dunchon Flagship"
+    }
+  },
+  "Contact": {
+    "eyebrow": "Contact",
+    "title": "Contact Us",
+    "phoneCta": "Call 02-6959-8989",
+    "instagram": "Instagram",
+    "franchiseInquiry": "Training & Franchise Inquiry",
+    "franchiseComingSoon": "Coming soon"
+  },
+  "Membership": {
+    "eyebrow": "MEMBERSHIP",
+    "title": "Membership Plans",
+    "desc": "Experience more affordable, premium care with a WeMD membership.",
+    "periodLabel": "PERIOD",
+    "benefitLabel": "BENEFIT",
+    "periodPrefix": "Valid for",
+    "note": "Membership validity periods are calculated from the date of payment. Detailed terms of use will be provided during an in-person consultation.",
+    "bookCta": "Book a Membership Consultation",
+    "tiers": [
+      {
+        "code": "C-50",
+        "name": "Classic 50 Membership",
+        "price": "₩500,000",
+        "benefit": null,
+        "period": "3 months"
+      },
+      {
+        "code": "P-110",
+        "name": "Premium 110 Membership",
+        "price": "₩1,000,000",
+        "benefit": "Extra 10% credit · Use up to ₩1,100,000 in total",
+        "period": "6 months"
+      },
+      {
+        "code": "R-220",
+        "name": "Royal 220 Membership",
+        "price": "₩2,000,000",
+        "benefit": "Extra 10% credit · Use up to ₩2,200,000 in total · Complimentary premium cosmetics",
+        "period": "12 months"
+      }
+    ]
+  },
+  "BranchPicker": {
+    "consultTitle": "Select a branch for your consultation",
+    "bookTitle": "Select a branch to book",
+    "select": "Select",
+    "openingSoon": "Opening Soon"
+  },
+  "ProgramUI": {
+    "tabInfo": "Program Info",
+    "tabComposition": "Program Steps",
+    "tabPrice": "Price",
+    "tabReservation": "Booking",
+    "tabFaq": "FAQ",
+    "compositionDesc": "WeMD care follows the flow below. The order and composition may vary slightly depending on your condition.",
+    "priceTitle": "Care Pricing",
+    "priceBranchNote": "Based on the Dunchon flagship branch",
+    "reservationNow": "Book {title} now",
+    "reservationDesc": "You'll be taken straight to the Naver booking page.",
+    "bookCta": "Book Now",
+    "consultCta": "KakaoTalk Chat",
+    "scrollTopAriaLabel": "Scroll to top",
+    "recommendedTitle": "Recommended For",
+    "infoNote": "Program details may be adjusted depending on the branch and your condition.",
+    "processTitle": "Care Steps",
+    "stepCount": "{count} Steps Total",
+    "priceDurationLabel": "Duration {min} min",
+    "priceVatIncluded": "VAT Included",
+    "priceOnceLabel": "Per session",
+    "memberPrice": "Member Price",
+    "normalPrice": "Regular Price"
+  },
+  "ProgramDetails": {
+    "face-slimming": {
+      "introTitle": "WeMD Face Slimming Care",
+      "introBody": "WeMD's signature bone-line therapy gently refines your facial contours without surgery, creating a more youthful look and a slimmer silhouette.",
+      "steps": [
+        "Cleansing",
+        "Shoulder & Neck (Décolleté)",
+        "Scalp",
+        "Elasticity Care",
+        "Bone-Line Care",
+        "Pack",
+        "Finishing"
+      ],
+      "recommendedTargets": [
+        "Those who want a slimmer face",
+        "Those concerned about a square jaw or prominent cheekbones",
+        "Those who want a softer face shape without surgery",
+        "Those concerned about a long face or nasolabial folds",
+        "Those who want to feel confident in front of the camera"
+      ]
+    },
+    "facial-lifting": {
+      "introTitle": "WeMD Facial Lifting Care",
+      "introBody": "A delicate, surgery-free lifting technique by our specialists creates a refined, polished impression for our clients.",
+      "steps": [
+        "Cleansing",
+        "Shoulder & Neck (Décolleté)",
+        "Scalp",
+        "Elasticity Care",
+        "Pack",
+        "Finishing"
+      ],
+      "recommendedTargets": [
+        "Those who want to improve facial elasticity",
+        "Those concerned about makeup not sitting well",
+        "Those who want to experience a firmer face",
+        "Those who want a natural, polished first impression before an important event",
+        "Those whose complexion looks dull from fatigue and stress"
+      ]
+    },
+    "face-vline": {
+      "introTitle": "WeMD V-Line Face Care",
+      "introBody": "A premium program using WeMD's own technique that considers facial contour and balance to complete a clearer, more natural V-line.",
+      "steps": [
+        "Cleansing",
+        "Décolleté",
+        "Scalp",
+        "Face Line Care",
+        "Pack",
+        "Finishing"
+      ],
+      "recommendedTargets": [
+        "Those who want to soften their facial line",
+        "Those who want a clear V-line",
+        "Those whose face looks larger due to swelling",
+        "Those who want to refine their face line before a photoshoot",
+        "Those who want a natural slimming effect"
+      ]
+    },
+    "face-balance": {
+      "introTitle": "WeMD Facial Balance Care",
+      "introBody": "Bone-line therapy that considers the golden ratio of the face and pelvis to harmoniously complete overall facial and body balance.",
+      "steps": [
+        "Cleansing",
+        "Bone-Line Therapy",
+        "Asymmetry Balance Care",
+        "Pack",
+        "Finishing"
+      ],
+      "recommendedTargets": [
+        "Those concerned about facial asymmetry",
+        "Those with asymmetrical jaw, cheekbone, or eye position",
+        "Those who want both face-slimming and asymmetry care together",
+        "Those who feel their asymmetry looks pronounced in photos"
+      ]
+    },
+    "wedding": {
+      "introTitle": "WeMD Wedding Care",
+      "introBody": "A premium program for clients preparing for their wedding and photoshoots, completing the most beautiful facial line, elasticity, and overall impression.",
+      "steps": [
+        "Cleansing",
+        "Décolleté",
+        "Facial Lifting",
+        "Bone-Line Care",
+        "Elasticity Care",
+        "Scalp",
+        "Pack",
+        "Finishing"
+      ],
+      "recommendedTargets": [
+        "Those preparing for a wedding or wedding photoshoot",
+        "Those who want a face line that suits their dress",
+        "Those who want improved elasticity and reduced swelling before the ceremony",
+        "Those preparing for once-in-a-lifetime photos",
+        "Those who want to be in top condition before an important event"
+      ]
+    },
+    "body-upper": {
+      "introTitle": "WeMD Upper Body Care",
+      "introBody": "Delicate care for the back, shoulders, neck, and arms naturally refines the upper body line without surgery, creating a firm, balanced silhouette.",
+      "steps": [
+        "Back Cream",
+        "Arm Cream",
+        "Shoulder & Neck",
+        "Scalp",
+        "Finishing"
+      ],
+      "recommendedTargets": [
+        "Those concerned about their back, shoulder, and arm lines",
+        "Those whose upper body curves make the line uneven",
+        "Those who feel tension and fatigue from tight back/shoulder muscles",
+        "Those concerned about frequent swelling and reduced elasticity in the upper body",
+        "Those who want to naturally improve upper body skin elasticity"
+      ]
+    },
+    "body-lower": {
+      "introTitle": "WeMD Lower Body Care",
+      "introBody": "Delicate care for the lower body line creates a naturally beautiful shape and elasticity without surgery.",
+      "steps": [
+        "Lower Body Line Care",
+        "Lower Body Fascia Care",
+        "Fat-Reducing Care",
+        "Finishing"
+      ],
+      "recommendedTargets": [
+        "Those concerned about their lower body line and elasticity",
+        "Those whose lower body curves make the line uneven",
+        "Those with frequent fatigue and swelling from tight lower body muscles",
+        "Those concerned about reduced skin elasticity in the lower body",
+        "Those with poor circulation from long periods of sitting or standing"
+      ]
+    },
+    "body-sline": {
+      "introTitle": "WeMD S-Line Body Care",
+      "introBody": "Caring for both upper and lower body elasticity and line together creates a natural S-line and improved elasticity without surgery.",
+      "steps": [
+        "Back Cream",
+        "Arm Cream",
+        "Shoulder & Neck",
+        "Scalp Care",
+        "Lower Body Line or Fascia Care (Fat-Reducing Care)",
+        "Finishing"
+      ],
+      "recommendedTargets": [
+        "Those who want full-body care",
+        "Those who feel their upper/lower body line isn't smooth",
+        "Those with frequent fatigue and swelling from tight muscles",
+        "Those concerned about their overall silhouette due to reduced skin elasticity",
+        "Those who often feel heavy due to poor circulation"
+      ]
+    },
+    "round-shoulder": {
+      "introTitle": "WeMD Round Shoulder Care",
+      "introBody": "An intensive program that delicately cares for tension around rounded, hunched shoulders to create a balanced, natural upper body line.",
+      "steps": [
+        "Back Cream",
+        "Shoulder & Neck",
+        "Chest Fascia",
+        "Trapezius Release",
+        "Scalp",
+        "Finishing"
+      ],
+      "recommendedTargets": [
+        "Those whose shoulders appear to curve forward",
+        "Those who often feel tension in the trapezius and neck area",
+        "Those who spend long hours on computers and smartphones",
+        "Those who want to care for both upper body posture and shoulder line",
+        "Those preparing for a wedding photoshoot or an important event"
+      ]
+    },
+    "apple-hip": {
+      "introTitle": "WeMD Apple Hip (Pelvis) Care",
+      "introBody": "Realigning the pelvis evenly refines the waist, hip, and leg line, creating overall lower body balance and a firm hip line.",
+      "steps": [
+        "Lower Body Balance Care",
+        "Pelvis-Focused Care",
+        "Back Erector Muscle Care",
+        "Finishing (Hip Cream Care)"
+      ],
+      "recommendedTargets": [
+        "Those whose pelvis is tilted or widened, causing the hips to sag",
+        "Those whose lower body swells easily",
+        "Those who want a balanced lower body and hip line",
+        "Those who want an apple hip or a firm hip lift",
+        "Those who want overall body balance along with lower body balance"
+      ]
+    },
+    "runner-recovery": {
+      "introTitle": "WeMD Post-Run Recovery Care",
+      "introBody": "A premium program that cares for both face and body at once, considering the causes behind facial line and whole-body balance disruption after running.",
+      "steps": [
+        "Cleansing",
+        "Back Cream",
+        "Apple Hip Care",
+        "Calf Care",
+        "Shoulder & Neck Care (Décolleté)",
+        "Scalp",
+        "Elasticity Care",
+        "Finishing"
+      ],
+      "recommendedTargets": [
+        "Those who want facial elasticity and full-body care together after running",
+        "Those concerned about facial elasticity after running, jogging, or PT sessions",
+        "Those who recover slowly due to upper body tension and poor lower body circulation",
+        "Those who feel lower body swelling and calf/thigh stiffness",
+        "Those who want quick recovery right after exercise"
+      ]
+    },
+    "golf": {
+      "introTitle": "WeMD Golf Care",
+      "introBody": "Gently eases tension in the upper body, shoulder, and back lines used heavily before and after rounds, naturally restoring body balance disrupted by play.",
+      "steps": [
+        "Apple Hip Care",
+        "Back Cream Care",
+        "Shoulder & Neck (Décolleté)"
+      ],
+      "recommendedTargets": [
+        "Those who want to restore a body line thrown off after golf",
+        "Those who want to relieve upper body tension and fatigue before/after rounds",
+        "Those whose shoulders, back, and pelvis feel stiff after long play sessions",
+        "Those burdened by tension in specific areas used during the swing",
+        "Those who want premium care timed to their rounding schedule",
+        "Those who want to be in top condition before a day on the course"
+      ]
+    },
+    "moisture": {
+      "introTitle": "WeMD Moisture Care",
+      "introBody": "A moisture-intensive program that delivers deep hydration to dry, moisture-depleted skin, creating a dewy, healthy skin condition.",
+      "steps": [
+        "Cleansing",
+        "Décolleté",
+        "Water Drop Care",
+        "Custom Pack"
+      ],
+      "recommendedTargets": [
+        "Severely dehydrated skin",
+        "Skin that feels tight after cleansing",
+        "Dehydrated, oily-combination skin"
+      ]
+    },
+    "trouble": {
+      "introTitle": "WeMD Trouble Care",
+      "introBody": "An intensive trouble-care program that manages excess sebum, built-up dead skin cells, and impurities for clean, healthy skin.",
+      "steps": [
+        "Cleansing",
+        "Deep Cleansing",
+        "Décolleté",
+        "Manual Facial Care",
+        "AC Care",
+        "Custom Ampoule",
+        "Custom Pack"
+      ],
+      "recommendedTargets": [
+        "Skin that frequently breaks out with acne and whiteheads",
+        "Oily-combination skin with heavy sebum production"
+      ]
+    },
+    "glow": {
+      "introTitle": "WeMD Glow Care",
+      "introBody": "A radiance-care program that clears away built-up dead skin and supplies circulation and nutrients to create a clear, vibrant skin tone.",
+      "steps": [
+        "Cleansing",
+        "Deep Cleansing",
+        "Décolleté",
+        "Manual Facial Care",
+        "Water Drop Care",
+        "Custom Pack"
+      ],
+      "recommendedTargets": [
+        "Those whose skin looks dull",
+        "Those who want to boost skin condition before an important event",
+        "Those with rough skin texture where makeup doesn't sit well",
+        "Those who want vibrant, radiant skin"
+      ]
+    },
+    "ampoule": {
+      "introTitle": "WeMD Ampoule Boosting",
+      "introBody": "A premium intensive program using MTS to deliver active ingredients deep into the skin, supporting skin renewal and improved elasticity.",
+      "steps": [
+        "Cleansing",
+        "Deep Cleansing",
+        "Décolleté",
+        "MTS Ampoule Infusion",
+        "Custom Pack"
+      ],
+      "recommendedTargets": [
+        "Skin concerned with fine lines",
+        "Skin in need of recovery",
+        "Those who want an intensive anti-aging program"
+      ]
+    },
+    "wellness-part": {
+      "introTitle": "WeMD Wellness Targeted Care",
+      "introBody": "A wellness program that intensively releases tension in your back, arms, or abdomen using hand techniques and devices.",
+      "steps": [
+        "Back, arm, or abdomen cream care (by hand)",
+        "Device care",
+        "Shoulder & neck care (décolletage)",
+        "Finish"
+      ],
+      "recommendedTargets": [
+        "Those who often feel tightness in the back, arms, or abdomen",
+        "Those who want focused care on a specific area",
+        "Those who want a quick, light release"
+      ]
+    },
+    "wellness-upper": {
+      "introTitle": "WeMD Wellness Upper Body Care",
+      "introBody": "A wellness program that uses device care on the back, arms, and abdomen along with shoulder & neck care (décolletage) to support circulation and relaxation.",
+      "steps": [
+        "Back device care",
+        "Arm device care",
+        "Abdomen device care",
+        "Shoulder & neck care (décolletage)",
+        "Finish"
+      ],
+      "recommendedTargets": [
+        "Those whose upper body often feels stiff and heavy",
+        "Those who feel their circulation is sluggish",
+        "Those who want the back, arms, and abdomen cared for together"
+      ]
+    },
+    "wellness-lower": {
+      "introTitle": "WeMD Wellness Lower Body Care",
+      "introBody": "A wellness program that combines lower body cream care with front and back device care to ease heavy, swollen legs.",
+      "steps": [
+        "Lower body cream care",
+        "Front & back device care",
+        "Finish"
+      ],
+      "recommendedTargets": [
+        "Those whose legs often feel swollen and heavy",
+        "Those who stand or sit for long periods",
+        "Those who want lower body line and circulation cared for together"
+      ]
+    },
+    "wellness-full": {
+      "introTitle": "WeMD Wellness Full Body Care",
+      "introBody": "A wellness program that relaxes the entire body at once with device care for the back, arms, lower body, and abdomen, plus shoulder & neck care (décolletage).",
+      "steps": [
+        "Back device care",
+        "Arm device care",
+        "Lower body device care",
+        "Abdomen device care",
+        "Shoulder & neck care (décolletage)",
+        "Finish"
+      ],
+      "recommendedTargets": [
+        "Those whose whole body feels stiff and tired",
+        "Those who want full-body care in one session",
+        "Those who need regular circulation and relaxation care"
+      ]
+    }
+  },
+  "BranchDetail": {
+    "anchorDirector": "Our Director",
+    "anchorCare": "Signature Care",
+    "anchorPriceHours": "Hours & Pricing",
+    "anchorReviews": "Reviews",
+    "anchorStore": "Our Space",
+    "anchorLocation": "Location",
+    "scrollTopAriaLabel": "Back to top",
+    "menuOpenAriaLabel": "Open menu",
+    "backToHq": "WeMD Headquarters",
+    "directorPhotoPreparing": "Director photo coming soon",
+    "defaultDirectorTitle": "Director",
+    "sampleBadge": "Sample — to be replaced with actual profile",
+    "notFound": "This branch does not exist.",
+    "flagshipPriceNote": "Prices shown are based on the Dunchon flagship branch.",
+    "minutesSuffix": "{min} min",
+    "viewDetailArrow": "View Details →",
+    "liveBookingCta": "View Live Booking Availability",
+    "fullPriceExpand": "Show Full Price List",
+    "fullPriceCollapse": "Hide Full Price List",
+    "closedLabel": "Closed",
+    "storeTitleTemplate": "A look inside {name}",
+    "mapPreparing": "Map coming soon",
+    "naverMapLink": "Naver Map",
+    "kakaoMapLink": "Kakao Map",
+    "callCta": "Call",
+    "instagramLabel": "Instagram",
+    "dayMonSat": "Mon–Sat",
+    "daySun": "Sun",
+    "programCompositionLabel": "Steps",
+    "bookHereCta": "Book at This Branch",
+    "kakaoChannelLabel": "Kakao Channel",
+    "blogLabel": "Blog",
+    "youtubeLabel": "YouTube",
+    "hqLinkLabel": "Go to WeMD Aesthetic Headquarters",
+    "parkingSupport": "Parking available",
+    "wellnessTitle": "Wellness Care"
+  },
+  "Faq": {
+    "categories": {
+      "face": "Face Care",
+      "body": "Body Care",
+      "custom": "Focused Care",
+      "skin": "Skin Solution"
+    },
+    "generalLabel": "Using WeMD",
+    "pageDesc": "From program steps, duration, and pricing to hours, booking, and memberships — here are answers to common questions, organized by category.",
+    "viewProgramDetail": "View This Program",
+    "common": {
+      "q2Question": "What is the order of the care?",
+      "q2AnswerTemplate": "The care proceeds in this order: {steps}. The order and composition may vary slightly depending on your condition.",
+      "q3Question": "How long does it take and what does it cost?",
+      "q3AnswerTemplate": "The session is {min} minutes; the regular price is {once} and the member price is {ten} (per session). VAT included.",
+      "q4": {
+        "q": "How do I book or ask a question?",
+        "a": "You can request your preferred time through Naver Booking, and reach out anytime via our KakaoTalk channel for questions. Hours are Mon–Sat 10:00–22:00; closed Sundays (holiday hours announced separately)."
+      },
+      "q5": {
+        "q": "Where can I get this care?",
+        "a": "At the WeMD Aesthetic flagship, Dunchon Building Rm. 307, 1371 Yangjae-daero, Gangdong-gu, Seoul — near Exit 4 of Dunchon-dong Station."
+      },
+      "listSeparator": ", "
+    },
+    "general": [
+      {
+        "q": "What are your business hours?",
+        "a": "Mon–Sat 10:00 AM – 10:00 PM; closed on Sundays. Holiday hours are announced separately."
+      },
+      {
+        "q": "Where is the flagship branch?",
+        "a": "WeMD Aesthetic flagship, Dunchon Building Rm. 307, 1371 Yangjae-daero, Gangdong-gu, Seoul. Phone 02-6959-8989."
+      },
+      {
+        "q": "How do I make a reservation?",
+        "a": "Reservations are handled through Naver Booking. Tap the 'Book Now' button on any program page to go straight to the Naver booking page."
+      },
+      {
+        "q": "What membership plans are available?",
+        "a": "There are three plans: Classic 50 Membership (₩500,000, valid 3 months), Premium 110 Membership (₩1,000,000 with a 10% bonus for ₩1.1M total usable, valid 6 months), and Royal 220 Membership (₩2,000,000 with a 10% bonus for ₩2.2M total usable plus a premium cosmetics gift, valid 12 months). The validity period is counted from the payment date; detailed terms are explained during an in-person consultation."
+      }
+    ]
+  },
+  "FaqPrograms": {
+    "face-slimming": [
+      {
+        "q": "What is Face Slimming Care?",
+        "a": "An 80-minute care that works beyond just the face — releasing tension in the shoulders/neck (décolleté) and scalp too, then refining the facial line with elasticity care and bone-line care."
+      },
+      {
+        "q": "What is the order of the care?",
+        "a": "Cleansing, shoulder & neck (décolleté), scalp, elasticity care, bone-line care, pack, finishing. The order and composition may vary slightly depending on your condition."
+      },
+      {
+        "q": "Who is this care best suited for?",
+        "a": "Best suited for those concerned about a square jaw or prominent cheekbones, or those who want a softer face shape without surgery."
+      },
+      {
+        "q": "How long does it take and what does it cost?",
+        "a": "The session is 80 minutes; the regular price is ₩150,000 and the member price is ₩120,000 (VAT included)."
+      },
+      {
+        "q": "Where can I get this care?",
+        "a": "At the WeMD Aesthetic flagship branch, a 1-minute walk from Dunchon-dong Station, Gangdong-gu."
+      },
+      {
+        "q": "How do I book or ask a question?",
+        "a": "You can request your preferred time through Naver Booking, and reach out anytime via our KakaoTalk channel for questions. Hours are Mon–Sat 10:00–22:00; closed Sundays (holiday hours announced separately)."
+      }
+    ],
+    "facial-lifting": {
+      "q1": {
+        "q": "What is Facial Lifting Care?",
+        "a": "A 60-minute facial care that starts by releasing the shoulders/neck (décolleté) and scalp after cleansing, then finishes with facial elasticity care and a pack."
+      }
+    },
+    "face-vline": {
+      "q1": {
+        "q": "What is V-Line Face Care?",
+        "a": "A 70-minute facial care that releases the décolleté and scalp together, spending extra time on face line care."
+      }
+    },
+    "face-balance": {
+      "q1": {
+        "q": "What is Facial Balance Care?",
+        "a": "A 120-minute facial care that spends extra time on bone-line therapy and left-right facial balance care."
+      }
+    },
+    "wedding": {
+      "q1": {
+        "q": "What is Wedding Care?",
+        "a": "A 110-minute care for those preparing for a wedding or wedding photoshoot, combining décolleté, facial lifting, bone-line care, elasticity care, and scalp care in one session."
+      }
+    },
+    "body-upper": {
+      "q1": {
+        "q": "What is Upper Body Care?",
+        "a": "A 50-minute upper body care that treats the back and arms with cream and also releases the shoulders, neck, and scalp."
+      }
+    },
+    "body-lower": {
+      "q1": {
+        "q": "What is Lower Body Care?",
+        "a": "A 50-minute lower body care made up of lower body line care, lower body fascia care, and fat-reducing care."
+      }
+    },
+    "body-sline": {
+      "q1": {
+        "q": "What is S-Line Body Care?",
+        "a": "A 100-minute full-body care combining upper body care (back, arms, shoulders, neck, scalp) with lower body care."
+      }
+    },
+    "round-shoulder": {
+      "q1": {
+        "q": "What is Round Shoulder Care?",
+        "a": "A 70-minute intensive upper body care that releases the back, shoulders/neck, chest fascia, and trapezius area in sequence, finishing with scalp care."
+      }
+    },
+    "apple-hip": {
+      "q1": {
+        "q": "What is Apple Hip Care?",
+        "a": "A 60-minute care that treats lower body balance, the pelvic area, and the back erector muscles, finishing with hip cream care."
+      }
+    },
+    "runner-recovery": {
+      "q1": {
+        "q": "What is Post-Run Recovery Care?",
+        "a": "A 120-minute program that cares for both face and body after exercise like running or jogging — including the back, hips, calves, shoulders/neck (décolleté), scalp, and facial elasticity care."
+      }
+    },
+    "golf": {
+      "q1": {
+        "q": "What is Golf Care?",
+        "a": "A 60-minute care ideal before or after a round, focused on the hips, back, and shoulders/neck (décolleté)."
+      }
+    },
+    "moisture": {
+      "q1": {
+        "q": "What is Moisture Care?",
+        "a": "A 60-minute hydrating care for dry skin, proceeding with cleansing, décolleté, water drop care, and a custom pack."
+      }
+    },
+    "trouble": {
+      "q1": {
+        "q": "What is Trouble Care?",
+        "a": "A 70-minute care for skin troubled by sebum and built-up dead skin, made up of deep cleansing, manual facial care, AC care, a custom ampoule, and a custom pack."
+      }
+    },
+    "glow": {
+      "q1": {
+        "q": "What is Glow Care?",
+        "a": "A 70-minute care that improves skin texture and tone, made up of deep cleansing, manual facial care, water drop care, and a custom pack."
+      }
+    },
+    "ampoule": {
+      "q1": {
+        "q": "What is Ampoule Boosting?",
+        "a": "An 80-minute intensive care that delivers the ampoule's active ingredients into the skin using MTS. After deep cleansing and décolleté care, it finishes with MTS ampoule infusion and a custom pack."
+      }
+    }
+  },
+  "Franchise": {
+    "sectionLabel": "Franchise & Training Inquiry",
+    "heroTitle": "WeMD's Touch, at Your Store",
+    "heroBody": "We've distilled our head director's hand techniques into a training program, so every location delivers the same standard of care.",
+    "viewGuideCta": "View Franchise Guide",
+    "sampleBanner": "Sample draft — pending review by the HQ director, to be replaced with final content",
+    "whyTitle": "Why WeMD",
+    "whyCards": [
+      {
+        "title": "Hand-technique-first care",
+        "body": "We differentiate through skilled hands, not equipment."
+      },
+      {
+        "title": "Specialized in face slimming & contouring",
+        "body": "We focus on the care customers actively seek out."
+      },
+      {
+        "title": "1:1 personalized consultation",
+        "body": "We've standardized a care process tailored to each client's face on the day."
+      }
+    ],
+    "coursesTitle": "Training Courses (Sample)",
+    "courses": [
+      {
+        "title": "Basic Course",
+        "body": "WeMD's care principles and fundamental hand techniques"
+      },
+      {
+        "title": "Advanced Course",
+        "body": "Face slimming, contouring, décolleté"
+      },
+      {
+        "title": "Director Course",
+        "body": "Consultation, customer management, store operations"
+      }
+    ],
+    "durationNote": "Duration & capacity {{확인 필요}}",
+    "supportTitle": "Franchise Support (Sample)",
+    "supports": [
+      "Location & trade area consultation",
+      "Interior & space guidance",
+      "Pre-opening training and hands-on practice",
+      "Store operations manual",
+      "Support for setting up a branch-specific website and Naver Place listing"
+    ],
+    "stepsTitle": "Process",
+    "steps": [
+      "Inquiry",
+      "Consultation",
+      "HQ visit & care experience",
+      "Training",
+      "Contract",
+      "Opening preparation",
+      "Opening"
+    ],
+    "faqTitle": "FAQ (Sample)",
+    "faqs": [
+      {
+        "q": "Is it possible without a prior career in esthetics?",
+        "a": "The scope of training and support is explained during consultation, tailored to your experience."
+      },
+      {
+        "q": "Can I take only the training course separately?",
+        "a": "How the training course operates is explained during consultation."
+      },
+      {
+        "q": "Where can I check the franchise terms?",
+        "a": "Franchise terms are explained during consultation along with related materials."
+      }
+    ],
+    "inquiryTitle": "Inquiry",
+    "phoneCtaPrefix": "Call"
+  },
+  "Legal": {
+    "noticeLine": "The Korean original is the authoritative version of this document.",
+    "tocLabel": "Table of Contents",
+    "effectiveDateLabel": "Effective date"
+  },
+  "BranchDunchon": {
+    "greetingBody": [
+      "Hello, I'm the Lead Director of WeMD Aesthetic.",
+      "Drawing on 15 years of experience and expertise, I look at each client's face and body with my own refined sense of balance.",
+      "Beyond managing individual areas, I carefully consider facial proportion, body balance, and overall harmony to find the beauty that suits each person best.",
+      "Bringing out each client's natural beauty in a more harmonious way, built on delicate hand techniques and a distinctive approach to care — this is the value WeMD Aesthetic pursues.",
+      "Through continuous study and sincere care, I will keep creating beautiful changes just for you.",
+      "A place to find your own beautiful balance and worth — this is WeMD Aesthetic. Thank you."
+    ],
+    "bio": [
+      "Graduated in Beauty Design",
+      "Former Director, 약손명가",
+      "Former Director, 결이고은",
+      "Ran an independent studio for 4 years",
+      "Current Lead Director, WeMD Aesthetic"
+    ]
+  }
+}

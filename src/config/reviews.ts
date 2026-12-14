@@ -21,10 +21,14 @@ export type Review = {
   meta?: string; // site 후기의 지점 표시
   url?: string; // blog 원문 링크
   title?: string; // blog 글 제목(관리 종류, 표 "관리(제목 기준)" 칼럼)
+  branch: string; // 0-11-1: 지점 slug — 지점 페이지에서 걸러 보여주는 데 씀
 };
 
 // 최신 날짜가 먼저 오도록 정렬(site+blog 통합)
-export const REVIEWS: Review[] = [
+// 0-11-1: 전부 둔촌본점 후기(site 리뷰의 meta가 모두 "둔촌본점", 블로그 리뷰도 전부 둔촌 방문기)이므로
+// 개별 객체마다 branch를 반복해서 쓰지 않고 매핑으로 한 번에 채움. 다른 지점 후기가 생기면
+// 그 항목에만 branch를 다른 slug로 덮어쓰면 됨.
+const RAW_REVIEWS: Omit<Review, "branch">[] = [
   {
     id: "blog-nayouz",
     source: "blog",
@@ -240,6 +244,8 @@ export const REVIEWS: Review[] = [
     meta: "둔촌본점",
   },
 ];
+
+export const REVIEWS: Review[] = RAW_REVIEWS.map((r) => ({ ...r, branch: "dunchon" }));
 
 // 네이버 플레이스 리뷰 탭 — 리뷰 전용 탭 URL은 확인이 안 돼서(네이버 접근 제한)
 // 지시대로 플레이스 메인 URL로 둠(BOOKING_URL과 같은 플레이스 ID 1063607602)

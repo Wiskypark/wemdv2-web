@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useTranslations } from "next-intl";
 
 type Card = {
   type: "once" | "ten";
@@ -62,8 +63,9 @@ function PriceCard({
   durationMin: number;
   formatPrice: (n: number) => string;
 }) {
+  const t = useTranslations("ProgramUI");
   const isMember = type === "ten";
-  const label = isMember ? "회원가" : "정상가";
+  const label = isMember ? t("memberPrice") : t("normalPrice");
   const subLabel = isMember ? "MEMBER PRICE" : "REGULAR PRICE";
   const badgeLabel = isMember ? "MEMBER" : "REGULAR";
   const hasOriginal = isMember && originalPrice != null && originalPrice > price;
@@ -136,7 +138,7 @@ function PriceCard({
           <div className="min-h-[20px] text-right">
             {hasOriginal ? (
               <div className="flex items-baseline justify-end gap-1.5">
-                <span className="text-[11px] font-medium text-zinc-400">1회 기준</span>
+                <span className="text-[11px] font-medium text-zinc-400">{t("priceOnceLabel")}</span>
                 <span className="text-[13px] font-medium text-zinc-400 line-through">
                   {formatPrice(originalPrice)}
                 </span>
@@ -153,8 +155,8 @@ function PriceCard({
           <div className="mt-6 h-px w-full bg-zinc-100" />
 
           <div className="mt-5 space-y-2 text-right">
-            <div className="text-[15px] font-medium text-zinc-600">관리 시간 {durationMin}분</div>
-            <div className="text-[15px] font-bold text-zinc-600">VAT 포함</div>
+            <div className="text-[15px] font-medium text-zinc-600">{t("priceDurationLabel", { min: durationMin })}</div>
+            <div className="text-[15px] font-bold text-zinc-600">{t("priceVatIncluded")}</div>
           </div>
         </div>
       </div>

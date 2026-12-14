@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useTranslations } from "next-intl";
 
 export default function ProgramProcess({
   accent = "#B71919",
@@ -9,6 +10,8 @@ export default function ProgramProcess({
   accent?: string;
   steps: string[];
 }) {
+  const t = useTranslations("ProgramUI");
+
   return (
     <section className="mt-6">
       {/* 모바일 */}
@@ -24,7 +27,7 @@ export default function ProgramProcess({
 
 
           <div className="text-[20px] font-semibold tracking-tight text-zinc-900">
-            관리 순서
+            {t("processTitle")}
           </div>
 
           <div className="mt-6 space-y-4">
@@ -71,7 +74,7 @@ export default function ProgramProcess({
             <div>
 
               <div className="text-[26px] font-semibold tracking-tight text-zinc-900">
-                관리 순서
+                {t("processTitle")}
               </div>
             </div>
 
@@ -79,7 +82,7 @@ export default function ProgramProcess({
               className="rounded-full px-4 py-2 text-[13px] font-semibold ring-1 ring-black/5"
               style={{ backgroundColor: `${accent}10`, color: accent }}
             >
-              총 {steps.length} Step
+              {t("stepCount", { count: steps.length })}
             </div>
           </div>
 

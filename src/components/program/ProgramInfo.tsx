@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useTranslations } from "next-intl";
 
 type Props = {
   accent: string;
@@ -17,6 +18,8 @@ export default function ProgramInfo({
   introBody,
   recommendedTargets,
 }: Props) {
+  const t = useTranslations("ProgramUI");
+
   return (
     <div>
       {/* 영문 라벨 */}
@@ -27,9 +30,9 @@ export default function ProgramInfo({
         PROGRAM INFO
       </div>
 
-      {/* 한글 섹션 타이틀 */}
+      {/* 섹션 타이틀 */}
       <h2 className="mt-3 text-[28px] font-semibold tracking-tight text-zinc-900 md:text-[44px]">
-        프로그램 안내
+        {t("tabInfo")}
       </h2>
 
       {/* full-bleed image */}
@@ -63,7 +66,7 @@ export default function ProgramInfo({
 
           <div className="mt-8 flex items-center gap-3 text-[13px] text-zinc-500 md:text-[14px]">
             <span className="inline-block h-px w-10 bg-zinc-300" />
-            <span>프로그램 디테일은 지점/컨디션에 따라 조정될 수 있어요.</span>
+            <span>{t("infoNote")}</span>
           </div>
         </div>
 
@@ -77,7 +80,7 @@ export default function ProgramInfo({
               RECOMMENDED
             </div>
             <div className="mt-2 text-[18px] font-semibold text-zinc-900">
-              추천 대상
+              {t("recommendedTitle")}
             </div>
 
             {/* 한 줄에 하나씩만 */}

@@ -1,9 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import NextLink from "next/link";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
+import InstagramGlyph from "@/components/common/InstagramGlyph";
+import { HQ_INSTAGRAM } from "@/config/site";
 
 export default function Footer() {
+  const t = useTranslations("Footer");
+
   return (
     <footer className="bg-[#1A1A1A]">
       <div className="mx-auto max-w-6xl px-4 py-12">
@@ -23,33 +29,30 @@ export default function Footer() {
 
             <div className="text-zinc-200">
               <div className="text-[18px] font-semibold tracking-tight">
-                위엠디아이비에스 주식회사
+                {t("companyName")}
               </div>
               <div className="mt-3 text-[13px] leading-relaxed text-zinc-300">
-                본사 서울특별시 강동구 양재대로 1371, 둔촌빌딩 307호
+                {t("addressLine")}
                 <br />
-                TEL: 02-6959-8989
+                {t("telLabel")}
+                <br />
+                {t("businessLine")}
               </div>
             </div>
           </div>
 
           {/* RIGHT: SNS */}
           <div className="flex items-center gap-2 md:gap-3">
-            {/* Instagram */}
-            <Link
-              href="https://www.instagram.com/wemd_official/"
+            {/* Instagram — 0-16-3-4: 어두운 배경이라 컬러 glyph를 흰 원 위에 */}
+            <NextLink
+              href={`https://www.instagram.com/${HQ_INSTAGRAM}/`}
               target="_blank"
               rel="noreferrer"
-              className="grid h-12 w-12 place-items-center rounded-full transition hover:bg-white/10 active:scale-[0.98]"
+              className="grid h-12 w-12 place-items-center rounded-full bg-white transition active:scale-[0.98]"
               aria-label="Instagram"
             >
-              <Image
-                src="/icons/instagram.svg"
-                alt="Instagram"
-                width={44}
-                height={44}
-              />
-            </Link>
+              <InstagramGlyph size={32} />
+            </NextLink>
 
             {/* YouTube (비활성) */}
             <div
@@ -65,7 +68,7 @@ export default function Footer() {
             </div>
 
             {/* Naver */}
-            <Link
+            <NextLink
               href="https://naver.me/Gal4wfkv"
               target="_blank"
               rel="noreferrer"
@@ -78,20 +81,20 @@ export default function Footer() {
                 width={44}
                 height={44}
               />
-            </Link>
+            </NextLink>
           </div>
         </div>
 
         <div className="mt-10 border-t border-white/10 pt-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="text-[12px] text-zinc-400">
-            © 2025 WeMD ibs. All rights reserved.
+            {t("copyright")}
           </div>
           <div className="flex gap-6 text-[12px] text-zinc-400">
-            <Link href="#" className="transition hover:text-white">
-              개인정보처리방침
+            <Link href="/privacy" className="font-semibold transition hover:text-white">
+              {t("privacyPolicy")}
             </Link>
-            <Link href="#" className="transition hover:text-white">
-              이용약관
+            <Link href="/terms" className="transition hover:text-white">
+              {t("termsOfService")}
             </Link>
           </div>
         </div>

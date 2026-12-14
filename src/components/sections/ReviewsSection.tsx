@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import Modal from "@/components/common/Modal";
 import { REVIEWS, NAVER_REVIEWS_URL, type Review } from "@/config/reviews";
 
@@ -43,13 +44,23 @@ function ArrowIcon({ dir }: { dir: "left" | "right" }) {
   );
 }
 
-export default function ReviewsSection() {
-  const count = REVIEWS.length;
+type Props = {
+  branch?: string; // 0-11-1: 지점 slug로 걸러서 보여줄 때 사용(지점 페이지)
+};
+
+export default function ReviewsSection({ branch }: Props) {
+  const t = useTranslations("Reviews");
+  const branchLabels = t.raw("branchLabels") as Record<string, string>;
+  const reviews = useMemo(
+    () => (branch ? REVIEWS.filter((r) => r.branch === branch) : REVIEWS),
+    [branch]
+  );
+  const count = reviews.length;
 
   // 무한 루프: 리뷰 배열을 3번 이어 붙이고 가운데 구간(count ~ count*2-1)에서 시작.
   // index는 계속 늘어나기만 하다가(또는 줄기만 하다가) 가운데 구간을 벗어나면
   // 애니메이션 없이 count만큼 되돌려서 같은 자리처럼 보이게 한다.
-  const extended = useMemo(() => [...REVIEWS, ...REVIEWS, ...REVIEWS], []);
+  const extended = useMemo(() => [...reviews, ...reviews, ...reviews], [reviews]);
   const [index, setIndex] = useState(count);
   const [skipTransition, setSkipTransition] = useState(false);
 
@@ -277,21 +288,21 @@ export default function ReviewsSection() {
               className="font-['Pretendard'] font-bold text-[30px] leading-[36px] md:text-[46px] md:leading-[55px]"
               style={{ color: ACCENT }}
             >
-              Review
+              {t("eyebrow")}
             </div>
 
             <div
               className="mt-2 font-['Pretendard'] font-light text-[20px] leading-[24px] md:text-[30px] md:leading-[36px]"
               style={{ color: "#404040" }}
             >
-              고객님의 Real 리뷰
+              {t("title")}
             </div>
 
             <div
               className="mt-2 font-['Pretendard'] font-light text-[18px] leading-[18px] md:text-[20px] md:leading-[24px]"
               style={{ color: "#9A9A9A" }}
             >
-              WeMD에서 경험한 변화와 만족을 확인해보세요.
+              {t("desc")}
             </div>
 
             <div className="mt-3">
@@ -301,7 +312,7 @@ export default function ReviewsSection() {
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-zinc-600 hover:text-[#B71919]"
               >
-                네이버 리뷰 더 보기
+                {t("moreOnNaver")}
                 <span aria-hidden>→</span>
               </a>
             </div>
@@ -348,6 +359,8 @@ export default function ReviewsSection() {
                       cardW={cardW}
                       cardH={cardH}
                       onOpenModal={() => setModalReview(r)}
+                      t={t}
+                      branchLabels={branchLabels}
                     />
                   );
                 })}
@@ -366,7 +379,7 @@ export default function ReviewsSection() {
           <button
             type="button"
             onClick={goPrev}
-            aria-label="이전 리뷰"
+            aria-label={t("prevAriaLabel")}
             className="group absolute left-0 top-1/2 z-20 flex items-center justify-center rounded-full bg-white outline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B71919] active:scale-[0.96]"
             style={{
               width: isDesktop ? 56 : 40,
@@ -384,7 +397,7 @@ export default function ReviewsSection() {
           <button
             type="button"
             onClick={goNext}
-            aria-label="다음 리뷰"
+            aria-label={t("nextAriaLabel")}
             className="group absolute right-0 top-1/2 z-20 flex items-center justify-center rounded-full bg-white outline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B71919] active:scale-[0.96]"
             style={{
               width: isDesktop ? 56 : 40,
@@ -412,7 +425,7 @@ export default function ReviewsSection() {
                   key={idx}
                   type="button"
                   onClick={() => goToRealIndex(idx)}
-                  aria-label={`${idx + 1}번째 리뷰로 이동`}
+                  aria-label={`${idx + 1}`}
                   className="flex items-center justify-center p-1"
                 >
                   <span
@@ -477,13 +490,18 @@ function ReviewCard({
   cardW,
   cardH,
   onOpenModal,
+  t,
+  branchLabels,
 }: {
   review: Review;
   cardW: number;
   cardH: number;
   onOpenModal: () => void;
+  t: ReturnType<typeof useTranslations>;
+  branchLabels: Record<string, string>;
 }) {
   const isBlog = r.source === "blog";
+  const branchLabel = branchLabels[r.branch] ?? r.branch;
 
   return (
     <article
@@ -504,10 +522,13 @@ function ReviewCard({
               <p className="text-[15px] font-semibold text-zinc-900">{r.program}</p>
               <div className="mt-2 flex items-center gap-2">
                 {isBlog ? (
-                  <span className="text-[11px] font-semibold text-zinc-500">블로그 후기</span>
+                  <span className="text-[11px] font-semibold text-zinc-500">{t("blogReview")}</span>
                 ) : (
                   <Stars stars={r.stars ?? 0} />
                 )}
+                <span className="rounded-full bg-black/5 px-2 py-0.5 text-[10px] font-semibold text-zinc-600">
+                  {branchLabel}
+                </span>
               </div>
             </div>
             <span className="text-[12px] text-zinc-500">{r.date}</span>
@@ -522,7 +543,7 @@ function ReviewCard({
               rel="nofollow noopener noreferrer"
               className="mt-3 inline-block text-[13px] font-medium text-zinc-700 hover:text-[#B71919]"
             >
-              블로그 후기 · 원문 보기
+              {t("blogReadMore")}
             </a>
           ) : (
             <button
@@ -530,7 +551,7 @@ function ReviewCard({
               onClick={onOpenModal}
               className="mt-3 text-[13px] font-medium text-zinc-700"
             >
-              …더보기
+              {t("readMore")}
             </button>
           )}
         </div>

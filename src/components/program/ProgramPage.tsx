@@ -3,12 +3,13 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { MessageCircle } from "lucide-react";
 import Header from "@/components/header/Header";
 import Footer from "@/components/footer/Footer";
 import MobileShell from "@/components/_legacy/MobileShell";
-import { CONSULT_CHAT_URL } from "@/config/nav";
 import { getFaqsBySlug } from "@/config/faqData";
+import CtaButton from "@/components/booking/CtaButton";
 
 import ProgramHero from "./ProgramHero";
 import ProgramTabs, { type ProgramTab } from "./ProgramTabs";
@@ -64,6 +65,9 @@ function formatKRWSimple(n: number) {
 export default function ProgramPage({ config }: { config: ProgramPageConfig }) {
   const router = useRouter();
   const sp = useSearchParams();
+  const t = useTranslations("ProgramUI");
+  const tFaq = useTranslations("Faq");
+  const tFaqPrograms = useTranslations("FaqPrograms");
   const { basePath, programs, bookingUrl, heroImageSrc, infoImageSrc } = config;
 
   // 주소의 ?p= 값으로 처음부터 맞는 프로그램을 그린다 (검색 로봇 · AI 가 받는 첫 HTML 에도 그 프로그램 내용이 담기게)
@@ -73,21 +77,24 @@ export default function ProgramPage({ config }: { config: ProgramPageConfig }) {
   });
 
   const currentFaqs = useMemo(
-    () => getFaqsBySlug(programs[active]?.slug) ?? [],
-    [programs, active]
+    () =>
+      programs[active]?.slug
+        ? getFaqsBySlug(programs[active].slug, programs[active].steps, tFaq, tFaqPrograms) ?? []
+        : [],
+    [programs, active, tFaq, tFaqPrograms]
   );
   const hasFaqs = currentFaqs.length > 0;
 
   // 0-6-2: 안내 → 구성 → 가격 → 예약 → 자주 묻는 질문 순서
   const tabs: ProgramTab[] = useMemo(
     () => [
-      { id: "프로그램 안내", label: "프로그램 안내" },
-      { id: "프로그램 구성", label: "프로그램 구성" },
-      { id: "가격", label: "가격" },
-      { id: "예약", label: "예약" },
-      ...(hasFaqs ? [{ id: "자주 묻는 질문" as const, label: "자주 묻는 질문" }] : []),
+      { id: "프로그램 안내", label: t("tabInfo") },
+      { id: "프로그램 구성", label: t("tabComposition") },
+      { id: "가격", label: t("tabPrice") },
+      { id: "예약", label: t("tabReservation") },
+      ...(hasFaqs ? [{ id: "자주 묻는 질문" as const, label: t("tabFaq") }] : []),
     ],
-    [hasFaqs]
+    [hasFaqs, t]
   );
 
   useEffect(() => {
@@ -202,7 +209,7 @@ export default function ProgramPage({ config }: { config: ProgramPageConfig }) {
         <button
           type="button"
           onClick={scrollToTop}
-          aria-label="맨 위로"
+          aria-label={t("scrollTopAriaLabel")}
           className="
             md:hidden
             fixed bottom-5 right-5 z-[2500]
@@ -261,10 +268,10 @@ export default function ProgramPage({ config }: { config: ProgramPageConfig }) {
               PROCESS
             </div>
             <h2 className="mt-3 text-[28px] font-semibold tracking-tight text-zinc-900 md:text-[44px]">
-              프로그램 구성
+              {t("tabComposition")}
             </h2>
             <p className="mt-3 max-w-2xl text-[14px] leading-relaxed text-zinc-600 md:text-[16px]">
-              WeMD의 관리는 다음과 같은 흐름으로 진행됩니다. 컨디션에 따라 순서/구성이 일부 달라질 수 있어요.
+              {t("compositionDesc")}
             </p>
 
             <div className="mt-8 md:mt-10">
@@ -279,8 +286,9 @@ export default function ProgramPage({ config }: { config: ProgramPageConfig }) {
               PRICE
             </div>
             <h2 className="mt-3 text-[28px] font-semibold tracking-tight text-zinc-900 md:text-[44px]">
-              관리 가격 안내
+              {t("priceTitle")}
             </h2>
+            <p className="mt-2 text-[13px] text-zinc-500">{t("priceBranchNote")}</p>
 
             <div className="mt-10">
               <PriceCards
@@ -321,28 +329,24 @@ export default function ProgramPage({ config }: { config: ProgramPageConfig }) {
               <div className="relative">
                 <div className="text-[12px] font-semibold tracking-[0.30em] text-white/85">RESERVATION</div>
                 <div className="mt-3 text-[20px] font-semibold tracking-tight md:text-[28px]">
-                  지금, {current.titleKo} 예약하기
+                  {t("reservationNow", { title: current.titleKo })}
                 </div>
-                <div className="mt-2 text-[13px] text-white/90 md:text-[15px]">네이버 예약 페이지로 바로 이동합니다.</div>
+                <div className="mt-2 text-[13px] text-white/90 md:text-[15px]">{t("reservationDesc")}</div>
 
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                  <a
-                    href={bookingUrl}
-                    target="_blank"
-                    rel="noreferrer"
+                  <CtaButton
+                    action="book"
                     className="inline-flex h-12 w-full items-center justify-center rounded-2xl bg-white text-[15px] font-semibold text-zinc-900 active:scale-[0.99] md:h-14 md:text-[16px]"
                   >
-                    예약하기
-                  </a>
-                  <a
-                    href={CONSULT_CHAT_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    {t("bookCta")}
+                  </CtaButton>
+                  <CtaButton
+                    action="consult"
                     className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl border border-white/60 text-[15px] font-semibold text-white active:scale-[0.99] md:h-14 md:text-[16px]"
                   >
                     <MessageCircle size={18} />
-                    카카오톡 상담
-                  </a>
+                    {t("consultCta")}
+                  </CtaButton>
                 </div>
               </div>
             </div>
@@ -356,7 +360,7 @@ export default function ProgramPage({ config }: { config: ProgramPageConfig }) {
                 Q&amp;A
               </div>
               <h2 className="mt-3 text-[28px] font-semibold tracking-tight text-zinc-900 md:text-[44px]">
-                자주 묻는 질문
+                {t("tabFaq")}
               </h2>
               <div className="mt-8 md:mt-10 divide-y divide-zinc-200 border-y border-zinc-200">
                 {currentFaqs.map((f) => (

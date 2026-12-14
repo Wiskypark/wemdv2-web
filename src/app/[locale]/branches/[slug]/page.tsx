@@ -276,7 +276,15 @@ export default function BranchDetailPage({ params }: Props) {
                 }`}
               >
                 <span className="font-semibold text-zinc-700">
-                  {h.day === "월~토" ? t("dayMonSat") : h.day === "일" ? t("daySun") : h.day}
+                  {h.day === "월~금"
+                    ? t("dayMonFri")
+                    : h.day === "토"
+                    ? t("daySat")
+                    : h.day === "월~토"
+                    ? t("dayMonSat")
+                    : h.day === "일"
+                    ? t("daySun")
+                    : h.day}
                 </span>
                 <span className="text-zinc-600">{h.open === "-" ? t("closedLabel") : `${h.open} - ${h.close}`}</span>
               </div>

@@ -36,6 +36,14 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   };
 }
 
+// 0-27-1: businessHours의 한글 요일 표기를 schema.org dayOfWeek 값으로 변환
+const DAY_OF_WEEK_MAP: Record<string, string[]> = {
+  "월~금": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+  "월~토": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+  토: ["Saturday"],
+  일: ["Sunday"],
+};
+
 function branchJsonLd(b: NonNullable<ReturnType<typeof findBranch>>) {
   return {
     "@context": "https://schema.org",
@@ -49,7 +57,7 @@ function branchJsonLd(b: NonNullable<ReturnType<typeof findBranch>>) {
       .filter((h) => h.open !== "-")
       .map((h) => ({
         "@type": "OpeningHoursSpecification",
-        dayOfWeek: h.day,
+        dayOfWeek: DAY_OF_WEEK_MAP[h.day] ?? h.day,
         opens: h.open,
         closes: h.close,
       })),

@@ -101,7 +101,7 @@ export const BRANCHES: Branch[] = [
     short: "본사 직영점, 둔촌동역 4번 출구 도보 2분",
     address: "서울특별시 강동구 양재대로 1371, 둔촌빌딩 307호",
     phone: "02-6959-8989",
-    hours: "월~토 10:00 - 22:00 (일요일 휴무 · 공휴일은 별도 공지)",
+    hours: "평일 10:00 - 21:00 · 토요일 10:00 - 17:00 (일요일 휴무 · 공휴일은 별도 공지)",
     mapUrl: "https://naver.me/Gal4wfkv",
 
     status: "open",
@@ -113,7 +113,8 @@ export const BRANCHES: Branch[] = [
     // kakaoMapUrl: 값 받기 전까지 비움 — 화면에서는 버튼 자체를 숨김(0-11-6 질문 항목)
 
     businessHours: [
-      { day: "월~토", open: "10:00", close: "22:00" },
+      { day: "월~금", open: "10:00", close: "21:00" },
+      { day: "토", open: "10:00", close: "17:00" },
       { day: "일", open: "-", close: "-" },
     ],
     holidayNote: "공휴일은 별도 공지",

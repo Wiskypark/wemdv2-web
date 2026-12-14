@@ -670,7 +670,9 @@
     "youtubeLabel": "YouTube",
     "hqLinkLabel": "Về trang chủ WeMD Aesthetic",
     "parkingSupport": "Hỗ trợ chỗ đậu xe",
-    "wellnessTitle": "Chăm sóc Wellness"
+    "wellnessTitle": "Chăm sóc Wellness",
+    "dayMonFri": "Thứ 2 - Thứ 6",
+    "daySat": "Thứ 7"
   },
   "Faq": {
     "categories": {
@@ -689,7 +691,7 @@
       "q3AnswerTemplate": "Thời gian chăm sóc là {min} phút, giá thông thường {once} · giá hội viên {ten} (theo 1 lần). Đã bao gồm VAT.",
       "q4": {
         "q": "Đặt lịch và tư vấn như thế nào?",
-        "a": "Bạn có thể đặt giờ mong muốn qua Naver Booking, và dễ dàng tư vấn qua kênh KakaoTalk nếu có thắc mắc. Giờ hoạt động là Thứ 2 - Thứ 7 10:00-22:00, nghỉ Chủ nhật (ngày lễ thông báo riêng)."
+        "a": "Bạn có thể đặt giờ mong muốn qua Naver Booking, và dễ dàng tư vấn qua kênh KakaoTalk nếu có thắc mắc. Giờ hoạt động là ngày thường 10:00-21:00, Thứ 7 10:00-17:00, nghỉ Chủ nhật (ngày lễ thông báo riêng)."
       },
       "q5": {
         "q": "Có thể chăm sóc ở đâu?",
@@ -700,7 +702,7 @@
     "general": [
       {
         "q": "Giờ hoạt động như thế nào?",
-        "a": "Thứ 2 - Thứ 7: 10:00 - 22:00, nghỉ Chủ nhật. Giờ hoạt động vào ngày lễ sẽ được thông báo riêng."
+        "a": "Ngày thường: 10:00 - 21:00, Thứ 7: 10:00 - 17:00, nghỉ Chủ nhật. Giờ hoạt động vào ngày lễ sẽ được thông báo riêng."
       },
       {
         "q": "Chi nhánh chính ở đâu?",
@@ -720,7 +722,7 @@
     "face-slimming": [
       {
         "q": "Chăm sóc thon gọn mặt là chăm sóc như thế nào?",
-        "a": "Không chỉ riêng khuôn mặt mà cả vai - cổ (vùng cổ áo) và da đầu cũng được thư giãn, kết hợp chăm sóc độ đàn hồi và đường viền xương để chỉnh gọn đường nét khuôn mặt trong 80 phút."
+        "a": "Không chỉ riêng khuôn mặt mà cả vai - cổ (vùng cổ áo) và da đầu cũng được thư giãn, kết hợp chăm sóc độ đàn hồi và đường viền xương để chỉnh gọn đường nét khuôn mặt trong 70 phút."
       },
       {
         "q": "Quy trình chăm sóc diễn ra theo thứ tự nào?",
@@ -732,7 +734,7 @@
       },
       {
         "q": "Thời gian và giá cả là bao nhiêu?",
-        "a": "Thời gian chăm sóc là 80 phút, giá thông thường 150,000 won · giá hội viên 120,000 won (đã bao gồm VAT)."
+        "a": "Thời gian chăm sóc là 70 phút, giá thông thường 150,000 won · giá hội viên 120,000 won (đã bao gồm VAT)."
       },
       {
         "q": "Có thể chăm sóc ở đâu?",
@@ -740,7 +742,7 @@
       },
       {
         "q": "Đặt lịch và tư vấn như thế nào?",
-        "a": "Bạn có thể đặt giờ mong muốn qua Naver Booking, và dễ dàng tư vấn qua kênh KakaoTalk nếu có thắc mắc. Giờ hoạt động là Thứ 2 - Thứ 7 10:00-22:00, nghỉ Chủ nhật (ngày lễ thông báo riêng)."
+        "a": "Bạn có thể đặt giờ mong muốn qua Naver Booking, và dễ dàng tư vấn qua kênh KakaoTalk nếu có thắc mắc. Giờ hoạt động là ngày thường 10:00-21:00, Thứ 7 10:00-17:00, nghỉ Chủ nhật (ngày lễ thông báo riêng)."
       }
     ],
     "facial-lifting": {

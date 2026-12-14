@@ -175,20 +175,4 @@ export const BRANCHES: Branch[] = [
 
     // mapEmbedUrl: "https://www.google.com/maps?q=...&output=embed",
   },
-
-  {
-    slug: "jamsil",
-    name: "위엠디에스테틱 잠실점",
-    short: "잠실역 도보 5분, 프리미엄 샵",
-    address: "준비중",
-    status: "coming",
-  },
-
-  {
-    slug: "yongsan",
-    name: "위엠디에스테틱 한남점",
-    short: "한강진역 도보 8분, 프리미엄 샵",
-    address: "준비중",
-    status: "coming",
-  },
 ];

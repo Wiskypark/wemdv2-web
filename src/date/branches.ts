@@ -20,16 +20,4 @@ export const BRANCHES: Branch[] = [
     hours: "평일 10:00 - 21:00 · 토요일 10:00 - 17:00 (일요일 휴무 · 공휴일은 별도 공지)",
     mapUrl: "https://naver.me/Gal4wfkv",
   },
-  {
-    slug: "jamsil",
-    name: "위엠디에스테틱 잠실점",
-    short: "잠실역 도보 5분, 프리미엄 샵",
-    address: "준비중",
-  },
-  {
-    slug: "yongsan",
-    name: "위엠디에스테틱 한남점",
-    short: "한강진역 도보 8분, 프리미엄 샵",
-    address: "준비중",
-  },
 ];

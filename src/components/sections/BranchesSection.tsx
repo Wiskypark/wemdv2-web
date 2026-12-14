@@ -12,11 +12,7 @@ export default function BranchesSection() {
   const tCommon = useTranslations("Common");
 
   const mobileOptions = useMemo(
-    () => [
-      { slug: "dunchon", label: t("dunchonOption"), enabled: true },
-      { slug: "jamsil", label: t("jamsilOption"), enabled: false },
-      { slug: "yongsan", label: t("yongsanOption"), enabled: false },
-    ],
+    () => [{ slug: "dunchon", label: t("dunchonOption"), enabled: true }],
     [t]
   );
 

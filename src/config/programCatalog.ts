@@ -25,7 +25,7 @@ export const PROGRAM_CATALOG: Record<string, ProgramCatalogEntry> = Object.fromE
     entry("face", {
       slug: "face-slimming",
       titleKo: "작은 얼굴 관리",
-      durationMin: 80,
+      durationMin: 70,
       priceOnce: 150000,
       priceTen: 120000,
       steps: ["클렌징", "어깨·목 (데콜테)", "두피", "탄력 관리", "골선 관리", "팩", "마무리"],

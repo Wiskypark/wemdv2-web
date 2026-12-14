@@ -21,7 +21,7 @@ export default function FaceCareClient() {
         heroImgSrc: "/programs/face/face-slimming-hero.png",
         infoImgSrc: "/programs/face/face-slimming-info.png",
 
-        durationMin: 80,
+        durationMin: 70,
         priceOnce: 150000,
         priceTen: 120000,
 

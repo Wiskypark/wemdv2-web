@@ -122,10 +122,15 @@ const localBusinessJsonLd = {
         "Wednesday",
         "Thursday",
         "Friday",
-        "Saturday",
       ],
       opens: "10:00",
-      closes: "22:00",
+      closes: "21:00",
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Saturday"],
+      opens: "10:00",
+      closes: "17:00",
     },
   ],
 };

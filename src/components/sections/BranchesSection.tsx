@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { BRANCHES } from "@/config/branches";
+import { branchesGridClassName, countOpenBranches } from "@/lib/branchesGrid";
 
 const ACCENT = "#B71919";
 
@@ -218,7 +219,7 @@ export default function BranchesSection() {
             </div>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className={branchesGridClassName(countOpenBranches(BRANCHES), "section")}>
             {BRANCHES.map((b) => {
               const isReady = b.address && b.address !== "준비중";
               const isFlagship = b.slug === "dunchon";

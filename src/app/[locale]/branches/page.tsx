@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { BRANCHES } from "@/config/branches";
+import { branchesGridClassName, countOpenBranches } from "@/lib/branchesGrid";
 
 export const metadata = {
   title: "지점 안내 | 위엠디 에스테틱",
@@ -25,7 +26,7 @@ export default async function BranchesPage() {
         </div>
 
         {/* 카드 리스트 */}
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className={branchesGridClassName(countOpenBranches(BRANCHES), "page")}>
           {BRANCHES.map((b) => (
             <Link
               key={b.slug}

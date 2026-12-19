@@ -957,11 +957,11 @@
       }
     ],
     "applyTitle": "지원 방법",
-    "applyBody": "이력서를 아래 메일로 보내 주세요.",
     "applyButton": "지원하기",
-    "jobTitlePlaceholder": "직무명",
-    "subjectPrefix": "지원",
-    "subjectNamePlaceholder": "이름",
+    "applyInstruction": "아래 메일로 ‘채용지원 / 모집분야 / 성함’을 제목으로 해서 메일을 보내주세요.",
+    "copyButton": "복사",
+    "copiedButton": "복사됨",
+    "resumeNote": "이력서 파일을 첨부해 주세요.",
     "footnote": "제출하신 서류는 채용 목적으로만 사용하며, 채용 절차가 끝나면 파기합니다."
   },
   "Legal": {

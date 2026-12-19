@@ -979,11 +979,11 @@
       }
     ],
     "applyTitle": "Cách ứng tuyển",
-    "applyBody": "Vui lòng gửi hồ sơ qua email bên dưới.",
     "applyButton": "Ứng tuyển",
-    "jobTitlePlaceholder": "Tên vị trí",
-    "subjectPrefix": "Ứng tuyển",
-    "subjectNamePlaceholder": "Tên",
+    "applyInstruction": "Vui lòng gửi email với tiêu đề “Ứng tuyển / Vị trí / Họ tên”.",
+    "copyButton": "Sao chép",
+    "copiedButton": "Đã sao chép",
+    "resumeNote": "Vui lòng đính kèm file CV.",
     "footnote": "Hồ sơ nộp chỉ được sử dụng cho mục đích tuyển dụng và sẽ bị hủy sau khi quá trình tuyển dụng kết thúc."
   }
 }

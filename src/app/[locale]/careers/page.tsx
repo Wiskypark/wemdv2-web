@@ -4,10 +4,10 @@ import { getTranslations } from "next-intl/server";
 import Header from "@/components/header/Header";
 import Footer from "@/components/footer/Footer";
 import MobileShell from "@/components/_legacy/MobileShell";
+import CareersApplySection from "@/components/careers/CareersApplySection";
 import { CAREERS_IS_SAMPLE, CAREERS_ENABLED, isCareersPreviewVisible } from "@/config/careers";
 
 const ACCENT = "#B71919";
-const APPLY_EMAIL = "admin@wemdibs.com";
 
 // 0-29: 실제 채용 정보라 실서비스에서는 noindex를 걸지 않는다(미리보기 숨김 여부는 CAREERS_ENABLED로만).
 export const metadata: Metadata = {
@@ -31,11 +31,6 @@ export default async function CareersPage() {
     salary: string;
     schedule: string;
   }[];
-
-  function mailHref(jobTitle: string) {
-    const subject = `[${t("subjectPrefix")}] ${jobTitle}_${t("subjectNamePlaceholder")}`;
-    return `mailto:${APPLY_EMAIL}?subject=${encodeURIComponent(subject)}`;
-  }
 
   return (
     <>
@@ -106,12 +101,6 @@ export default async function CareersPage() {
                       <dd className="text-right font-medium text-zinc-800">{job.schedule}</dd>
                     </div>
                   </dl>
-                  <a
-                    href={mailHref(job.title)}
-                    className="mt-5 inline-flex h-11 w-full items-center justify-center rounded-full bg-[#B71919] px-5 text-[14px] font-semibold text-white hover:bg-[#9c1515]"
-                  >
-                    {t("applyButton")}
-                  </a>
                 </div>
               ))}
             </div>
@@ -119,28 +108,15 @@ export default async function CareersPage() {
         </section>
 
         {/* 지원 방법 */}
-        <section className="bg-zinc-50">
-          <div className="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-20">
-            <h2 className="text-[20px] font-semibold text-zinc-900 md:text-[28px]">{t("applyTitle")}</h2>
-            <p className="mt-4 text-[15px] leading-relaxed text-zinc-600">{t("applyBody")}</p>
-            <a
-              href={mailHref(t("jobTitlePlaceholder"))}
-              className="mt-4 inline-flex items-center text-[22px] font-semibold md:text-[28px]"
-              style={{ color: ACCENT }}
-            >
-              {APPLY_EMAIL}
-            </a>
-            <div>
-              <a
-                href={mailHref(t("jobTitlePlaceholder"))}
-                className="mt-6 inline-flex h-12 items-center justify-center rounded-full bg-[#B71919] px-6 text-[14px] font-semibold text-white hover:bg-[#9c1515]"
-              >
-                {t("applyButton")}
-              </a>
-            </div>
-            <p className="mt-8 text-[12px] leading-relaxed text-zinc-500">{t("footnote")}</p>
-          </div>
-        </section>
+        <CareersApplySection
+          title={t("applyTitle")}
+          applyButton={t("applyButton")}
+          instruction={t("applyInstruction")}
+          copyLabel={t("copyButton")}
+          copiedLabel={t("copiedButton")}
+          resumeNote={t("resumeNote")}
+          footnote={t("footnote")}
+        />
 
         <div className="bg-[#1A1A1A]">
           <Footer />

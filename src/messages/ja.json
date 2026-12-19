@@ -979,11 +979,11 @@
       }
     ],
     "applyTitle": "応募方法",
-    "applyBody": "履歴書を下記メールへお送りください。",
     "applyButton": "応募する",
-    "jobTitlePlaceholder": "職種名",
-    "subjectPrefix": "応募",
-    "subjectNamePlaceholder": "氏名",
+    "applyInstruction": "メールの件名を「応募 / 募集職種 / 氏名」として送ってください。",
+    "copyButton": "コピー",
+    "copiedButton": "コピーしました",
+    "resumeNote": "履歴書ファイルを添付してください。",
     "footnote": "提出書類は採用目的のみに使用し、採用手続き終了後に破棄します。"
   }
 }

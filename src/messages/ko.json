@@ -15,6 +15,7 @@
     "membership": "회원권",
     "branchInfo": "지점안내",
     "franchiseInquiry": "가맹문의",
+    "careersLink": "인재채용",
     "faq": "FAQ",
     "reviews": "고객후기",
     "brandStory": "브랜드 스토리",
@@ -83,6 +84,7 @@
     "copyright": "© 2025 WeMD ibs. All rights reserved.",
     "privacyPolicy": "개인정보처리방침",
     "termsOfService": "이용약관",
+    "careersLink": "인재채용",
     "businessLine": "위엠디아이비에스 주식회사 · 대표 박정현 · 사업자등록번호 446-88-03778"
   },
   "Drawer": {
@@ -906,6 +908,61 @@
     ],
     "inquiryTitle": "문의",
     "phoneCtaPrefix": "전화"
+  },
+  "Careers": {
+    "sampleBanner": "샘플 시안 — 본부장 확인 후 실제 내용으로 교체 예정",
+    "heroTitle": "인재채용",
+    "heroBody": "위엠디의 손을 더 많은 곳에 전할 사람을 찾습니다.",
+    "wayTitle": "위엠디가 일하는 방식",
+    "wayCards": [
+      {
+        "title": "기준을 함께 만듭니다",
+        "body": "대표원장의 손 기술을 교육과 매뉴얼로 정리해 모든 지점이 같은 기준으로 관리하게 합니다."
+      },
+      {
+        "title": "더 넓게 전합니다",
+        "body": "국내 지점을 넘어 해외 파트너에게 위엠디의 관리 방식을 소개합니다."
+      },
+      {
+        "title": "함께 성장합니다",
+        "body": "브랜드가 커지는 만큼 맡는 역할과 범위도 함께 넓어집니다."
+      }
+    ],
+    "jobsTitle": "모집 분야",
+    "colHeadcount": "모집 인원",
+    "colLocation": "근무지",
+    "colSalary": "급여",
+    "colSchedule": "채용 일정",
+    "jobs": [
+      {
+        "title": "해외영업",
+        "headcount": "00명",
+        "location": "본사",
+        "salary": "면접 후 협의",
+        "schedule": "수시 채용"
+      },
+      {
+        "title": "교육담당",
+        "headcount": "00명",
+        "location": "본사",
+        "salary": "면접 후 협의",
+        "schedule": "수시 채용"
+      },
+      {
+        "title": "사무인력",
+        "headcount": "00명",
+        "location": "본사",
+        "salary": "면접 후 협의",
+        "schedule": "수시 채용"
+      }
+    ],
+    "applyTitle": "지원 방법",
+    "applyBody": "이력서를 아래 메일로 보내 주세요.",
+    "applyButton": "지원하기",
+    "jobTitlePlaceholder": "직무명",
+    "subjectPrefix": "지원",
+    "subjectNamePlaceholder": "이름",
+    "footnote": "제출하신 서류는 채용 목적으로만 사용하며, 채용 절차가 끝나면 파기합니다."
   },
   "Legal": {
     "noticeLine": "이 문서는 한국어 원문이 기준입니다.",

@@ -21,7 +21,8 @@
     "home": "返回首页",
     "close": "关闭",
     "preparing": "筹备中",
-    "wemdAesthetic": "WeMD美学馆"
+    "wemdAesthetic": "WeMD美学馆",
+    "careersLink": "招聘"
   },
   "Categories": {
     "face": {
@@ -83,7 +84,8 @@
     "copyright": "© 2025 WeMD ibs. All rights reserved.",
     "privacyPolicy": "隐私政策",
     "termsOfService": "使用条款",
-    "businessLine": "위엠디아이비에스 주식회사 · 대표 박정현 · 사업자등록번호 446-88-03778"
+    "businessLine": "위엠디아이비에스 주식회사 · 대표 박정현 · 사업자등록번호 446-88-03778",
+    "careersLink": "招聘"
   },
   "Drawer": {
     "ariaLabel": "移动端菜单",
@@ -928,5 +930,60 @@
       "个人工作室运营4年",
       "现任WeMD美容本店代表院长"
     ]
+  },
+  "Careers": {
+    "sampleBanner": "样本方案 — 待总部确认后替换为实际内容",
+    "heroTitle": "招聘",
+    "heroBody": "我们正在寻找能将WeMD的手艺传递到更多地方的人才。",
+    "wayTitle": "WeMD的工作方式",
+    "wayCards": [
+      {
+        "title": "共同建立标准",
+        "body": "将院长的手法整理为培训和手册，让所有门店都以同样的标准进行管理。"
+      },
+      {
+        "title": "传递得更远",
+        "body": "将WeMD的管理方式介绍给国内门店之外的海外合作伙伴。"
+      },
+      {
+        "title": "共同成长",
+        "body": "随着品牌的成长，所承担的角色和范围也随之扩大。"
+      }
+    ],
+    "jobsTitle": "招聘职位",
+    "colHeadcount": "招聘人数",
+    "colLocation": "工作地点",
+    "colSalary": "薪资",
+    "colSchedule": "招聘日程",
+    "jobs": [
+      {
+        "title": "海外营业",
+        "headcount": "00명",
+        "location": "总部",
+        "salary": "面试后协商",
+        "schedule": "常年招聘"
+      },
+      {
+        "title": "教育培训",
+        "headcount": "00명",
+        "location": "总部",
+        "salary": "面试后协商",
+        "schedule": "常年招聘"
+      },
+      {
+        "title": "行政人员",
+        "headcount": "00명",
+        "location": "总部",
+        "salary": "面试后协商",
+        "schedule": "常年招聘"
+      }
+    ],
+    "applyTitle": "申请方式",
+    "applyBody": "请将简历发送至以下邮箱。",
+    "applyButton": "立即申请",
+    "jobTitlePlaceholder": "职位名称",
+    "subjectPrefix": "申请",
+    "subjectNamePlaceholder": "姓名",
+    "footnote": "提交的材料仅用于招聘目的，招聘流程结束后将被销毁。"
   }
 }

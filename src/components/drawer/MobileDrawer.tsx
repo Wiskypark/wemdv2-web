@@ -8,6 +8,7 @@ import { getDrawerInfoLinks, getDrawerRoutes } from "./drawerData";
 import MembershipModal from "@/components/membership/MembershipModal";
 import LanguageSwitcher from "@/components/common/LanguageSwitcher";
 import { FRANCHISE_ENABLED } from "@/config/franchise";
+import { CAREERS_ENABLED } from "@/config/careers";
 
 const ACCENT = "#B71919";
 
@@ -209,6 +210,11 @@ export default function MobileDrawer({ open, onClose }: Props) {
                 {FRANCHISE_ENABLED ? (
                   <DrawerLink href={DRAWER_INFO_LINKS.franchise.href} onClick={onClose}>
                     {DRAWER_INFO_LINKS.franchise.label}
+                  </DrawerLink>
+                ) : null}
+                {CAREERS_ENABLED ? (
+                  <DrawerLink href={DRAWER_INFO_LINKS.careers.href} onClick={onClose}>
+                    {DRAWER_INFO_LINKS.careers.label}
                   </DrawerLink>
                 ) : null}
 

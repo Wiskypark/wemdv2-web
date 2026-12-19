@@ -54,5 +54,6 @@ export function getDrawerInfoLinks(t: (key: string) => string, tc: (key: string)
     brand: { label: t("brandStory"), href: "/#brand" },
     branches: { label: t("branchInfo"), href: "/branches/dunchon?from=hq" },
     franchise: { label: t("franchiseInquiry"), href: "/franchise" },
+    careers: { label: t("careersLink"), href: "/careers" },
   } as const;
 }

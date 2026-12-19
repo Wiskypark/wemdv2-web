@@ -1,4 +1,5 @@
 import { FRANCHISE_ENABLED } from "./franchise";
+import { CAREERS_ENABLED } from "./careers";
 
 export const BOOKING_URL =
   "https://map.naver.com/p/entry/place/1063607602?placePath=/ticket?entry=plt&fromPanelNum=1&additionalHeight=76&timestamp=202601231203&locale=ko&svcName=map_pcv5&from=map&fromPanelNum=1&additionalHeight=76&timestamp=202601231203&locale=ko&svcName=map_pcv5&searchType=place&lng=127.1360654&lat=37.5287128&c=15.00,0,0,0,dh";
@@ -177,6 +178,17 @@ export const NAV_ITEMS: NavItem[] = [
           type: "link" as const,
           label: "가맹 문의",
           href: "/franchise",
+        },
+      ]
+    : []),
+
+  // 0-29: CAREERS_ENABLED=false면 메뉴·사이트맵에서 빠짐
+  ...(CAREERS_ENABLED
+    ? [
+        {
+          type: "link" as const,
+          label: "인재채용",
+          href: "/careers",
         },
       ]
     : []),

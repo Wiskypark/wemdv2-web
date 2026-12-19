@@ -15,6 +15,7 @@
     "membership": "Membership",
     "branchInfo": "Branch Info",
     "franchiseInquiry": "Franchise",
+    "careersLink": "Careers",
     "faq": "FAQ",
     "reviews": "Customer Reviews",
     "brandStory": "Brand Story",
@@ -83,6 +84,7 @@
     "copyright": "© 2025 WeMD ibs. All rights reserved.",
     "privacyPolicy": "Privacy Policy",
     "termsOfService": "Terms of Service",
+    "careersLink": "Careers",
     "businessLine": "위엠디아이비에스 주식회사 · 대표 박정현 · 사업자등록번호 446-88-03778"
   },
   "Drawer": {
@@ -906,6 +908,61 @@
     ],
     "inquiryTitle": "Inquiry",
     "phoneCtaPrefix": "Call"
+  },
+  "Careers": {
+    "sampleBanner": "Sample draft — to be replaced after HQ review",
+    "heroTitle": "Careers",
+    "heroBody": "We're looking for people to bring WeMD's hands to more places.",
+    "wayTitle": "How WeMD Works",
+    "wayCards": [
+      {
+        "title": "We build the standard together",
+        "body": "We turn the director's hand techniques into training and manuals so every branch manages with the same standard."
+      },
+      {
+        "title": "We reach further",
+        "body": "We introduce WeMD's approach to overseas partners, beyond our branches at home."
+      },
+      {
+        "title": "We grow together",
+        "body": "As the brand grows, roles and scope grow with it."
+      }
+    ],
+    "jobsTitle": "Open Positions",
+    "colHeadcount": "Headcount",
+    "colLocation": "Location",
+    "colSalary": "Salary",
+    "colSchedule": "Schedule",
+    "jobs": [
+      {
+        "title": "Overseas Sales",
+        "headcount": "00명",
+        "location": "Headquarters",
+        "salary": "Negotiable after interview",
+        "schedule": "Rolling recruitment"
+      },
+      {
+        "title": "Training",
+        "headcount": "00명",
+        "location": "Headquarters",
+        "salary": "Negotiable after interview",
+        "schedule": "Rolling recruitment"
+      },
+      {
+        "title": "Administrative Staff",
+        "headcount": "00명",
+        "location": "Headquarters",
+        "salary": "Negotiable after interview",
+        "schedule": "Rolling recruitment"
+      }
+    ],
+    "applyTitle": "How to Apply",
+    "applyBody": "Please send your resume to the email below.",
+    "applyButton": "Apply",
+    "jobTitlePlaceholder": "Position",
+    "subjectPrefix": "Application",
+    "subjectNamePlaceholder": "Name",
+    "footnote": "Submitted documents are used only for recruitment purposes and will be destroyed once the process is complete."
   },
   "Legal": {
     "noticeLine": "The Korean original is the authoritative version of this document.",

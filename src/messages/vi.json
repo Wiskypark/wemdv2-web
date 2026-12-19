@@ -21,7 +21,8 @@
     "home": "Về trang chủ",
     "close": "Đóng",
     "preparing": "Đang chuẩn bị",
-    "wemdAesthetic": "WeMD Aesthetic"
+    "wemdAesthetic": "WeMD Aesthetic",
+    "careersLink": "Tuyển dụng"
   },
   "Categories": {
     "face": {
@@ -83,7 +84,8 @@
     "copyright": "© 2025 WeMD ibs. Bảo lưu mọi quyền.",
     "privacyPolicy": "Chính sách bảo mật",
     "termsOfService": "Điều khoản sử dụng",
-    "businessLine": "위엠디아이비에스 주식회사 · 대표 박정현 · 사업자등록번호 446-88-03778"
+    "businessLine": "위엠디아이비에스 주식회사 · 대표 박정현 · 사업자등록번호 446-88-03778",
+    "careersLink": "Tuyển dụng"
   },
   "Drawer": {
     "ariaLabel": "Menu di động",
@@ -928,5 +930,60 @@
       "Điều hành spa cá nhân 4 năm",
       "Hiện là Giám đốc chuyên môn WeMD Aesthetic"
     ]
+  },
+  "Careers": {
+    "sampleBanner": "Bản mẫu — sẽ thay bằng nội dung thực tế sau khi trụ sở xác nhận",
+    "heroTitle": "Tuyển dụng",
+    "heroBody": "Chúng tôi đang tìm kiếm những người sẽ lan tỏa bàn tay của WeMD đến nhiều nơi hơn.",
+    "wayTitle": "Cách WeMD làm việc",
+    "wayCards": [
+      {
+        "title": "Cùng nhau xây dựng tiêu chuẩn",
+        "body": "Chúng tôi hệ thống hóa kỹ thuật tay của giám đốc thành chương trình đào tạo và sổ tay, để tất cả các chi nhánh quản lý theo cùng một tiêu chuẩn."
+      },
+      {
+        "title": "Lan tỏa xa hơn",
+        "body": "Chúng tôi giới thiệu phương thức quản lý của WeMD đến các đối tác nước ngoài, vượt ra ngoài các chi nhánh trong nước."
+      },
+      {
+        "title": "Cùng nhau phát triển",
+        "body": "Khi thương hiệu phát triển, vai trò và phạm vi đảm nhận cũng mở rộng theo."
+      }
+    ],
+    "jobsTitle": "Vị trí tuyển dụng",
+    "colHeadcount": "Số lượng",
+    "colLocation": "Nơi làm việc",
+    "colSalary": "Lương",
+    "colSchedule": "Lịch tuyển dụng",
+    "jobs": [
+      {
+        "title": "Kinh doanh nước ngoài",
+        "headcount": "00명",
+        "location": "Trụ sở chính",
+        "salary": "Thỏa thuận sau phỏng vấn",
+        "schedule": "Tuyển dụng liên tục"
+      },
+      {
+        "title": "Phụ trách đào tạo",
+        "headcount": "00명",
+        "location": "Trụ sở chính",
+        "salary": "Thỏa thuận sau phỏng vấn",
+        "schedule": "Tuyển dụng liên tục"
+      },
+      {
+        "title": "Nhân viên văn phòng",
+        "headcount": "00명",
+        "location": "Trụ sở chính",
+        "salary": "Thỏa thuận sau phỏng vấn",
+        "schedule": "Tuyển dụng liên tục"
+      }
+    ],
+    "applyTitle": "Cách ứng tuyển",
+    "applyBody": "Vui lòng gửi hồ sơ qua email bên dưới.",
+    "applyButton": "Ứng tuyển",
+    "jobTitlePlaceholder": "Tên vị trí",
+    "subjectPrefix": "Ứng tuyển",
+    "subjectNamePlaceholder": "Tên",
+    "footnote": "Hồ sơ nộp chỉ được sử dụng cho mục đích tuyển dụng và sẽ bị hủy sau khi quá trình tuyển dụng kết thúc."
   }
 }

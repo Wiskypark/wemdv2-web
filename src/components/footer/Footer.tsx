@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import InstagramGlyph from "@/components/common/InstagramGlyph";
 import { HQ_INSTAGRAM } from "@/config/site";
+import { CAREERS_ENABLED } from "@/config/careers";
 
 export default function Footer() {
   const t = useTranslations("Footer");
@@ -96,6 +97,11 @@ export default function Footer() {
             <Link href="/terms" className="transition hover:text-white">
               {t("termsOfService")}
             </Link>
+            {CAREERS_ENABLED ? (
+              <Link href="/careers" className="transition hover:text-white">
+                {t("careersLink")}
+              </Link>
+            ) : null}
           </div>
         </div>
       </div>

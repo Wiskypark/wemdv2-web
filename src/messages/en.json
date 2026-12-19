@@ -957,11 +957,11 @@
       }
     ],
     "applyTitle": "How to Apply",
-    "applyBody": "Please send your resume to the email below.",
     "applyButton": "Apply",
-    "jobTitlePlaceholder": "Position",
-    "subjectPrefix": "Application",
-    "subjectNamePlaceholder": "Name",
+    "applyInstruction": "Please email us with the subject “Job Application / Position / Name”.",
+    "copyButton": "Copy",
+    "copiedButton": "Copied",
+    "resumeNote": "Please attach your resume file.",
     "footnote": "Submitted documents are used only for recruitment purposes and will be destroyed once the process is complete."
   },
   "Legal": {

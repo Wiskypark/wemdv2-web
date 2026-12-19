@@ -979,11 +979,11 @@
       }
     ],
     "applyTitle": "申请方式",
-    "applyBody": "请将简历发送至以下邮箱。",
     "applyButton": "立即申请",
-    "jobTitlePlaceholder": "职位名称",
-    "subjectPrefix": "申请",
-    "subjectNamePlaceholder": "姓名",
+    "applyInstruction": "请以“应聘 / 职位 / 姓名”为标题发送邮件。",
+    "copyButton": "复制",
+    "copiedButton": "已复制",
+    "resumeNote": "请附上您的简历文件。",
     "footnote": "提交的材料仅用于招聘目的，招聘流程结束后将被销毁。"
   }
 }

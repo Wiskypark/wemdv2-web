@@ -18,7 +18,6 @@ import {
   type NavMega,
 } from "@/config/nav";
 import { FRANCHISE_ENABLED } from "@/config/franchise";
-import { CAREERS_ENABLED } from "@/config/careers";
 import { cn } from "@/lib/cn";
 import MembershipModal from "@/components/membership/MembershipModal";
 import CtaButton from "@/components/booking/CtaButton";
@@ -459,15 +458,6 @@ function FullHeaderGroups({
             className={cn("whitespace-nowrap text-[14px] font-semibold transition-colors", topText, topTextHover)}
           >
             {t("franchiseInquiry")}
-          </a>
-        ) : null}
-
-        {CAREERS_ENABLED ? (
-          <a
-            href="/careers"
-            className={cn("whitespace-nowrap text-[14px] font-semibold transition-colors", topText, topTextHover)}
-          >
-            {t("careersLink")}
           </a>
         ) : null}
 
